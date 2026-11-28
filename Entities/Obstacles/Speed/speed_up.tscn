@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://c3k5p1g3ijkrr"]
+
+[ext_resource type="Script" uid="uid://bc8rik0pas7do" path="res://Entities/Obstacles/Speed/speed_up.gd" id="1_1x7tx"]
+[ext_resource type="Texture2D" uid="uid://de5oqsmxmnrgb" path="res://Entities/Obstacles/Speed/Art/Speed up.svg" id="1_thbc0"]
+[ext_resource type="Shader" uid="uid://bsjk0lld125i5" path="res://Entities/Obstacles/Speed/speed_up.gdshader" id="2_aq5m6"]
+[ext_resource type="Shader" uid="uid://digxmiaxt0cl5" path="res://Entities/Obstacles/Speed/speed_up_circular.gdshader" id="4_bjw27"]
+[ext_resource type="Texture2D" uid="uid://dekkhawlw2tvs" path="res://Entities/Obstacles/Speed/Art/Speed inwards.svg" id="5_ww5am"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bjw27"]
+size = Vector2(50, 50)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fjc7g"]
+shader = ExtResource("2_aq5m6")
+shader_parameter/sprite_scale = Vector2(0.25, 0.25)
+shader_parameter/speed = 1.0
+shader_parameter/direction = Vector2(0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_e5fwd"]
+shader = ExtResource("4_bjw27")
+shader_parameter/speed = 1.0
+shader_parameter/direction = 1.0
+shader_parameter/spacing = 0.35
+
+[node name="SpeedUp" type="Area2D" unique_id=476964114]
+script = ExtResource("1_1x7tx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=669337695]
+shape = SubResource("RectangleShape2D_bjw27")
+
+[node name="DirectionTypeSprite" type="Sprite2D" parent="." unique_id=1437830806]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_fjc7g")
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_thbc0")
+
+[node name="CircularTypeSprite" type="Sprite2D" parent="." unique_id=1806083257]
+visible = false
+texture_repeat = 2
+material = SubResource("ShaderMaterial_e5fwd")
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("5_ww5am")

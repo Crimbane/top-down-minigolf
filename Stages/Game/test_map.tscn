@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dr7pv7miiqn11" path="res://Entities/Obstacles/Wall/wall.tscn" id="5_kkduf"]
 [ext_resource type="PackedScene" uid="uid://nkrb823mc1n3" path="res://Entities/Ball/ball.tscn" id="6_2u773"]
 [ext_resource type="PackedScene" uid="uid://boedkfyjjsgu7" path="res://Entities/Obstacles/Spinner/spinner.tscn" id="6_dtab2"]
+[ext_resource type="PackedScene" uid="uid://c3k5p1g3ijkrr" path="res://Entities/Obstacles/Speed/speed_up.tscn" id="7_onwvy"]
 
 [node name="TestMap" type="Node" unique_id=1558283375]
 
@@ -25,6 +26,11 @@ scale = Vector2(0.9999999, 0.9999999)
 
 [node name="Spinner" parent="." unique_id=1317019962 instance=ExtResource("6_dtab2")]
 position = Vector2(463, 360)
+
+[node name="SpeedUp" parent="." unique_id=476964114 instance=ExtResource("7_onwvy")]
+position = Vector2(1582, 386)
+force = 300.0
+size = Vector2(100, 200)
 
 [node name="Ball" parent="." unique_id=893477834 instance=ExtResource("6_2u773")]
 position = Vector2(1466, 307)

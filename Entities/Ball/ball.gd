@@ -55,7 +55,7 @@ func _process(_delta: float) -> void:
 		
 		# Trail
 		trail.add_point(global_position)
-		if trail.points.size() > 50:
+		if trail.points.size() > 100:
 			trail.remove_point(0)
 
 
@@ -92,15 +92,7 @@ func _on_sleeping_changed() -> void:
 				arrow.visible = true
 				animationPlayer.current_animation = arrowBounceAnimation
 			
-			var currentDirection = shaderMaterial.get_shader_parameter("direction")
-			var currentTime = shaderMaterial.get_shader_parameter("time")
-			var currentOffset = shaderMaterial.get_shader_parameter("offset")
-			var newOffset = currentDirection * currentTime + currentOffset
-			
-			time = 0.0
-			shaderMaterial.set_shader_parameter("time", time)
-			shaderMaterial.set_shader_parameter("direction", Vector2.ZERO)
-			shaderMaterial.set_shader_parameter("offset", newOffset)
+			calculateShaderRolling()
 			
 			trail.points = []
 		elif not sleeping:
@@ -132,6 +124,7 @@ func _on_mouse_exited() -> void:
 
 
 func _on_collision(_collisionObject: Node) -> void:
+	calculateShaderRolling()
 	shaderMaterial.set_shader_parameter("direction", -linear_velocity.normalized())
 
 
@@ -148,7 +141,15 @@ func handleShooting() -> void:
 	GameManager.addStrokes()
 
 
-
+func calculateShaderRolling() -> void:
+	var currentDirection = shaderMaterial.get_shader_parameter("direction")
+	var currentTime = shaderMaterial.get_shader_parameter("time")
+	var currentOffset = shaderMaterial.get_shader_parameter("offset")
+	var newOffset = currentDirection * currentTime + currentOffset
+	time = 0.0
+	shaderMaterial.set_shader_parameter("time", time)
+	shaderMaterial.set_shader_parameter("direction", Vector2.ZERO)
+	shaderMaterial.set_shader_parameter("offset", newOffset)
 
 func updateBallVisual(hover: bool) -> void:
 	if hover:
