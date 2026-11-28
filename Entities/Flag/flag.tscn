@@ -13,6 +13,7 @@ collision_layer = 8
 texture = ExtResource("1_k18xe")
 
 [node name="Pole" type="Sprite2D" parent="." unique_id=1650065466]
+visible = false
 z_index = 1
 texture = ExtResource("2_ojgo0")
 

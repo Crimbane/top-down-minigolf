@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://brnfjjqeet66o"]
+
+[ext_resource type="Texture2D" uid="uid://bhjypbq5bm1rl" path="res://Entities/Obstacles/Spinner/Art/Double spinner arms.svg" id="1_joraq"]
+[ext_resource type="Script" uid="uid://6gvqslsn1ut5" path="res://Entities/Obstacles/Spinner/double_spinner.gd" id="1_khpfr"]
+[ext_resource type="Texture2D" uid="uid://bbpjhgu31bm3x" path="res://Entities/Obstacles/Spinner/Art/Double spinner core.svg" id="2_khpfr"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_t1yug"]
+radius = 52.009613
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_t1yug"]
+radius = 20.0
+height = 290.0
+
+[node name="Double Spinner" type="AnimatableBody2D" unique_id=961560348]
+scale = Vector2(0.5, 0.5)
+collision_layer = 2
+script = ExtResource("1_khpfr")
+
+[node name="Arms" type="Sprite2D" parent="." unique_id=1551994277]
+texture = ExtResource("1_joraq")
+
+[node name="Core" type="Sprite2D" parent="." unique_id=2007761255]
+texture = ExtResource("2_khpfr")
+
+[node name="CenterCollision" type="CollisionShape2D" parent="." unique_id=1938490789]
+shape = SubResource("CircleShape2D_t1yug")
+
+[node name="ArmCollision1" type="CollisionShape2D" parent="." unique_id=1197131224]
+position = Vector2(-178, 0)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_t1yug")
+
+[node name="ArmCollision2" type="CollisionShape2D" parent="." unique_id=600837446]
+position = Vector2(178, 0)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_t1yug")
