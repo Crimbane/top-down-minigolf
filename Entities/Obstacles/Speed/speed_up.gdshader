@@ -13,4 +13,7 @@ void vertex() {
 void fragment() {
 	vec2 tiled_uv = (UV * node_scale) / max(sprite_scale, vec2(0.0001));
 	COLOR = texture(TEXTURE, tiled_uv + direction * speed * TIME);
+	
+	if (COLOR.a == 0.0)
+		COLOR.a = 0.1;
 }

@@ -24,6 +24,7 @@ var skin: String = "default":
 var arrowBounceAnimation: String = "Arrow Bounce"
 
 var isAiming: bool = false
+var waitForSleep: bool = false
 var time: float = 0.0
 
 func _ready() -> void:
@@ -57,6 +58,10 @@ func _process(_delta: float) -> void:
 		trail.add_point(global_position)
 		if trail.points.size() > 100:
 			trail.remove_point(0)
+	
+	if waitForSleep and sleeping:
+		waitForSleep = false
+		_on_mouse_entered()
 
 
 
@@ -110,6 +115,9 @@ func _on_mouse_entered() -> void:
 		arrow.visible = false
 		animationPlayer.current_animation = ""
 		updateBallVisual(true)
+	
+	if not sleeping:
+		waitForSleep = true
 
 func _on_mouse_exited() -> void:
 	if GameManager.mapInspectCam.is_current():
@@ -119,6 +127,8 @@ func _on_mouse_exited() -> void:
 		arrow.visible = true
 		animationPlayer.current_animation = arrowBounceAnimation
 		updateBallVisual(false)
+	
+	waitForSleep = false
 
 
 
