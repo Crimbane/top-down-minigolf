@@ -21,14 +21,15 @@ enum Type { Direction, Inwards, Outwards }
 		size = value
 		if is_node_ready():
 			updateShapeSize()
-@export var radius: float = 25.0:
+@export var radius: float = 50.0:
 	set(value):
 		radius = value
 		if is_node_ready():
 			updateShapeSize()
 
 @onready var collisionShape: CollisionShape2D = $CollisionShape2D
-@onready var sprite: Sprite2D = $DirectionTypeSprite
+@onready var dirSprite: Sprite2D = $DirectionTypeSprite
+@onready var cirSprite: AnimatedSprite2D = $CircularTypeSprite
 
 
 var applyBoost: bool = false
@@ -44,7 +45,19 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	if not Engine.is_editor_hint():
 		if applyBoost:
-			GameManager.ball.apply_central_force(Vector2.from_angle(deg_to_rad(angle - 90)) * force)
+			if type == Type.Direction:
+				GameManager.ball.apply_central_force(Vector2.from_angle(deg_to_rad(angle - 90)) * force)
+			elif type == Type.Inwards:
+				var dist = GameManager.ball.position.distance_to(position)
+				var dir = GameManager.ball.position.direction_to(position)
+				if dist > 5:
+					GameManager.ball.apply_central_force(dir * force)
+			else:
+				var dist = GameManager.ball.position.distance_to(position)
+				var dir = position.direction_to(GameManager.ball.position)
+				if dist > 5:
+					GameManager.ball.apply_central_force(dir * force)
+				
 			GameManager.ball._on_collision(self)
 
 func _on_body_entered(body: Node2D) -> void:
@@ -70,15 +83,27 @@ func updateShapeType() -> void:
 		var newShape = RectangleShape2D.new()
 		newShape.size = size
 		collisionShape.shape = newShape
+		dirSprite.visible = true
+		cirSprite.visible = false
 	else:
 		var newShape = CircleShape2D.new()
 		newShape.radius = radius
 		collisionShape.shape = newShape
+		dirSprite.visible = false
+		cirSprite.visible = true
+		
+		var shaderMaterial: ShaderMaterial = cirSprite.material
+		if type == Type.Inwards:
+			shaderMaterial.set_shader_parameter("direction", 1)
+			cirSprite.animation = "inwards"
+		else:
+			shaderMaterial.set_shader_parameter("direction", -1)
+			cirSprite.animation = "outwards"
 
 func updateShapeSize() -> void:
 	if type == Type.Direction:
 		collisionShape.shape.size = size
-		sprite.scale = Vector2((size.x) / 200, size.y / 200)
+		dirSprite.scale = Vector2((size.x) / 200, size.y / 200)
 	else:
 		collisionShape.shape.radius = radius
-		sprite.scale = Vector2(radius / 100, radius / 100)
+		cirSprite.scale = Vector2(radius / 200, radius / 200)
