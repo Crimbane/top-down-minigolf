@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://djjtkvch55mqu"]
+
+[ext_resource type="Texture2D" uid="uid://dhywlxpftmb2u" path="res://Entities/Obstacles/Bumper/Art/Bumper.svg" id="1_vycim"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_t1yug"]
+radius = 126.0
+
+[node name="Bumper" type="Area2D" unique_id=1103663429]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=289689623]
+texture = ExtResource("1_vycim")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1916710920]
+shape = SubResource("CircleShape2D_t1yug")

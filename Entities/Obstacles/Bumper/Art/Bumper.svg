@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="250"
+   height="250"
+   viewBox="0 0 66.145833 66.145833"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   sodipodi:docname="Bumper.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     inkscape:document-units="mm"
+     inkscape:zoom="2.0535659"
+     inkscape:cx="70.608887"
+     inkscape:cy="106.40029"
+     inkscape:window-width="1920"
+     inkscape:window-height="1017"
+     inkscape:window-x="1912"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     style="display:inline">
+    <ellipse
+       style="fill:#d82c2c;fill-opacity:1;stroke:#000000;stroke-width:2.9109;stroke-dasharray:none;paint-order:stroke fill markers"
+       id="path1"
+       cx="33.072918"
+       cy="33.072918"
+       rx="31.617464"
+       ry="31.617466" />
+    <path
+       sodipodi:type="star"
+       style="fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:0.989999;paint-order:stroke fill markers"
+       id="path2"
+       inkscape:flatsided="false"
+       sodipodi:sides="8"
+       sodipodi:cx="33.072918"
+       sodipodi:cy="33.072918"
+       sodipodi:r1="29.055277"
+       sodipodi:r2="14.527639"
+       sodipodi:arg1="0"
+       sodipodi:arg2="0.39269908"
+       inkscape:rounded="0"
+       inkscape:randomized="0"
+       d="M 62.128195,33.072918 46.494707,38.632405 53.618101,53.618101 38.632405,46.494707 33.072918,62.128195 27.513431,46.494707 12.527735,53.618101 19.651129,38.632405 4.0176411,33.072918 19.651129,27.513431 12.527735,12.527735 27.513431,19.651129 33.072918,4.0176411 38.632405,19.651129 53.618101,12.527735 46.494707,27.513431 Z"
+       transform="matrix(0.99229924,0,0,0.99229942,0.2546869,0.2546817)" />
+    <ellipse
+       style="fill:#d82c2c;fill-opacity:1;stroke:#000000;stroke-width:0.946431;paint-order:stroke fill markers"
+       id="path4"
+       cx="33.072918"
+       cy="33.072918"
+       rx="14.571649"
+       ry="14.571651" />
+    <ellipse
+       style="fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.946431;paint-order:stroke fill markers"
+       id="path3"
+       cx="33.072918"
+       cy="33.072918"
+       rx="8.536272"
+       ry="8.536274" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     id="layer2"
+     inkscape:label="Layer 2"
+     style="display:none">
+    <ellipse
+       style="fill:#d82c2c;fill-opacity:1;stroke:#6a0202;stroke-width:2;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
+       id="path5"
+       cx="-48.192112"
+       cy="32.564926"
+       rx="32.059921"
+       ry="32.059925" />
+    <ellipse
+       style="fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
+       id="path6"
+       cx="-48.192112"
+       cy="32.564926"
+       rx="12.661437"
+       ry="12.11893" />
+  </g>
+</svg>
