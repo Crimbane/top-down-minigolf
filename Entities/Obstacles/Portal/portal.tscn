@@ -1,17 +1,17 @@
 [gd_scene format=3 uid="uid://dsiqbalc5w1dx"]
 
-[ext_resource type="Texture2D" uid="uid://c87i8jyqliibf" path="res://icon.svg" id="1_2muby"]
 [ext_resource type="Script" uid="uid://cyjtdybec4cpe" path="res://Entities/Obstacles/Portal/portal.gd" id="1_kfrye"]
+[ext_resource type="Texture2D" uid="uid://cxrxyfbexgysy" path="res://Entities/Obstacles/Portal/Art/Portal.svg" id="2_kfrye"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fjc7g"]
-radius = 5.0
+radius = 18.75
 
 [node name="Portal" type="Area2D" unique_id=39127672]
 script = ExtResource("1_kfrye")
 
-[node name="AnimatedSprite2D" type="Sprite2D" parent="." unique_id=1956701684]
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("1_2muby")
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1956701684]
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("2_kfrye")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=433948173]
 shape = SubResource("CircleShape2D_fjc7g")

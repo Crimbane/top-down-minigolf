@@ -49,6 +49,7 @@ radius = 100.0
 
 [node name="Double Spinner" parent="." unique_id=961560348 instance=ExtResource("8_rnu8p")]
 position = Vector2(689, 687)
+spinningSpeed = 0.5
 
 [node name="Sand Pit" parent="." unique_id=1909405057 instance=ExtResource("9_i6ah5")]
 position = Vector2(1058, 269)
@@ -56,10 +57,12 @@ position = Vector2(1058, 269)
 [node name="Portal" parent="." unique_id=39127672 node_paths=PackedStringArray("targetPortal") instance=ExtResource("9_kkduf")]
 position = Vector2(1583, 819)
 targetPortal = NodePath("../Portal2")
+gravityForce = 500.0
 
 [node name="Portal2" parent="." unique_id=444141308 node_paths=PackedStringArray("targetPortal") instance=ExtResource("9_kkduf")]
 position = Vector2(636, 255)
 targetPortal = NodePath("../Portal")
+gravityForce = 500.0
 
 [node name="Ball" parent="." unique_id=893477834 instance=ExtResource("6_2u773")]
 position = Vector2(1466, 307)

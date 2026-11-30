@@ -2,8 +2,7 @@ extends AnimatableBody2D
 
 ## Controls the direction of spin.[br]Clockwise = 1[br]Counterclockwise = -1
 @export var spinningDir: int = 1
-
-var spinningSpeed: float = 1.0
+@export var spinningSpeed: float = 1.0
 
 func _physics_process(delta: float) -> void:
 	if spinningDir == 1 or spinningDir == -1:

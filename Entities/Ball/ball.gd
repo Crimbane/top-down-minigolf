@@ -135,6 +135,10 @@ func _on_mouse_exited() -> void:
 
 
 func _on_collision(_collisionObject: Node) -> void:
+	if isAiming:
+			isAiming = false
+			shootingPowerLine.visible = false
+	
 	calculateShaderRolling()
 	shaderMaterial.set_shader_parameter("direction", -linear_velocity.normalized())
 
