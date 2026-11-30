@@ -15,26 +15,38 @@
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t1yug"]
 texture = ExtResource("2_uhltn")
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fjc7g"]
+
 [sub_resource type="LabelSettings" id="LabelSettings_fjc7g"]
 font_size = 32
+outline_size = 4
+shadow_size = 6
+shadow_color = Color(0, 0, 0, 0.23529412)
+shadow_offset = Vector2(3, 3)
 
 [sub_resource type="LabelSettings" id="LabelSettings_14tvy"]
 font_size = 48
+outline_size = 4
+shadow_size = 6
+shadow_color = Color(0, 0, 0, 0.23529412)
+shadow_offset = Vector2(3, 3)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fjc7g"]
 texture = ExtResource("5_mumph")
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fjc7g"]
-
 [sub_resource type="LabelSettings" id="LabelSettings_2bpht"]
 font_size = 30
 font_color = Color(0.38039216, 0.19215687, 1, 1)
+outline_size = 4
+outline_color = Color(0.38039216, 0.19215687, 1, 1)
 shadow_size = 6
 shadow_color = Color(0, 0, 0, 0.23529412)
 
 [sub_resource type="LabelSettings" id="LabelSettings_xo8aq"]
 font_size = 48
 font_color = Color(0.38039216, 0.19215687, 1, 1)
+outline_size = 4
+outline_color = Color(0.38039216, 0.19215687, 1, 1)
 shadow_size = 6
 shadow_color = Color(0, 0, 0, 0.23529412)
 
@@ -146,23 +158,29 @@ mouse_filter = 2
 script = ExtResource("1_22tvq")
 
 [node name="StrokesPanel" type="PanelContainer" parent="UIManager" unique_id=1642184987]
-custom_minimum_size = Vector2(180, 116)
+custom_minimum_size = Vector2(249, 174)
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -90.0
-offset_right = 90.0
-offset_bottom = 120.0
+offset_left = -124.5
+offset_right = 124.5
+offset_bottom = 174.0
 grow_horizontal = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_t1yug")
 
 [node name="StrokesVBox" type="VBoxContainer" parent="UIManager/StrokesPanel" unique_id=1447503335]
-custom_minimum_size = Vector2(180, 116)
-custom_maximum_size = Vector2(180, 116)
+custom_minimum_size = Vector2(249, 174)
+custom_maximum_size = Vector2(249, 174)
 layout_mode = 2
 alignment = 1
+
+[node name="Spacer3" type="PanelContainer" parent="UIManager/StrokesPanel/StrokesVBox" unique_id=193035768]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_fjc7g")
 
 [node name="StrokesLabel" type="Label" parent="UIManager/StrokesPanel/StrokesVBox" unique_id=1779521077]
 layout_mode = 2
