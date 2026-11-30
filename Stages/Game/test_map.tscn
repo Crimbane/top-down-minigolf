@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://c3k5p1g3ijkrr" path="res://Entities/Obstacles/Speed/speed_up.tscn" id="7_onwvy"]
 [ext_resource type="PackedScene" uid="uid://brnfjjqeet66o" path="res://Entities/Obstacles/Spinner/double_spinner.tscn" id="8_rnu8p"]
 [ext_resource type="PackedScene" uid="uid://dwrmgs4ng5ej1" path="res://Entities/Obstacles/Sand/sand_pit.tscn" id="9_i6ah5"]
+[ext_resource type="PackedScene" uid="uid://dsiqbalc5w1dx" path="res://Entities/Obstacles/Portal/portal.tscn" id="9_kkduf"]
 
 [node name="TestMap" type="Node" unique_id=1558283375]
 
@@ -51,6 +52,14 @@ position = Vector2(689, 687)
 
 [node name="Sand Pit" parent="." unique_id=1909405057 instance=ExtResource("9_i6ah5")]
 position = Vector2(1058, 269)
+
+[node name="Portal" parent="." unique_id=39127672 node_paths=PackedStringArray("targetPortal") instance=ExtResource("9_kkduf")]
+position = Vector2(1583, 819)
+targetPortal = NodePath("../Portal2")
+
+[node name="Portal2" parent="." unique_id=444141308 node_paths=PackedStringArray("targetPortal") instance=ExtResource("9_kkduf")]
+position = Vector2(636, 255)
+targetPortal = NodePath("../Portal")
 
 [node name="Ball" parent="." unique_id=893477834 instance=ExtResource("6_2u773")]
 position = Vector2(1466, 307)

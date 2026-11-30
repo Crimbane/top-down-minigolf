@@ -3,7 +3,7 @@ extends RigidBody2D
 
 
 const MAX_POWER: float = 500
-const MIN_POWER: float = 50
+const MIN_POWER: float = 25
 const MIN_LINE_WIDTH: float = 10
 const LINE_WIDTH_SCALE: float = 0.05
 const IMPULSE_FORCE_SCALE: float = 3
@@ -23,6 +23,7 @@ var skin: String = "default":
 
 var arrowBounceAnimation: String = "Arrow Bounce"
 
+var wasTeleported: bool = false
 var isAiming: bool = false
 var waitForSleep: bool = false
 var time: float = 0.0
