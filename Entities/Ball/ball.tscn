@@ -3,10 +3,13 @@
 [ext_resource type="Script" uid="uid://dpy568s3riscj" path="res://Entities/Ball/ball.gd" id="1_66s45"]
 [ext_resource type="Shader" uid="uid://bxrnmyobj1e5s" path="res://Entities/Ball/Ball.gdshader" id="1_njvlh"]
 [ext_resource type="Texture2D" uid="uid://bncw728e2u26b" path="res://Entities/Ball/Art/Ball.svg" id="2_njvlh"]
+[ext_resource type="Texture2D" uid="uid://bk68nohykltaa" path="res://Entities/Ball/Art/Basketball skin.svg" id="3_fu2ts"]
 [ext_resource type="Texture2D" uid="uid://bynbsv7748h8t" path="res://Entities/Ball/Art/Football skin v2.svg" id="4_eglru"]
 [ext_resource type="Texture2D" uid="uid://detabf8kmqopr" path="res://Entities/Ball/Art/Football skin.svg" id="4_erdxe"]
 [ext_resource type="Texture2D" uid="uid://1mwjr84l24h2" path="res://Entities/Ball/Art/Godot skin.svg" id="5_eglru"]
 [ext_resource type="Texture2D" uid="uid://b87d1ha7ois0k" path="res://Systems/UI/Art/Indicator arrow.svg" id="7_0euoy"]
+[ext_resource type="Texture2D" uid="uid://ci0itiobagbcr" path="res://Entities/Ball/Art/Red ball skin.svg" id="8_m50eh"]
+[ext_resource type="Texture2D" uid="uid://b5bc57yx7rrj6" path="res://Entities/Ball/Art/Heart skin.svg" id="8_xa7jn"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_eglru"]
 friction = 0.0
@@ -26,6 +29,14 @@ shader_parameter/time = 0.0
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_fjc7g"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_fu2ts")
+}],
+"loop": 1,
+"name": &"basketball",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("2_njvlh")
@@ -51,6 +62,22 @@ animations = [{
 }],
 "loop": 1,
 "name": &"godot",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_xa7jn")
+}],
+"loop": 1,
+"name": &"heart",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_m50eh")
+}],
+"loop": 1,
+"name": &"red",
 "speed": 5.0
 }]
 
@@ -115,7 +142,7 @@ shape = SubResource("CircleShape2D_fjc7g")
 material = SubResource("ShaderMaterial_nrqo6")
 scale = Vector2(0.1, 0.1)
 sprite_frames = SubResource("SpriteFrames_fjc7g")
-animation = &"godot"
+animation = &"heart"
 
 [node name="Trail" type="Line2D" parent="Texture" unique_id=1153866626]
 top_level = true

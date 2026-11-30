@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dlovh3y3shsmh" path="res://Systems/UI/ui_manager.gd" id="1_22tvq"]
 [ext_resource type="Script" uid="uid://dt2ua2x83aad7" path="res://Systems/UI/test_button.gd" id="2_14tvy"]
+[ext_resource type="Texture2D" uid="uid://dfhb3liwhfibw" path="res://Systems/UI/Art/Strokes background.svg" id="2_uhltn"]
 [ext_resource type="Texture2D" uid="uid://d0lqsgdl10rhf" path="res://Systems/UI/Art/Skins icon with background.svg" id="3_31fyy"]
 [ext_resource type="Texture2D" uid="uid://diuh42x6c8gba" path="res://Systems/UI/Art/Achievement icon with background.svg" id="4_g01m3"]
 [ext_resource type="Script" uid="uid://dxsa1n0pe246k" path="res://Systems/UI/inspect_map_button.gd" id="4_xo8aq"]
@@ -10,6 +11,9 @@
 [ext_resource type="Texture2D" uid="uid://jhrk025jj4my" path="res://Systems/UI/Art/Inspect map icon with background.svg" id="7_vovoe"]
 [ext_resource type="Texture2D" uid="uid://cbbhqqu04pbqi" path="res://Systems/UI/Art/Settings Menu/Settings menu boat.svg" id="8_2bpht"]
 [ext_resource type="Texture2D" uid="uid://lrtm8h1lyxqm" path="res://Systems/UI/Art/Settings Menu/Settings menu volume slider.svg" id="9_xo8aq"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t1yug"]
+texture = ExtResource("2_uhltn")
 
 [sub_resource type="LabelSettings" id="LabelSettings_fjc7g"]
 font_size = 32
@@ -148,11 +152,11 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -90.0
-offset_top = 20.0
 offset_right = 90.0
-offset_bottom = 140.0
+offset_bottom = 120.0
 grow_horizontal = 2
 mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_t1yug")
 
 [node name="StrokesVBox" type="VBoxContainer" parent="UIManager/StrokesPanel" unique_id=1447503335]
 custom_minimum_size = Vector2(180, 116)
