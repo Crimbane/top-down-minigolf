@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://brnfjjqeet66o" path="res://Entities/Obstacles/Spinner/double_spinner.tscn" id="8_rnu8p"]
 [ext_resource type="PackedScene" uid="uid://dwrmgs4ng5ej1" path="res://Entities/Obstacles/Sand/sand_pit.tscn" id="9_i6ah5"]
 [ext_resource type="PackedScene" uid="uid://dsiqbalc5w1dx" path="res://Entities/Obstacles/Portal/portal.tscn" id="9_kkduf"]
+[ext_resource type="PackedScene" uid="uid://djjtkvch55mqu" path="res://Entities/Obstacles/Bumper/bumper.tscn" id="11_dtab2"]
 
 [node name="TestMap" type="Node" unique_id=1558283375]
 
@@ -63,6 +64,9 @@ gravityForce = 500.0
 position = Vector2(636, 255)
 targetPortal = NodePath("../Portal")
 gravityForce = 500.0
+
+[node name="Bumper" parent="." unique_id=528031062 instance=ExtResource("11_dtab2")]
+position = Vector2(736, 256)
 
 [node name="Ball" parent="." unique_id=893477834 instance=ExtResource("6_2u773")]
 position = Vector2(1466, 307)

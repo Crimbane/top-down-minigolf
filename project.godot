@@ -40,6 +40,10 @@ folder_colors={
 "res://Testing/": "purple"
 }
 
+[global_group]
+
+Bumper=""
+
 [input]
 
 "Left Click"={

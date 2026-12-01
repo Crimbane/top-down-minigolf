@@ -1,14 +1,58 @@
 [gd_scene format=3 uid="uid://djjtkvch55mqu"]
 
+[ext_resource type="Script" uid="uid://drbqss6vtlsbb" path="res://Entities/Obstacles/Bumper/bumper.gd" id="1_cwxpn"]
 [ext_resource type="Texture2D" uid="uid://dhywlxpftmb2u" path="res://Entities/Obstacles/Bumper/Art/Bumper.svg" id="1_vycim"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_t1yug"]
-radius = 126.0
+radius = 31.0
 
-[node name="Bumper" type="Area2D" unique_id=1103663429]
+[sub_resource type="Animation" id="Animation_cwxpn"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.25, 0.25)]
+}
+
+[sub_resource type="Animation" id="Animation_a1p2v"]
+resource_name = "bumper_bounce"
+length = 0.39999999999999997
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.39999998),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.25, 0.25), Vector2(0.5, 0.5), Vector2(0.25, 0.25)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7pddx"]
+_data = {
+&"RESET": SubResource("Animation_cwxpn"),
+&"bumper_bounce": SubResource("Animation_a1p2v")
+}
+
+[node name="Bumper" type="StaticBody2D" unique_id=528031062 groups=["Bumper"]]
+collision_layer = 2
+script = ExtResource("1_cwxpn")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=289689623]
+scale = Vector2(0.25, 0.25)
 texture = ExtResource("1_vycim")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1916710920]
 shape = SubResource("CircleShape2D_t1yug")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1357514909]
+libraries/ = SubResource("AnimationLibrary_7pddx")
