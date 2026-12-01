@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://jhrk025jj4my" path="res://Systems/UI/Art/Inspect map icon with background.svg" id="7_vovoe"]
 [ext_resource type="Texture2D" uid="uid://cbbhqqu04pbqi" path="res://Systems/UI/Art/Settings Menu/Settings menu boat.svg" id="8_2bpht"]
 [ext_resource type="Texture2D" uid="uid://lrtm8h1lyxqm" path="res://Systems/UI/Art/Settings Menu/Settings menu volume slider.svg" id="9_xo8aq"]
+[ext_resource type="Texture2D" uid="uid://di2oh3xv2y1fj" path="res://Systems/UI/Art/Skins menu.svg" id="12_fxfak"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t1yug"]
 texture = ExtResource("2_uhltn")
@@ -406,3 +407,7 @@ texture = ExtResource("9_xo8aq")
 [node name="SettingsMenuVolumeSlider3" type="Sprite2D" parent="SettingsMenuBoat" unique_id=1968672020]
 position = Vector2(150, 3)
 texture = ExtResource("9_xo8aq")
+
+[node name="SkinsMenu" type="Sprite2D" parent="." unique_id=222889661]
+position = Vector2(964, 609)
+texture = ExtResource("12_fxfak")
