@@ -3,7 +3,7 @@ extends RigidBody2D
 
 
 const MAX_POWER: float = 500
-const MIN_POWER: float = 25
+const MIN_POWER: float = 20
 const MIN_LINE_WIDTH: float = 10
 const LINE_WIDTH_SCALE: float = 0.05
 const IMPULSE_FORCE_SCALE: float = 3
@@ -11,7 +11,7 @@ const IMPULSE_FORCE_SCALE: float = 3
 @onready var ballCam: Camera2D = %BallCam
 @onready var animationPlayer: AnimationPlayer = $AnimationPlayer
 @onready var arrow: Sprite2D = $Arrow
-@onready var shootingPowerLine: Line2D = $ShootingPowerLine
+@onready var shootingPowerLine: Line2D = $CanvasGroup/ShootingPowerLine
 @onready var texture: AnimatedSprite2D = $Texture
 @onready var trail: Line2D = $Texture/Trail
 @onready var shaderMaterial: ShaderMaterial = texture.material
@@ -28,10 +28,16 @@ var isAiming: bool = false
 var waitForSleep: bool = false
 var time: float = 0.0
 
+var powerGradient: Gradient = Gradient.new()
+
 func _ready() -> void:
 	GameManager.ball = self
 	GameManager.ballCam = ballCam
 	ballCam.make_current()
+	
+	powerGradient.set_color(0, Color(1.0, 1.0, 1.0))
+	powerGradient.add_point(0.5, Color(1.0, 1.0, 0.0))
+	powerGradient.set_color(2, Color(1.0, 0.0, 0.0))
 	
 	input_event.connect(_on_input_event)
 	sleeping_state_changed.connect(_on_sleeping_changed)
@@ -47,6 +53,12 @@ func _process(_delta: float) -> void:
 		
 		shootingPowerLine.points = [direction * power, Vector2.ZERO]
 		shootingPowerLine.width = clamp(power * LINE_WIDTH_SCALE, MIN_LINE_WIDTH, MAX_POWER * LINE_WIDTH_SCALE)
+		
+		
+		var powerLineGradient: Gradient = shootingPowerLine.gradient
+		var powerColor: Color = powerGradient.sample(remap(power, MIN_POWER, MAX_POWER, 0.0, 1.0))
+		powerLineGradient.set_color(0, Color(powerColor, 0.1))
+		powerLineGradient.set_color(1, Color(powerColor, 0.8))
 	
 	if not sleeping and shaderMaterial:
 		if time < 3600.0:
