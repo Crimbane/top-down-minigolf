@@ -31,6 +31,7 @@ func _physics_process(_delta: float) -> void:
 				GameManager.ball.apply_central_force(dir * gravityForce)
 				GameManager.ball._on_collision(self)
 			if dist < 10:
+				GameManager.ball.linear_damp = 4
 				handleTeleporting()
 
 func _on_body_entered(body: Node2D) -> void:
@@ -40,6 +41,7 @@ func _on_body_entered(body: Node2D) -> void:
 func _on_body_exited(body: Node2D) -> void:
 	if body == GameManager.ball:
 		ballOnPortal = false
+		GameManager.ball.linear_damp = 0
 		if GameManager.ball.wasTeleported:
 			if not blockTeleport:
 				GameManager.ball.wasTeleported = false

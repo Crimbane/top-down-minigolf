@@ -13,20 +13,25 @@ var currentHole: int = 0
 var currentHolePar: int = 0
 var strokes: int = 0
 
-enum Map { TestTwo = -2, TestOne = -1, One, Two }
+enum Map { TestTwo = -2, TestOne = -1, Zero, One, Two }
 var MapInfo: Dictionary[Map, MapData] = {
 	Map.TestOne: MapData.new({
-		MapPath = "res://Stages/Game/test_map.tscn",
+		MapPath = "res://Stages/Maps/test_map.tscn",
 		HoleNumber = -1,
 		ParNumber = 6
 	}),
 	Map.TestTwo: MapData.new({
-		MapPath = "res://Stages/Game/test_map2.tscn",
+		MapPath = "res://Stages/Maps/test_map2.tscn",
 		HoleNumber = -2,
 		ParNumber = 7
+	}),
+	Map.One: MapData.new({
+		MapPath = "res://Stages/Maps/map_1.tscn",
+		HoleNumber = 1,
+		ParNumber = 2
 	})
 }
-var currentMap: Map = Map.One
+var currentMap: Map = Map.Zero
 var centerOfCurrentMap: Vector2
 
 func _ready() -> void:
