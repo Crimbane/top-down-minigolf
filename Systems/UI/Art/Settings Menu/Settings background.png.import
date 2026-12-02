@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bcpmosv00w5ah"
-path="res://.godot/imported/Settings background.svg-1320597d7cd0e5e0047ffe5c0747257e.ctex"
+uid="uid://6aor302r63t7"
+path="res://.godot/imported/Settings background.png-8c9596aba0fe4447f600986a88c2ba71.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Systems/UI/Art/Settings Menu/Settings background.svg"
-dest_files=["res://.godot/imported/Settings background.svg-1320597d7cd0e5e0047ffe5c0747257e.ctex"]
+source_file="res://Systems/UI/Art/Settings Menu/Settings background.png"
+dest_files=["res://.godot/imported/Settings background.png-8c9596aba0fe4447f600986a88c2ba71.ctex"]
 
 [params]
 
@@ -38,6 +38,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false
