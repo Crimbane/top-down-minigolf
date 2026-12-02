@@ -24,6 +24,7 @@ var skin: String = "default":
 var arrowBounceAnimation: String = "Arrow Bounce"
 
 var wasTeleported: bool = false
+var isOnSandPit: bool = false
 var isAiming: bool = false
 var waitForSleep: bool = false
 var time: float = 0.0
@@ -34,6 +35,8 @@ func _ready() -> void:
 	GameManager.ball = self
 	GameManager.ballCam = ballCam
 	ballCam.make_current()
+	
+	skin = GameManager.Skins.find_key(GameManager.currentBallSkin).to_lower()
 	
 	powerGradient.set_color(0, Color(1.0, 1.0, 1.0))
 	powerGradient.add_point(0.5, Color(1.0, 1.0, 0.0))
@@ -147,6 +150,8 @@ func _on_mouse_exited() -> void:
 
 
 func _on_collision(collisionObject: Node) -> void:
+	if not isOnSandPit:
+		linear_damp = 0
 	if collisionObject.is_in_group("Bumper"):
 		collisionObject.playBounceAnimation()
 		linear_velocity = linear_velocity.normalized() * collisionObject.bouncePower

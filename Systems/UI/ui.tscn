@@ -10,8 +10,20 @@
 [ext_resource type="Texture2D" uid="uid://drs4ykjtbswr0" path="res://Systems/UI/Art/Escape menu icon with background.png" id="6_vovoe"]
 [ext_resource type="Texture2D" uid="uid://jhrk025jj4my" path="res://Systems/UI/Art/Inspect map icon with background.svg" id="7_vovoe"]
 [ext_resource type="Texture2D" uid="uid://cbbhqqu04pbqi" path="res://Systems/UI/Art/Settings Menu/Settings menu boat.svg" id="8_2bpht"]
+[ext_resource type="Script" uid="uid://cbakd6f3kmhd3" path="res://Systems/UI/open_skin_selection_button.gd" id="8_2t3r2"]
 [ext_resource type="Texture2D" uid="uid://lrtm8h1lyxqm" path="res://Systems/UI/Art/Settings Menu/Settings menu volume slider.svg" id="9_xo8aq"]
+[ext_resource type="Texture2D" uid="uid://bi5oxmmm8ftar" path="res://Systems/UI/Art/Skins menu background.svg" id="10_50h6r"]
+[ext_resource type="Shader" uid="uid://bxrnmyobj1e5s" path="res://Entities/Ball/Ball.gdshader" id="11_2t3r2"]
+[ext_resource type="Texture2D" uid="uid://bncw728e2u26b" path="res://Entities/Ball/Art/Ball.svg" id="11_h2tau"]
+[ext_resource type="Script" uid="uid://bnafuimrwfdde" path="res://Systems/UI/skin_selection_button.gd" id="12_b8hlr"]
 [ext_resource type="Texture2D" uid="uid://di2oh3xv2y1fj" path="res://Systems/UI/Art/Skins menu.svg" id="12_fxfak"]
+[ext_resource type="Texture2D" uid="uid://bynbsv7748h8t" path="res://Entities/Ball/Art/Football skin v2.svg" id="13_ppjn4"]
+[ext_resource type="Texture2D" uid="uid://bk68nohykltaa" path="res://Entities/Ball/Art/Basketball skin.svg" id="14_b8hlr"]
+[ext_resource type="Texture2D" uid="uid://ci0itiobagbcr" path="res://Entities/Ball/Art/Red ball skin.svg" id="15_8uawr"]
+[ext_resource type="Texture2D" uid="uid://bjkj2c0pdgp54" path="res://Systems/UI/Art/Padlock.svg" id="15_r02rw"]
+[ext_resource type="Texture2D" uid="uid://b5bc57yx7rrj6" path="res://Entities/Ball/Art/Heart skin.svg" id="16_r02rw"]
+[ext_resource type="Texture2D" uid="uid://1mwjr84l24h2" path="res://Entities/Ball/Art/Godot skin.svg" id="17_8f37p"]
+[ext_resource type="Script" uid="uid://c47xawyeugbrx" path="res://Systems/UI/close_skin_selection_button.gd" id="19_ppjn4"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t1yug"]
 texture = ExtResource("2_uhltn")
@@ -19,15 +31,19 @@ texture = ExtResource("2_uhltn")
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fjc7g"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_fjc7g"]
-font_size = 32
+font_size = 36
+font_color = Color(1, 0.96862745, 0.8156863, 1)
 outline_size = 4
+outline_color = Color(1, 0.96862745, 0.8156863, 1)
 shadow_size = 6
 shadow_color = Color(0, 0, 0, 0.23529412)
 shadow_offset = Vector2(3, 3)
 
 [sub_resource type="LabelSettings" id="LabelSettings_14tvy"]
-font_size = 48
+font_size = 54
+font_color = Color(1, 0.96862745, 0.8156863, 1)
 outline_size = 4
+outline_color = Color(1, 0.96862745, 0.8156863, 1)
 shadow_size = 6
 shadow_color = Color(0, 0, 0, 0.23529412)
 shadow_offset = Vector2(3, 3)
@@ -146,6 +162,154 @@ shadow_offset = Vector2(5, 5)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xo8aq"]
 bg_color = Color(0, 0, 0, 0.78431374)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ppjn4"]
+bg_color = Color(0.7294118, 0.5176471, 0.3254902, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.5058824, 0.32156864, 0.14901961, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.39215687)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b8hlr"]
+bg_color = Color(0.5330855, 0.37767985, 0.2323004, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.3682717, 0.22811633, 0.097003266, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.39215687)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8uawr"]
+bg_color = Color(0.85195184, 0.6122835, 0.38807777, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.5977742, 0.38162506, 0.17942107, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 6.0
+expand_margin_top = 6.0
+expand_margin_right = 6.0
+expand_margin_bottom = 6.0
+shadow_color = Color(0, 0, 0, 0.39215687)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r02rw"]
+bg_color = Color(0.75, 0.59775, 0.315, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(1, 0.83000004, 0.39999998, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(1, 0.83000004, 0.39999998, 0.47058824)
+shadow_size = 6
+
+[sub_resource type="LabelSettings" id="LabelSettings_txu8q"]
+font_size = 22
+font_color = Color(1, 0.83137256, 0.4, 1)
+outline_size = 4
+outline_color = Color(1, 0.83137256, 0.4, 1)
+shadow_size = 4
+shadow_color = Color(0, 0, 0, 0.23529412)
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gank0"]
+shader = ExtResource("11_2t3r2")
+shader_parameter/radius = 0.5
+shader_parameter/outline_size = 0.5
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/direction = Vector2(0, 0)
+shader_parameter/offset = Vector2(0, 0)
+shader_parameter/time = 0.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8f37p"]
+bg_color = Color(0.4, 0.4, 0.4, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.25, 0.25, 0.25, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fjc7g"]
+content_margin_bottom = 20.0
+bg_color = Color(0.6, 0.12, 0.12, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.5, 0.099999994, 0.099999994, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0, 0, 0, 0.39215687)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_50h6r"]
+content_margin_bottom = 20.0
+bg_color = Color(0.43569562, 0.07610186, 0.07610186, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.36078024, 0.061118793, 0.061118793, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0, 0, 0, 0.39215687)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2t3r2"]
+content_margin_bottom = 20.0
+bg_color = Color(0.70175606, 0.14718671, 0.14718671, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.58622074, 0.12407965, 0.12407965, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+expand_margin_left = 6.0
+expand_margin_top = 6.0
+expand_margin_right = 6.0
+expand_margin_bottom = 6.0
+shadow_color = Color(0, 0, 0, 0.39215687)
+shadow_size = 6
+
+[sub_resource type="LabelSettings" id="LabelSettings_6pas7"]
+font_size = 84
+outline_size = 8
+shadow_size = 12
+shadow_color = Color(0, 0, 0, 0.23529412)
+shadow_offset = Vector2(5, 5)
+
 [node name="UI" type="CanvasLayer" unique_id=1691093207]
 
 [node name="UIManager" type="Control" parent="." unique_id=2022582612]
@@ -175,10 +339,11 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_t1yug")
 custom_minimum_size = Vector2(249, 174)
 custom_maximum_size = Vector2(249, 174)
 layout_mode = 2
+theme_override_constants/separation = -8
 alignment = 1
 
 [node name="Spacer3" type="PanelContainer" parent="UIManager/StrokesPanel/StrokesVBox" unique_id=193035768]
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 63)
 layout_mode = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_fjc7g")
@@ -195,6 +360,7 @@ layout_mode = 2
 text = "0"
 label_settings = SubResource("LabelSettings_14tvy")
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="RightPanel" type="VBoxContainer" parent="UIManager" unique_id=736543184]
 layout_mode = 1
@@ -296,6 +462,7 @@ layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxTexture_2bpht")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_31m62")
 theme_override_styles/hover = SubResource("StyleBoxTexture_50h6r")
+script = ExtResource("8_2t3r2")
 
 [node name="AchievementsButton" type="Button" parent="UIManager/LeftPanel" unique_id=1259573194]
 custom_minimum_size = Vector2(116, 116)
@@ -391,6 +558,736 @@ grow_horizontal = 0
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_xo8aq")
 
+[node name="SkinSelectionMenu" type="Control" parent="UIManager" unique_id=1417346829]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="UIManager/SkinSelectionMenu" unique_id=1497865091]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.78431374)
+
+[node name="SelectionMenu" type="Control" parent="UIManager/SkinSelectionMenu" unique_id=432418980]
+custom_minimum_size = Vector2(836, 836)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -418.0
+offset_top = -418.0
+offset_right = 418.0
+offset_bottom = 418.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuBackground" type="TextureRect" parent="UIManager/SkinSelectionMenu/SelectionMenu" unique_id=1335163867]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("10_50h6r")
+
+[node name="GridContainer" type="GridContainer" parent="UIManager/SkinSelectionMenu/SelectionMenu" unique_id=367294530]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -249.0
+offset_top = -189.0
+offset_right = 249.0
+offset_bottom = 309.0025
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 57
+theme_override_constants/v_separation = 57
+columns = 3
+
+[node name="Slot1" type="Button" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer" unique_id=637835873]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_ppjn4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_b8hlr")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8uawr")
+script = ExtResource("12_b8hlr")
+
+[node name="Selected" type="Panel" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot1" unique_id=1845211962]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_r02rw")
+
+[node name="InUseLabel" type="Label" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot1/Selected" unique_id=1590290522]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -28.5
+offset_top = -31.0
+offset_right = 28.5
+grow_horizontal = 2
+text = "IN USE"
+label_settings = SubResource("LabelSettings_txu8q")
+
+[node name="SkinTexture" type="TextureRect" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot1" unique_id=1994252421]
+material = SubResource("ShaderMaterial_gank0")
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 114.0
+offset_bottom = 114.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("11_h2tau")
+
+[node name="Locked" type="Panel" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot1" unique_id=1716810084]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8f37p")
+
+[node name="LockedTexture" type="TextureRect" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot1/Locked" unique_id=578886277]
+custom_maximum_size = Vector2(68, 92)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("15_r02rw")
+
+[node name="Slot2" type="Button" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer" unique_id=1407784651]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_ppjn4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_b8hlr")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8uawr")
+script = ExtResource("12_b8hlr")
+skin = 1
+
+[node name="Selected" type="Panel" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot2" unique_id=782473801]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_r02rw")
+
+[node name="InUseLabel" type="Label" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot2/Selected" unique_id=999964258]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -28.5
+offset_top = -31.0
+offset_right = 28.5
+grow_horizontal = 2
+text = "IN USE"
+label_settings = SubResource("LabelSettings_txu8q")
+
+[node name="SkinTexture" type="TextureRect" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot2" unique_id=439714425]
+material = SubResource("ShaderMaterial_gank0")
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 114.0
+offset_bottom = 114.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("13_ppjn4")
+
+[node name="Locked" type="Panel" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot2" unique_id=116871331]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8f37p")
+
+[node name="LockedTexture" type="TextureRect" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot2/Locked" unique_id=1097355662]
+custom_maximum_size = Vector2(68, 92)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("15_r02rw")
+
+[node name="Slot3" type="Button" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer" unique_id=231502638]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_ppjn4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_b8hlr")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8uawr")
+script = ExtResource("12_b8hlr")
+skin = 2
+
+[node name="Selected" type="Panel" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot3" unique_id=2057009530]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_r02rw")
+
+[node name="InUseLabel" type="Label" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot3/Selected" unique_id=1331822741]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -28.5
+offset_top = -31.0
+offset_right = 28.5
+grow_horizontal = 2
+text = "IN USE"
+label_settings = SubResource("LabelSettings_txu8q")
+
+[node name="SkinTexture" type="TextureRect" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot3" unique_id=1208333930]
+material = SubResource("ShaderMaterial_gank0")
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 114.0
+offset_bottom = 114.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("14_b8hlr")
+
+[node name="Locked" type="Panel" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot3" unique_id=1922428268]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8f37p")
+
+[node name="LockedTexture" type="TextureRect" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot3/Locked" unique_id=1398585539]
+custom_maximum_size = Vector2(68, 92)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("15_r02rw")
+
+[node name="Slot4" type="Button" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer" unique_id=1724564095]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_ppjn4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_b8hlr")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8uawr")
+script = ExtResource("12_b8hlr")
+skin = 3
+
+[node name="Selected" type="Panel" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot4" unique_id=852021779]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_r02rw")
+
+[node name="InUseLabel" type="Label" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot4/Selected" unique_id=1901799034]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -28.5
+offset_top = -31.0
+offset_right = 28.5
+grow_horizontal = 2
+text = "IN USE"
+label_settings = SubResource("LabelSettings_txu8q")
+
+[node name="SkinTexture" type="TextureRect" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot4" unique_id=1352475252]
+material = SubResource("ShaderMaterial_gank0")
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 114.0
+offset_bottom = 114.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("15_8uawr")
+
+[node name="Locked" type="Panel" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot4" unique_id=1391002493]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8f37p")
+
+[node name="LockedTexture" type="TextureRect" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot4/Locked" unique_id=750217352]
+custom_maximum_size = Vector2(68, 92)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("15_r02rw")
+
+[node name="Slot5" type="Button" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer" unique_id=69014027]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_ppjn4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_b8hlr")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8uawr")
+script = ExtResource("12_b8hlr")
+skin = 4
+
+[node name="Selected" type="Panel" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot5" unique_id=1621170577]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_r02rw")
+
+[node name="InUseLabel" type="Label" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot5/Selected" unique_id=842827007]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -28.5
+offset_top = -31.0
+offset_right = 28.5
+grow_horizontal = 2
+text = "IN USE"
+label_settings = SubResource("LabelSettings_txu8q")
+
+[node name="SkinTexture" type="TextureRect" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot5" unique_id=829131467]
+material = SubResource("ShaderMaterial_gank0")
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 114.0
+offset_bottom = 114.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("16_r02rw")
+
+[node name="Locked" type="Panel" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot5" unique_id=547131077]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8f37p")
+
+[node name="LockedTexture" type="TextureRect" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot5/Locked" unique_id=1277867587]
+custom_maximum_size = Vector2(68, 92)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("15_r02rw")
+
+[node name="Slot6" type="Button" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer" unique_id=519182732]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_ppjn4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_b8hlr")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8uawr")
+script = ExtResource("12_b8hlr")
+skin = 5
+
+[node name="Selected" type="Panel" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot6" unique_id=1380492399]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_r02rw")
+
+[node name="InUseLabel" type="Label" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot6/Selected" unique_id=347963918]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -28.5
+offset_top = -31.0
+offset_right = 28.5
+grow_horizontal = 2
+text = "IN USE"
+label_settings = SubResource("LabelSettings_txu8q")
+
+[node name="SkinTexture" type="TextureRect" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot6" unique_id=2045429683]
+material = SubResource("ShaderMaterial_gank0")
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 114.0
+offset_bottom = 114.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("17_8f37p")
+
+[node name="Locked" type="Panel" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot6" unique_id=1961794651]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8f37p")
+
+[node name="LockedTexture" type="TextureRect" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot6/Locked" unique_id=1705013672]
+custom_maximum_size = Vector2(68, 92)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("15_r02rw")
+
+[node name="Slot7" type="Button" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer" unique_id=2113154487]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_ppjn4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_b8hlr")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8uawr")
+script = ExtResource("12_b8hlr")
+skin = 6
+
+[node name="Selected" type="Panel" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot7" unique_id=981907494]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_r02rw")
+
+[node name="InUseLabel" type="Label" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot7/Selected" unique_id=576177400]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -28.5
+offset_top = -31.0
+offset_right = 28.5
+grow_horizontal = 2
+text = "IN USE"
+label_settings = SubResource("LabelSettings_txu8q")
+
+[node name="SkinTexture" type="TextureRect" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot7" unique_id=740506630]
+material = SubResource("ShaderMaterial_gank0")
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 114.0
+offset_bottom = 114.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("11_h2tau")
+
+[node name="Locked" type="Panel" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot7" unique_id=1904861878]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8f37p")
+
+[node name="LockedTexture" type="TextureRect" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot7/Locked" unique_id=91918698]
+custom_maximum_size = Vector2(68, 92)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("15_r02rw")
+
+[node name="Slot8" type="Button" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer" unique_id=141340152]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_ppjn4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_b8hlr")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8uawr")
+script = ExtResource("12_b8hlr")
+skin = 7
+
+[node name="Selected" type="Panel" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot8" unique_id=553448780]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_r02rw")
+
+[node name="InUseLabel" type="Label" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot8/Selected" unique_id=1950961456]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -28.5
+offset_top = -31.0
+offset_right = 28.5
+grow_horizontal = 2
+text = "IN USE"
+label_settings = SubResource("LabelSettings_txu8q")
+
+[node name="SkinTexture" type="TextureRect" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot8" unique_id=536696456]
+material = SubResource("ShaderMaterial_gank0")
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 114.0
+offset_bottom = 114.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("11_h2tau")
+
+[node name="Locked" type="Panel" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot8" unique_id=586445212]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8f37p")
+
+[node name="LockedTexture" type="TextureRect" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot8/Locked" unique_id=679283741]
+custom_maximum_size = Vector2(68, 92)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("15_r02rw")
+
+[node name="Slot9" type="Button" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer" unique_id=1399986878]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_ppjn4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_b8hlr")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8uawr")
+script = ExtResource("12_b8hlr")
+skin = 8
+
+[node name="Selected" type="Panel" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot9" unique_id=8405816]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_r02rw")
+
+[node name="InUseLabel" type="Label" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot9/Selected" unique_id=748222191]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -28.5
+offset_top = -31.0
+offset_right = 28.5
+grow_horizontal = 2
+text = "IN USE"
+label_settings = SubResource("LabelSettings_txu8q")
+
+[node name="SkinTexture" type="TextureRect" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot9" unique_id=2137524754]
+material = SubResource("ShaderMaterial_gank0")
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 114.0
+offset_bottom = 114.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("11_h2tau")
+
+[node name="Locked" type="Panel" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot9" unique_id=1799628894]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8f37p")
+
+[node name="LockedTexture" type="TextureRect" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot9/Locked" unique_id=284911997]
+custom_maximum_size = Vector2(68, 92)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("15_r02rw")
+
+[node name="CloseSkinSelectionButton" type="Button" parent="UIManager/SkinSelectionMenu/SelectionMenu" unique_id=1195832329]
+custom_minimum_size = Vector2(80, 80)
+custom_maximum_size = Vector2(80, 80)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -100.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 100.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_fjc7g")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_50h6r")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2t3r2")
+text = "x"
+script = ExtResource("19_ppjn4")
+
+[node name="Title" type="Label" parent="UIManager/SkinSelectionMenu/SelectionMenu" unique_id=1306723708]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -118.5
+offset_top = 50.0
+offset_right = 118.5
+offset_bottom = 165.0
+grow_horizontal = 2
+text = "SKINS"
+label_settings = SubResource("LabelSettings_6pas7")
+
 [node name="SettingsMenuBoat" type="Sprite2D" parent="." unique_id=1745825818]
 visible = false
 position = Vector2(883, 521)
@@ -409,5 +1306,6 @@ position = Vector2(150, 3)
 texture = ExtResource("9_xo8aq")
 
 [node name="SkinsMenu" type="Sprite2D" parent="." unique_id=222889661]
+visible = false
 position = Vector2(964, 609)
 texture = ExtResource("12_fxfak")

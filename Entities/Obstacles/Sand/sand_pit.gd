@@ -19,8 +19,10 @@ func _ready() -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body == GameManager.ball:
+		GameManager.ball.isOnSandPit = true
 		GameManager.ball.linear_damp = dampingPower
 
 func _on_body_exited(body: Node2D) -> void:
 	if body == GameManager.ball:
+		GameManager.ball.isOnSandPit = false
 		GameManager.ball.linear_damp = 0

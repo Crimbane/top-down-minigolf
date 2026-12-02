@@ -34,6 +34,41 @@ var MapInfo: Dictionary[Map, MapData] = {
 var currentMap: Map = Map.Zero
 var centerOfCurrentMap: Vector2
 
+enum Skins { Default, Football, Basketball, Red, Heart, Godot, Snowflake, Skin8, Skin9 }
+var SkinInfo: Dictionary[Skins, SkinData] = {
+	Skins.Default: SkinData.new({
+		Locked = false
+	}),
+	Skins.Football: SkinData.new({
+		Locked = false
+	}),
+	Skins.Basketball: SkinData.new({
+		Locked = false
+	}),
+	Skins.Red: SkinData.new({
+		Locked = false
+	}),
+	Skins.Heart: SkinData.new({
+		Locked = false
+	}),
+	Skins.Godot: SkinData.new({
+		Locked = false
+	}),
+	Skins.Snowflake: SkinData.new({
+		Locked = true
+	}),
+	Skins.Skin8: SkinData.new({
+		Locked = true
+	}),
+	Skins.Skin9: SkinData.new({
+		Locked = true
+	})
+}
+var currentBallSkin: Skins = Skins.Default
+
+@warning_ignore("unused_signal")
+signal selection_changed
+
 func _ready() -> void:
 	pass
 
