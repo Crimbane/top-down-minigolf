@@ -24,6 +24,7 @@
 [ext_resource type="Script" uid="uid://c47xawyeugbrx" path="res://Systems/UI/close_skin_selection_button.gd" id="19_ppjn4"]
 [ext_resource type="Texture2D" uid="uid://c1ptclv7ehwhw" path="res://Entities/Ball/Art/Snowflake skin.svg" id="21_r02rw"]
 [ext_resource type="Texture2D" uid="uid://6aor302r63t7" path="res://Systems/UI/Art/Settings Menu/Settings background.png" id="23_8f37p"]
+[ext_resource type="Texture2D" uid="uid://dtm6014k8ejyr" path="res://Entities/Ball/Art/Bowling ball skin.svg" id="23_wyr30"]
 [ext_resource type="Script" uid="uid://cbllklmyj0x2x" path="res://Systems/UI/close_settings_menu_button.gd" id="24_imqfc"]
 [ext_resource type="Texture2D" uid="uid://cdfk08m1v52qm" path="res://Systems/UI/Art/Settings Menu/Settings menu boat rim.svg" id="25_imqfc"]
 [ext_resource type="Script" uid="uid://i8p00silg1v4" path="res://Systems/UI/volume_slider.gd" id="26_475vg"]
@@ -1294,7 +1295,7 @@ offset_right = 114.0
 offset_bottom = 114.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
-texture = ExtResource("11_h2tau")
+texture = ExtResource("23_wyr30")
 
 [node name="Locked" type="Panel" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot8" unique_id=586445212]
 visible = false

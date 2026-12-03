@@ -36,7 +36,7 @@ var MapInfo: Dictionary[Map, MapData] = {
 var currentMap: Map = Map.Zero
 var centerOfCurrentMap: Vector2
 
-enum Skins { Default, Football, Basketball, Red, Heart, Godot, Snowflake, Skin8, Skin9 }
+enum Skins { Default, Football, Basketball, Red, Heart, Godot, Snowflake, Bowlingball, Skin9 }
 var SkinInfo: Dictionary[Skins, SkinData] = {
 	Skins.Default: SkinData.new({
 		Locked = false
@@ -59,8 +59,8 @@ var SkinInfo: Dictionary[Skins, SkinData] = {
 	Skins.Snowflake: SkinData.new({
 		Locked = false
 	}),
-	Skins.Skin8: SkinData.new({
-		Locked = true
+	Skins.Bowlingball: SkinData.new({
+		Locked = false
 	}),
 	Skins.Skin9: SkinData.new({
 		Locked = true
