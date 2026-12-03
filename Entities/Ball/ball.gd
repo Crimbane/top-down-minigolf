@@ -42,6 +42,8 @@ func _ready() -> void:
 	powerGradient.add_point(0.5, Color(1.0, 1.0, 0.0))
 	powerGradient.set_color(2, Color(1.0, 0.0, 0.0))
 	
+	resetShader()
+	
 	input_event.connect(_on_input_event)
 	sleeping_state_changed.connect(_on_sleeping_changed)
 	body_entered.connect(_on_collision)
@@ -156,8 +158,8 @@ func _on_collision(collisionObject: Node) -> void:
 		collisionObject.playBounceAnimation()
 		linear_velocity = linear_velocity.normalized() * collisionObject.bouncePower
 	if isAiming:
-			isAiming = false
-			shootingPowerLine.visible = false
+		isAiming = false
+		shootingPowerLine.visible = false
 	
 	calculateShaderRolling()
 	shaderMaterial.set_shader_parameter("direction", -linear_velocity.normalized())
@@ -195,3 +197,10 @@ func updateBallVisual(hover: bool) -> void:
 		texture.scale = Vector2(0.1, 0.1)
 		shaderMaterial.set_shader_parameter("outline_size", 0.5)
 		shaderMaterial.set_shader_parameter("outline_color", Color(0.0, 0.0, 0.0, 1.0))
+
+func resetShader() -> void:
+	shaderMaterial.set_shader_parameter("outline_size", 0.5)
+	shaderMaterial.set_shader_parameter("outline_color", Color(0.0, 0.0, 0.0, 1.0))
+	shaderMaterial.set_shader_parameter("direction", Vector2.ZERO)
+	shaderMaterial.set_shader_parameter("offset", Vector2.ZERO)
+	shaderMaterial.set_shader_parameter("time", 0.0)

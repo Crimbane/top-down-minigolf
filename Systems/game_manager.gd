@@ -1,6 +1,8 @@
 extends Node
 
 
+const MAIN_MENU: String = "res://Stages/Main Menu/main_menu.tscn"
+
 var uiManager: UIManager
 var mapContainer: Node2D
 var mapInspectCam: Camera2D
@@ -98,7 +100,7 @@ func changeMap(nextMap: Map) -> void:
 	strokes = 0
 	
 	uiManager.updateLabels()
-	uiManager.InspectModePanel.visible = false
+	uiManager.inspectModePanel.visible = false
 
 
 func changeCam(_nextCam: Camera2D = null) -> void:
@@ -108,7 +110,7 @@ func changeCam(_nextCam: Camera2D = null) -> void:
 		ball.arrow.visible = false
 		ball.animationPlayer.current_animation = ""
 		
-		uiManager.InspectModePanel.visible = true
+		uiManager.inspectModePanel.visible = true
 		
 		mapInspectCam.position = centerOfCurrentMap
 		mapInspectCam.make_current()
@@ -117,6 +119,6 @@ func changeCam(_nextCam: Camera2D = null) -> void:
 			ball.arrow.visible = true
 			ball.animationPlayer.current_animation = ball.arrowBounceAnimation
 		
-		uiManager.InspectModePanel.visible = false
+		uiManager.inspectModePanel.visible = false
 		
 		ballCam.make_current()

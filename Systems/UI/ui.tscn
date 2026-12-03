@@ -8,15 +8,13 @@
 [ext_resource type="Script" uid="uid://dxsa1n0pe246k" path="res://Systems/UI/inspect_map_button.gd" id="4_xo8aq"]
 [ext_resource type="Texture2D" uid="uid://b8cp1qe4c064s" path="res://Systems/UI/Art/Paper notes wood background.png" id="5_mumph"]
 [ext_resource type="Texture2D" uid="uid://drs4ykjtbswr0" path="res://Systems/UI/Art/Escape menu icon with background.png" id="6_vovoe"]
+[ext_resource type="Script" uid="uid://onvxaq207ih7" path="res://Systems/UI/open_escape_menu_button.gd" id="7_kdiue"]
 [ext_resource type="Texture2D" uid="uid://jhrk025jj4my" path="res://Systems/UI/Art/Inspect map icon with background.svg" id="7_vovoe"]
-[ext_resource type="Texture2D" uid="uid://cbbhqqu04pbqi" path="res://Systems/UI/Art/Settings Menu/Settings menu boat.svg" id="8_2bpht"]
 [ext_resource type="Script" uid="uid://cbakd6f3kmhd3" path="res://Systems/UI/open_skin_selection_button.gd" id="8_2t3r2"]
-[ext_resource type="Texture2D" uid="uid://lrtm8h1lyxqm" path="res://Systems/UI/Art/Settings Menu/Settings menu volume slider.svg" id="9_xo8aq"]
 [ext_resource type="Texture2D" uid="uid://bi5oxmmm8ftar" path="res://Systems/UI/Art/Skins menu background.svg" id="10_50h6r"]
 [ext_resource type="Shader" uid="uid://bxrnmyobj1e5s" path="res://Entities/Ball/Ball.gdshader" id="11_2t3r2"]
 [ext_resource type="Texture2D" uid="uid://bncw728e2u26b" path="res://Entities/Ball/Art/Ball.svg" id="11_h2tau"]
 [ext_resource type="Script" uid="uid://bnafuimrwfdde" path="res://Systems/UI/skin_selection_button.gd" id="12_b8hlr"]
-[ext_resource type="Texture2D" uid="uid://di2oh3xv2y1fj" path="res://Systems/UI/Art/Skins menu.svg" id="12_fxfak"]
 [ext_resource type="Texture2D" uid="uid://bynbsv7748h8t" path="res://Entities/Ball/Art/Football skin v2.svg" id="13_ppjn4"]
 [ext_resource type="Texture2D" uid="uid://bk68nohykltaa" path="res://Entities/Ball/Art/Basketball skin.svg" id="14_b8hlr"]
 [ext_resource type="Texture2D" uid="uid://ci0itiobagbcr" path="res://Entities/Ball/Art/Red ball skin.svg" id="15_8uawr"]
@@ -24,6 +22,13 @@
 [ext_resource type="Texture2D" uid="uid://b5bc57yx7rrj6" path="res://Entities/Ball/Art/Heart skin.svg" id="16_r02rw"]
 [ext_resource type="Texture2D" uid="uid://1mwjr84l24h2" path="res://Entities/Ball/Art/Godot skin.svg" id="17_8f37p"]
 [ext_resource type="Script" uid="uid://c47xawyeugbrx" path="res://Systems/UI/close_skin_selection_button.gd" id="19_ppjn4"]
+[ext_resource type="Texture2D" uid="uid://c1ptclv7ehwhw" path="res://Entities/Ball/Art/Snowflake skin.svg" id="21_r02rw"]
+[ext_resource type="Texture2D" uid="uid://6aor302r63t7" path="res://Systems/UI/Art/Settings Menu/Settings background.png" id="23_8f37p"]
+[ext_resource type="Script" uid="uid://cbllklmyj0x2x" path="res://Systems/UI/close_settings_menu_button.gd" id="24_imqfc"]
+[ext_resource type="Texture2D" uid="uid://cdfk08m1v52qm" path="res://Systems/UI/Art/Settings Menu/Settings menu boat rim.svg" id="25_imqfc"]
+[ext_resource type="Script" uid="uid://i8p00silg1v4" path="res://Systems/UI/volume_slider.gd" id="26_475vg"]
+[ext_resource type="Script" uid="uid://b5vxvl0354lqe" path="res://Systems/UI/quit_game_button.gd" id="27_imqfc"]
+[ext_resource type="Script" uid="uid://d242p2dk75bks" path="res://Systems/UI/return_to_main_menu_button.gd" id="27_kdiue"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t1yug"]
 texture = ExtResource("2_uhltn")
@@ -162,6 +167,15 @@ shadow_offset = Vector2(5, 5)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xo8aq"]
 bg_color = Color(0, 0, 0, 0.78431374)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nrqo6"]
+bg_color = Color(0, 0, 0, 0)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+shadow_color = Color(0, 0, 0, 0.47058824)
+shadow_size = 24
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ppjn4"]
 bg_color = Color(0.7294118, 0.5176471, 0.3254902, 1)
 border_width_left = 6
@@ -251,8 +265,12 @@ corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
-shadow_color = Color(0, 0, 0, 0)
-shadow_size = 6
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+shadow_color = Color(0, 0, 0, 0.23529412)
+shadow_size = 8
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fjc7g"]
 content_margin_bottom = 20.0
@@ -309,6 +327,106 @@ outline_size = 8
 shadow_size = 12
 shadow_color = Color(0, 0, 0, 0.23529412)
 shadow_offset = Vector2(5, 5)
+
+[sub_resource type="Gradient" id="Gradient_imqfc"]
+colors = PackedColorArray(0.9, 0.63, 0.35999995, 1, 0.9019608, 0.6313726, 0.36078432, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rq576"]
+gradient = SubResource("Gradient_imqfc")
+width = 80
+height = 15
+
+[sub_resource type="Gradient" id="Gradient_kdiue"]
+colors = PackedColorArray(1.0483618, 0.7364165, 0.4244713, 1, 1.0483618, 0.7364165, 0.4244713, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_475vg"]
+gradient = SubResource("Gradient_kdiue")
+width = 80
+height = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rq576"]
+bg_color = Color(0.6117647, 0.4, 0.20784314, 1)
+border_width_left = 4
+border_width_right = 4
+border_color = Color(0.47843137, 0.31764707, 0.16470589, 1)
+expand_margin_left = 36.0
+expand_margin_right = 36.0
+shadow_color = Color(0, 0, 0, 0.15686275)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_85hk8"]
+bg_color = Color(0.8117647, 0.54509807, 0.2784314, 1)
+border_width_left = 4
+border_width_right = 4
+border_color = Color(0.6901961, 0.4627451, 0.23529412, 1)
+expand_margin_left = 36.0
+expand_margin_right = 36.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fi2f8"]
+bg_color = Color(0.87476546, 0.58745176, 0.30013812, 1)
+border_width_left = 4
+border_width_right = 4
+border_color = Color(0.74578065, 0.50103194, 0.25628328, 1)
+expand_margin_left = 36.0
+expand_margin_right = 36.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_imqfc"]
+font_size = 36
+font_color = Color(1.048, 0.736, 0.424, 1)
+outline_size = 4
+outline_color = Color(1, 0.7372549, 0.42352942, 1)
+shadow_size = 5
+shadow_color = Color(0, 0, 0, 0.15686275)
+shadow_offset = Vector2(-2, 2)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nrqo6"]
+texture = ExtResource("25_imqfc")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_txu8q"]
+bg_color = Color(0.7294118, 0.5176471, 0.3254902, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.5058824, 0.32156864, 0.14901961, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0, 0, 0, 0.39215687)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_475vg"]
+bg_color = Color(0.5330855, 0.37767985, 0.2323004, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.3682717, 0.22811633, 0.097003266, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0, 0, 0, 0.39215687)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wyr30"]
+bg_color = Color(0.85195184, 0.6122835, 0.38807777, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.5977742, 0.38162506, 0.17942107, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+expand_margin_left = 6.0
+expand_margin_top = 6.0
+expand_margin_right = 6.0
+expand_margin_bottom = 6.0
+shadow_color = Color(0, 0, 0, 0.39215687)
+shadow_size = 6
 
 [node name="UI" type="CanvasLayer" unique_id=1691093207]
 
@@ -455,6 +573,7 @@ layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxTexture_oc4l8")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_xo8aq")
 theme_override_styles/hover = SubResource("StyleBoxTexture_fxfak")
+script = ExtResource("7_kdiue")
 
 [node name="SkinsButton" type="Button" parent="UIManager/LeftPanel" unique_id=2047385862]
 custom_minimum_size = Vector2(116, 116)
@@ -601,6 +720,17 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("10_50h6r")
 
+[node name="DropShadow" type="Panel" parent="UIManager/SkinSelectionMenu/SelectionMenu/MenuBackground" unique_id=1615798352]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_nrqo6")
+
 [node name="GridContainer" type="GridContainer" parent="UIManager/SkinSelectionMenu/SelectionMenu" unique_id=367294530]
 layout_mode = 1
 anchors_preset = 8
@@ -670,6 +800,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_8f37p")
 
 [node name="LockedTexture" type="TextureRect" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot1/Locked" unique_id=578886277]
@@ -741,6 +872,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_8f37p")
 
 [node name="LockedTexture" type="TextureRect" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot2/Locked" unique_id=1097355662]
@@ -812,6 +944,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_8f37p")
 
 [node name="LockedTexture" type="TextureRect" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot3/Locked" unique_id=1398585539]
@@ -883,6 +1016,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_8f37p")
 
 [node name="LockedTexture" type="TextureRect" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot4/Locked" unique_id=750217352]
@@ -954,6 +1088,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_8f37p")
 
 [node name="LockedTexture" type="TextureRect" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot5/Locked" unique_id=1277867587]
@@ -1025,6 +1160,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_8f37p")
 
 [node name="LockedTexture" type="TextureRect" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot6/Locked" unique_id=1705013672]
@@ -1086,7 +1222,7 @@ offset_right = 114.0
 offset_bottom = 114.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
-texture = ExtResource("11_h2tau")
+texture = ExtResource("21_r02rw")
 
 [node name="Locked" type="Panel" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot7" unique_id=1904861878]
 visible = false
@@ -1096,6 +1232,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_8f37p")
 
 [node name="LockedTexture" type="TextureRect" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot7/Locked" unique_id=91918698]
@@ -1167,6 +1304,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_8f37p")
 
 [node name="LockedTexture" type="TextureRect" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot8/Locked" unique_id=679283741]
@@ -1238,6 +1376,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_8f37p")
 
 [node name="LockedTexture" type="TextureRect" parent="UIManager/SkinSelectionMenu/SelectionMenu/GridContainer/Slot9/Locked" unique_id=284911997]
@@ -1268,6 +1407,9 @@ offset_top = 20.0
 offset_right = -20.0
 offset_bottom = 100.0
 grow_horizontal = 0
+theme_override_colors/font_color = Color(0.99, 0.2475, 0.2475, 1)
+theme_override_colors/font_pressed_color = Color(0.33, 0.0825, 0.0825, 1)
+theme_override_colors/font_hover_color = Color(1, 0.8, 0.8533333, 1)
 theme_override_font_sizes/font_size = 64
 theme_override_styles/normal = SubResource("StyleBoxFlat_fjc7g")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_50h6r")
@@ -1288,24 +1430,266 @@ grow_horizontal = 2
 text = "SKINS"
 label_settings = SubResource("LabelSettings_6pas7")
 
-[node name="SettingsMenuBoat" type="Sprite2D" parent="." unique_id=1745825818]
+[node name="EscapeMenu" type="Control" parent="UIManager" unique_id=134550575]
+unique_name_in_owner = true
 visible = false
-position = Vector2(883, 521)
-texture = ExtResource("8_2bpht")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="SettingsMenuVolumeSlider" type="Sprite2D" parent="SettingsMenuBoat" unique_id=74119522]
-position = Vector2(6, 2)
-texture = ExtResource("9_xo8aq")
+[node name="Background" type="ColorRect" parent="UIManager/EscapeMenu" unique_id=1888976565]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.78431374)
 
-[node name="SettingsMenuVolumeSlider2" type="Sprite2D" parent="SettingsMenuBoat" unique_id=272715120]
-position = Vector2(-131, 1)
-texture = ExtResource("9_xo8aq")
+[node name="MenuPanel" type="Control" parent="UIManager/EscapeMenu" unique_id=437543489]
+custom_minimum_size = Vector2(836, 836)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -418.0
+offset_top = -418.0
+offset_right = 418.0
+offset_bottom = 418.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="SettingsMenuVolumeSlider3" type="Sprite2D" parent="SettingsMenuBoat" unique_id=1968672020]
-position = Vector2(150, 3)
-texture = ExtResource("9_xo8aq")
+[node name="MenuBackground" type="TextureRect" parent="UIManager/EscapeMenu/MenuPanel" unique_id=141461460]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("23_8f37p")
 
-[node name="SkinsMenu" type="Sprite2D" parent="." unique_id=222889661]
-visible = false
-position = Vector2(964, 609)
-texture = ExtResource("12_fxfak")
+[node name="DropShadow" type="Panel" parent="UIManager/EscapeMenu/MenuPanel/MenuBackground" unique_id=1217426909]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_nrqo6")
+
+[node name="CloseSettingsMenuButton" type="Button" parent="UIManager/EscapeMenu/MenuPanel" unique_id=1091508235]
+custom_minimum_size = Vector2(80, 80)
+custom_maximum_size = Vector2(80, 80)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -100.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 100.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.99, 0.2475, 0.2475, 1)
+theme_override_colors/font_pressed_color = Color(0.33, 0.0825, 0.0825, 1)
+theme_override_colors/font_hover_color = Color(1, 0.8, 0.8533333, 1)
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_fjc7g")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_50h6r")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2t3r2")
+text = "x"
+script = ExtResource("24_imqfc")
+
+[node name="Title" type="Label" parent="UIManager/EscapeMenu/MenuPanel" unique_id=2043119896]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -118.5
+offset_top = 50.0
+offset_right = 118.5
+offset_bottom = 165.0
+grow_horizontal = 2
+text = "SETTINGS"
+label_settings = SubResource("LabelSettings_6pas7")
+
+[node name="VolumeSliders" type="HBoxContainer" parent="UIManager/EscapeMenu/MenuPanel" unique_id=616652823]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -232.0
+offset_top = -102.0
+offset_right = 175.0
+offset_bottom = 103.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 60
+alignment = 1
+
+[node name="MasterVolumeSlider" type="VSlider" parent="UIManager/EscapeMenu/MenuPanel/VolumeSliders" unique_id=148262066]
+custom_minimum_size = Vector2(80, 210)
+layout_mode = 2
+theme_override_icons/grabber = SubResource("GradientTexture2D_rq576")
+theme_override_icons/grabber_highlight = SubResource("GradientTexture2D_475vg")
+theme_override_styles/slider = SubResource("StyleBoxFlat_rq576")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_85hk8")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_fi2f8")
+max_value = 1.0
+step = 0.001
+script = ExtResource("26_475vg")
+busName = "Master"
+
+[node name="MasterVolumeLabel" type="Label" parent="UIManager/EscapeMenu/MenuPanel/VolumeSliders/MasterVolumeSlider" unique_id=1721271554]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -25.0
+offset_top = 70.0
+offset_right = 115.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -1.5707964
+text = "MASTER"
+label_settings = SubResource("LabelSettings_imqfc")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MusicVolumeSlider" type="VSlider" parent="UIManager/EscapeMenu/MenuPanel/VolumeSliders" unique_id=1902354508]
+custom_minimum_size = Vector2(80, 210)
+layout_mode = 2
+theme_override_icons/grabber = SubResource("GradientTexture2D_rq576")
+theme_override_icons/grabber_highlight = SubResource("GradientTexture2D_475vg")
+theme_override_styles/slider = SubResource("StyleBoxFlat_rq576")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_85hk8")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_fi2f8")
+max_value = 1.0
+step = 0.001
+script = ExtResource("26_475vg")
+busName = "Music"
+
+[node name="MusicVolumeLabel" type="Label" parent="UIManager/EscapeMenu/MenuPanel/VolumeSliders/MusicVolumeSlider" unique_id=956338810]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -25.0
+offset_top = 70.0
+offset_right = 115.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -1.5707964
+text = "MUSIC"
+label_settings = SubResource("LabelSettings_imqfc")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SFXVolumeSlider" type="VSlider" parent="UIManager/EscapeMenu/MenuPanel/VolumeSliders" unique_id=113101356]
+custom_minimum_size = Vector2(80, 210)
+layout_mode = 2
+theme_override_icons/grabber = SubResource("GradientTexture2D_rq576")
+theme_override_icons/grabber_highlight = SubResource("GradientTexture2D_475vg")
+theme_override_styles/slider = SubResource("StyleBoxFlat_rq576")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_85hk8")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_fi2f8")
+max_value = 1.0
+step = 0.001
+script = ExtResource("26_475vg")
+busName = "SFX"
+
+[node name="SFXVolumeLabel" type="Label" parent="UIManager/EscapeMenu/MenuPanel/VolumeSliders/SFXVolumeSlider" unique_id=1609892269]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -25.0
+offset_top = 70.0
+offset_right = 115.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -1.5707964
+text = "SFX"
+label_settings = SubResource("LabelSettings_imqfc")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BoatRim" type="PanelContainer" parent="UIManager/EscapeMenu/MenuPanel" unique_id=1184973115]
+custom_minimum_size = Vector2(841, 269)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -457.0
+offset_top = -136.0
+offset_right = 384.0
+offset_bottom = 133.0011
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_nrqo6")
+
+[node name="Buttons" type="HBoxContainer" parent="UIManager/EscapeMenu/MenuPanel" unique_id=524885413]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -170.0
+offset_top = -144.0
+offset_right = 170.0
+offset_bottom = -44.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 46
+alignment = 1
+
+[node name="MainMenuButton" type="Button" parent="UIManager/EscapeMenu/MenuPanel/Buttons" unique_id=1636748921]
+custom_minimum_size = Vector2(340, 100)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.7975, 0.55, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.79607844, 0.54901963, 1)
+theme_override_colors/font_hover_color = Color(1, 0.79607844, 0.54901963, 1)
+theme_override_colors/font_outline_color = Color(1, 0.79607844, 0.54901963, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_txu8q")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_475vg")
+theme_override_styles/hover = SubResource("StyleBoxFlat_wyr30")
+text = "MAIN MENU"
+script = ExtResource("27_kdiue")
+
+[node name="QuitGameButton" type="Button" parent="UIManager/EscapeMenu/MenuPanel/Buttons" unique_id=1893181983]
+custom_minimum_size = Vector2(340, 100)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.7975, 0.55, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.79607844, 0.54901963, 1)
+theme_override_colors/font_hover_color = Color(1, 0.79607844, 0.54901963, 1)
+theme_override_colors/font_outline_color = Color(1, 0.79607844, 0.54901963, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_txu8q")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_475vg")
+theme_override_styles/hover = SubResource("StyleBoxFlat_wyr30")
+text = "QUIT GAME"
+script = ExtResource("27_imqfc")
