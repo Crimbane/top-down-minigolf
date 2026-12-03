@@ -55,7 +55,7 @@ var SkinInfo: Dictionary[Skins, SkinData] = {
 		Locked = false
 	}),
 	Skins.Snowflake: SkinData.new({
-		Locked = true
+		Locked = false
 	}),
 	Skins.Skin8: SkinData.new({
 		Locked = true

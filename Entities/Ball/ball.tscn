@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://b87d1ha7ois0k" path="res://Systems/UI/Art/Indicator arrow.svg" id="7_0euoy"]
 [ext_resource type="Texture2D" uid="uid://ci0itiobagbcr" path="res://Entities/Ball/Art/Red ball skin.svg" id="8_m50eh"]
 [ext_resource type="Texture2D" uid="uid://b5bc57yx7rrj6" path="res://Entities/Ball/Art/Heart skin.svg" id="8_xa7jn"]
+[ext_resource type="Texture2D" uid="uid://c1ptclv7ehwhw" path="res://Entities/Ball/Art/Snowflake skin.svg" id="9_6t63k"]
 [ext_resource type="Shader" uid="uid://b8dqykmq265vu" path="res://Entities/Ball/powerline_outline.gdshader" id="10_xa7jn"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_eglru"]
@@ -75,6 +76,14 @@ animations = [{
 }],
 "loop": 1,
 "name": &"red",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_6t63k")
+}],
+"loop": 1,
+"name": &"snowflake",
 "speed": 5.0
 }]
 
@@ -147,7 +156,7 @@ shape = SubResource("CircleShape2D_fjc7g")
 material = SubResource("ShaderMaterial_nrqo6")
 scale = Vector2(0.1, 0.1)
 sprite_frames = SubResource("SpriteFrames_fjc7g")
-animation = &"heart"
+animation = &"snowflake"
 
 [node name="Trail" type="Line2D" parent="Texture" unique_id=1153866626]
 top_level = true
