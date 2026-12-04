@@ -10,12 +10,15 @@ var mapNode: Node
 var tileMapLayer: TileMapLayer
 var ballCam: Camera2D
 var ball: Ball
+var flag: Flag
 
 var currentHole: int = 0
 var currentHolePar: int = 0
 var strokes: int = 0
 
-enum Map { TestTwo = -2, TestOne = -1, Zero, One, Two }
+var scorecard: Dictionary[Map, Dictionary] = {}
+
+enum Map { TestTwo = -2, TestOne = -1, Zero, One, Two, Three }
 var MapInfo: Dictionary[Map, MapData] = {
 	Map.TestOne: MapData.new({
 		MapPath = "res://Stages/Maps/test_map.tscn",
@@ -31,6 +34,15 @@ var MapInfo: Dictionary[Map, MapData] = {
 		MapPath = "res://Stages/Maps/map_1.tscn",
 		HoleNumber = 1,
 		ParNumber = 2
+	}),Map.Two: MapData.new({
+		MapPath = "res://Stages/Maps/map_2.tscn",
+		HoleNumber = 2,
+		ParNumber = 0
+	}),
+	Map.Three: MapData.new({
+		MapPath = "res://Stages/Maps/map_3.tscn",
+		HoleNumber = 3,
+		ParNumber = 3
 	})
 }
 var currentMap: Map = Map.Zero
@@ -76,8 +88,68 @@ func _ready() -> void:
 
 func addStrokes(value: int = 1) -> void:
 	strokes += value
+	scorecard[currentMap]["strokes"] = strokes
 	uiManager.updateLabels()
 
+func getTotalStrokes() -> int:
+	var total: int = 0
+	for holeData in scorecard.values():
+		total += holeData["strokes"]
+	return total
+
+func getTotalPar() -> int:
+	var total: int = 0
+	for holeData in scorecard.values():
+		total += holeData["par"]
+	return total
+
+func getScoreName() -> String:
+	if strokes == 1:
+		SoundManager.playHoleInOneSound()
+		return "Hole-in-One!"
+	var diff: int = strokes - MapInfo[currentMap].ParNumber
+	
+	match diff:
+		-4:
+			SoundManager.playCondorSound()
+			return "Condor"
+		-3:
+			SoundManager.playalbatrossSound()
+			return "Albatross"
+		-2:
+			SoundManager.playeagleSound()
+			return "Eagle"
+		-1:
+			SoundManager.playbirdieSound()
+			return "Birdie"
+		0:
+			SoundManager.playParfectSound()
+			return "Parfect"
+		1:
+			SoundManager.playbogeySound()
+			return "Bogey"
+		2:
+			SoundManager.playdoubleBogeySound()
+			return "Double Bogey"
+		3:
+			SoundManager.playTripleBogeySound()
+			return "Triple Bogey"
+		_:
+			if diff > 3:
+				return str(diff) + " over Par"
+			return str(diff) + " Strokes"
+
+func holeCompleted() -> void:
+	uiManager.scoreNameLabel.visible = true
+	
+	uiManager.updateScorecard()
+	
+	await get_tree().create_timer(4.5).timeout
+	var nextMap: Map = (currentMap + 1) as Map
+	if MapInfo.has(nextMap):
+		changeMap(nextMap)
+	else:
+		print("You completed all maps!")
 
 func changeMap(nextMap: Map) -> void:
 	if nextMap == currentMap:
@@ -98,8 +170,13 @@ func changeMap(nextMap: Map) -> void:
 	currentHole = MapInfo[nextMap].HoleNumber
 	currentHolePar = MapInfo[nextMap].ParNumber
 	strokes = 0
+	scorecard[currentMap] = {
+		"strokes": 0,
+		"par": currentHolePar
+	}
 	
 	uiManager.updateLabels()
+	uiManager.scoreNameLabel.visible = false
 	uiManager.inspectModePanel.visible = false
 
 
@@ -114,6 +191,8 @@ func changeCam(_nextCam: Camera2D = null) -> void:
 		
 		mapInspectCam.position = centerOfCurrentMap
 		mapInspectCam.make_current()
+		
+		flag.playDropPinAnimation()
 	else:
 		if ball.sleeping:
 			ball.arrow.visible = true
@@ -122,3 +201,5 @@ func changeCam(_nextCam: Camera2D = null) -> void:
 		uiManager.inspectModePanel.visible = false
 		
 		ballCam.make_current()
+		
+		flag.stopDropPinAnimation(3)

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cv4w4lfmavwnx"
+path="res://.godot/imported/Triple Bogey - Player Wins.wav-641879cd1fc6d2fac1f7aa45d9ec38ef.sample"
+
+[deps]
+
+source_file="res://Assets/Audio/SFX/Triple Bogey - Player Wins.wav"
+dest_files=["res://.godot/imported/Triple Bogey - Player Wins.wav-641879cd1fc6d2fac1f7aa45d9ec38ef.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
