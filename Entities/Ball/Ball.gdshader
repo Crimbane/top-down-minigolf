@@ -8,6 +8,12 @@ uniform vec2 direction = vec2(0.0, 0.0);
 uniform vec2 offset = vec2(0.0, 0.0);
 uniform float time: hint_range(0.0, 3600.0);
 
+varying vec4 modulate;
+
+void vertex() {
+	modulate = COLOR;
+}
+
 void fragment() {
 	COLOR = texture(TEXTURE, mod(UV + (time * direction + offset), 1.0));
 	
@@ -17,4 +23,5 @@ void fragment() {
 	COLOR.rgb = mix(outline_color.rgb, COLOR.rgb, outline_mask);
 	COLOR.rgb = mix(COLOR.rgb, outline_color.rgb, shade_mask);
 	COLOR.a = step(distance(UV, center), radius -0.0014);
+	COLOR *= modulate;
 }

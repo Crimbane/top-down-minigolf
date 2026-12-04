@@ -9,7 +9,7 @@ var viewportSize: Vector2
 
 func _ready() -> void:
 	GameManager.mapContainer = self
-	GameManager.changeMap(GameManager.Map.Three)
+	GameManager.changeMap(GameManager.Map.One)
 	
 	viewportSize = get_viewport_rect().size
 	

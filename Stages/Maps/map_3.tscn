@@ -21,10 +21,6 @@ position = Vector2(392.00006, 376.00003)
 rotation = 0.7853982
 scale = Vector2(1.5, 1)
 
-[node name="Wall2" parent="." unique_id=1101243529 instance=ExtResource("3_iv6ux")]
-position = Vector2(520, -49)
-rotation = 1.5707964
-
 [node name="Spinner" parent="." unique_id=1317019962 instance=ExtResource("6_hj31k")]
 position = Vector2(646, 286)
 spinningDir = -1

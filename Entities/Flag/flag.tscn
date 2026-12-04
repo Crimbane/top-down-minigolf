@@ -3,6 +3,45 @@
 [ext_resource type="Texture2D" uid="uid://csvja6uq8eqn5" path="res://Entities/Flag/Art/Flag hole.svg" id="1_k18xe"]
 [ext_resource type="Script" uid="uid://crkpgndsdj6kh" path="res://Entities/Flag/flag.gd" id="1_ojgo0"]
 [ext_resource type="Texture2D" uid="uid://bwsah32k5huhv" path="res://Entities/Flag/Art/Flag pole.svg" id="2_ojgo0"]
+[ext_resource type="Texture2D" uid="uid://cdbvg3qb08mna" path="res://Systems/UI/Art/Flag pin drop.svg" id="4_x7bt4"]
+
+[sub_resource type="Animation" id="Animation_x7bt4"]
+resource_name = "Drop Pin Bounce"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PinDrop:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -65), Vector2(0, -75), Vector2(0, -65)]
+}
+
+[sub_resource type="Animation" id="Animation_ohwca"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PinDrop:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -65)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ohwca"]
+_data = {
+&"Drop Pin Bounce": SubResource("Animation_x7bt4"),
+&"RESET": SubResource("Animation_ohwca")
+}
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_t1yug"]
 radius = 25.0
@@ -12,13 +51,28 @@ collision_layer = 8
 script = ExtResource("1_ojgo0")
 
 [node name="Hole" type="Sprite2D" parent="." unique_id=536056713]
-scale = Vector2(0.85, 0.85)
+scale = Vector2(0.425, 0.425)
 texture = ExtResource("1_k18xe")
 
 [node name="Pole" type="Sprite2D" parent="." unique_id=1650065466]
 visible = false
 z_index = 1
 texture = ExtResource("2_ojgo0")
+
+[node name="PinDrop" type="Sprite2D" parent="." unique_id=1735156334]
+visible = false
+position = Vector2(0, -65)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("4_x7bt4")
+
+[node name="Shadow" type="Sprite2D" parent="PinDrop" unique_id=1395184632]
+self_modulate = Color(0.011764706, 0.011764706, 0.011764706, 0.16470589)
+show_behind_parent = true
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("4_x7bt4")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=128478293]
+libraries/ = SubResource("AnimationLibrary_ohwca")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1633552582]
 shape = SubResource("CircleShape2D_t1yug")

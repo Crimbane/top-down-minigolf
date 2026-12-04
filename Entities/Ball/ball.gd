@@ -27,6 +27,7 @@ var wasTeleported: bool = false
 var isOnSandPit: bool = false
 var isAiming: bool = false
 var waitForSleep: bool = false
+var completedHole: bool = false
 var time: float = 0.0
 
 var powerGradient: Gradient = Gradient.new()
@@ -97,7 +98,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			animationPlayer.current_animation = arrowBounceAnimation
 
 func _on_input_event(_viewport: Viewport, event: InputEvent, _shape_idx: int) -> void:
-	if event.is_action_pressed("Left Click") and not GameManager.mapInspectCam.is_current():
+	if event.is_action_pressed("Left Click") and not GameManager.mapInspectCam.is_current() and not completedHole:
 		if not isAiming and sleeping and shaderMaterial and texture:
 			isAiming = true
 			shootingPowerLine.visible = true
@@ -111,7 +112,7 @@ func _on_input_event(_viewport: Viewport, event: InputEvent, _shape_idx: int) ->
 func _on_sleeping_changed() -> void:
 	if shaderMaterial and animationPlayer and arrow:
 		if sleeping:
-			if not GameManager.mapInspectCam.is_current():
+			if not GameManager.mapInspectCam.is_current()  and not completedHole:
 				arrow.visible = true
 				animationPlayer.current_animation = arrowBounceAnimation
 			
@@ -126,7 +127,7 @@ func _on_sleeping_changed() -> void:
 
 
 func _on_mouse_entered() -> void:
-	if GameManager.mapInspectCam.is_current():
+	if GameManager.mapInspectCam.is_current() or completedHole:
 		return
 	
 	if sleeping and not isAiming and shaderMaterial and texture:
@@ -138,7 +139,7 @@ func _on_mouse_entered() -> void:
 		waitForSleep = true
 
 func _on_mouse_exited() -> void:
-	if GameManager.mapInspectCam.is_current():
+	if GameManager.mapInspectCam.is_current() or completedHole:
 		return
 	
 	if sleeping and not isAiming and shaderMaterial and texture:
