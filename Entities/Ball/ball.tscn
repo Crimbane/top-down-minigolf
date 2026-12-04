@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bk68nohykltaa" path="res://Entities/Ball/Art/Basketball skin.svg" id="3_fu2ts"]
 [ext_resource type="Texture2D" uid="uid://dtm6014k8ejyr" path="res://Entities/Ball/Art/Bowling ball skin.svg" id="4_2t46h"]
 [ext_resource type="Texture2D" uid="uid://bynbsv7748h8t" path="res://Entities/Ball/Art/Football skin v2.svg" id="4_eglru"]
+[ext_resource type="Texture2D" uid="uid://ctlxl4pupmnaf" path="res://Entities/Ball/Art/Camouflage skin.svg" id="5_237qw"]
 [ext_resource type="Texture2D" uid="uid://1mwjr84l24h2" path="res://Entities/Ball/Art/Godot skin.svg" id="5_eglru"]
 [ext_resource type="Texture2D" uid="uid://b87d1ha7ois0k" path="res://Systems/UI/Art/Indicator arrow.svg" id="7_0euoy"]
 [ext_resource type="Texture2D" uid="uid://ci0itiobagbcr" path="res://Entities/Ball/Art/Red ball skin.svg" id="8_m50eh"]
@@ -45,6 +46,14 @@ animations = [{
 }],
 "loop": 1,
 "name": &"bowlingball",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_237qw")
+}],
+"loop": 1,
+"name": &"camouflage",
 "speed": 5.0
 }, {
 "frames": [{
@@ -165,7 +174,7 @@ shape = SubResource("CircleShape2D_fjc7g")
 material = SubResource("ShaderMaterial_nrqo6")
 scale = Vector2(0.1, 0.1)
 sprite_frames = SubResource("SpriteFrames_fjc7g")
-animation = &"bowlingball"
+animation = &"camouflage"
 
 [node name="Trail" type="Line2D" parent="Texture" unique_id=1153866626]
 top_level = true
