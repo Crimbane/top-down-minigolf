@@ -27,7 +27,7 @@ func _physics_process(_delta: float) -> void:
 		var dir = GameManager.ball.global_position.direction_to(global_position)
 		
 		if not GameManager.ball.wasTeleported:
-			if dist > 5 and dist < 18.25:
+			if dist > 5 and dist < 24.5:
 				GameManager.ball.apply_central_force(dir * gravityForce)
 				GameManager.ball._on_collision(self)
 			if dist < 10:

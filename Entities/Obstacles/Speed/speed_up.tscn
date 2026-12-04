@@ -44,7 +44,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="SpeedUp" type="Area2D" unique_id=476964114]
+[node name="SpeedUp" type="Area2D" unique_id=476964114 groups=["Speedup"]]
 script = ExtResource("1_1x7tx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=669337695]

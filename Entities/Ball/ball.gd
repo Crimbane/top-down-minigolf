@@ -157,7 +157,7 @@ func _on_collision(collisionObject: Node) -> void:
 	if collisionObject.is_in_group("Bumper"):
 		collisionObject.playBounceAnimation()
 		linear_velocity = linear_velocity.normalized() * collisionObject.bouncePower
-	if isAiming:
+	if isAiming and not collisionObject.is_in_group("Speedup"):
 		isAiming = false
 		shootingPowerLine.visible = false
 	

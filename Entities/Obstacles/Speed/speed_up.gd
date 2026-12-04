@@ -50,12 +50,12 @@ func _physics_process(_delta: float) -> void:
 			elif type == Type.Inwards:
 				var dist = GameManager.ball.position.distance_to(position)
 				var dir = GameManager.ball.position.direction_to(position)
-				if dist > 5:
+				if dist > 24.5 and dist < radius:
 					GameManager.ball.apply_central_force(dir * force)
 			else:
 				var dist = GameManager.ball.position.distance_to(position)
 				var dir = position.direction_to(GameManager.ball.position)
-				if dist > 5:
+				if dist > 24.5 and dist < radius:
 					GameManager.ball.apply_central_force(dir * force)
 				
 			GameManager.ball._on_collision(self)
