@@ -4,11 +4,50 @@
 [ext_resource type="Script" uid="uid://b5q20xcwdoo6a" path="res://Stages/Game/map_container.gd" id="2_hiae3"]
 [ext_resource type="PackedScene" uid="uid://b30ihjyvfis6s" path="res://Stages/Game/map_inspect_cam.tscn" id="3_hiae3"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hiae3"]
+size = Vector2(196, 78)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mv0ex"]
+size = Vector2(130, 462)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cgpgc"]
+size = Vector2(67, 346)
+
 [node name="Game" type="Node" unique_id=2143409741]
 
 [node name="UI" parent="." unique_id=1691093207 instance=ExtResource("1_bky8d")]
 
 [node name="MapContainer" type="Node2D" parent="." unique_id=1209809435]
 script = ExtResource("2_hiae3")
+
+[node name="StrokesOverlapArea" type="Area2D" parent="MapContainer" unique_id=1554875033]
+unique_name_in_owner = true
+collision_layer = 9
+collision_mask = 9
+monitorable = false
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MapContainer/StrokesOverlapArea" unique_id=1926957048]
+shape = SubResource("RectangleShape2D_hiae3")
+
+[node name="RightpanelOverlapArea" type="Area2D" parent="MapContainer" unique_id=1995800755]
+unique_name_in_owner = true
+collision_layer = 9
+collision_mask = 9
+monitorable = false
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MapContainer/RightpanelOverlapArea" unique_id=1588011524]
+shape = SubResource("RectangleShape2D_mv0ex")
+
+[node name="LeftpanelOverlapArea" type="Area2D" parent="MapContainer" unique_id=1702388529]
+unique_name_in_owner = true
+collision_layer = 9
+collision_mask = 9
+monitorable = false
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MapContainer/LeftpanelOverlapArea" unique_id=1023161193]
+shape = SubResource("RectangleShape2D_cgpgc")
 
 [node name="MapInspectCam" parent="." unique_id=593422274 instance=ExtResource("3_hiae3")]

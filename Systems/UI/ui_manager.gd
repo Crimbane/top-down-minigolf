@@ -2,6 +2,9 @@ class_name UIManager
 extends Control
 
 
+@onready var strokesPanel: PanelContainer = %StrokesPanel
+@onready var rigthPanel: VBoxContainer = %RightPanel
+@onready var leftPanel: VBoxContainer = %LeftPanel
 @onready var inspectModePanel: Control = %MapInspectModePanel
 @onready var skinSelectionMenu: Control = %SkinSelectionMenu
 @onready var escapeMenu: Control = %EscapeMenu
