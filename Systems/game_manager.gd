@@ -18,7 +18,7 @@ var strokes: int = 0
 
 var scorecard: Dictionary[Map, Dictionary] = {}
 
-enum Map { TestTwo = -2, TestOne = -1, Zero, One, Two, Three }
+enum Map { TestTwo = -2, TestOne = -1, Zero, One, Two, Three, Four, Five }
 var MapInfo: Dictionary[Map, MapData] = {
 	Map.TestOne: MapData.new({
 		MapPath = "res://Stages/Maps/test_map.tscn",
@@ -34,7 +34,8 @@ var MapInfo: Dictionary[Map, MapData] = {
 		MapPath = "res://Stages/Maps/map_1.tscn",
 		HoleNumber = 1,
 		ParNumber = 2
-	}),Map.Two: MapData.new({
+	}),
+	Map.Two: MapData.new({
 		MapPath = "res://Stages/Maps/map_2.tscn",
 		HoleNumber = 2,
 		ParNumber = 0
@@ -42,7 +43,17 @@ var MapInfo: Dictionary[Map, MapData] = {
 	Map.Three: MapData.new({
 		MapPath = "res://Stages/Maps/map_3.tscn",
 		HoleNumber = 3,
-		ParNumber = 3
+		ParNumber = 2
+	}),
+	Map.Four: MapData.new({
+		MapPath = "res://Stages/Maps/map_4.tscn",
+		HoleNumber = 4,
+		ParNumber = 0
+	}),
+	Map.Five: MapData.new({
+		MapPath = "res://Stages/Maps/map_5.tscn",
+		HoleNumber = 5,
+		ParNumber = 2
 	})
 }
 var currentMap: Map = Map.Zero
