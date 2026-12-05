@@ -30,7 +30,7 @@ func _physics_process(_delta: float) -> void:
 			if dist > 5 and dist < 24.5:
 				GameManager.ball.apply_central_force(dir * gravityForce)
 				GameManager.ball._on_collision(self)
-			if dist < 10:
+			if dist < 15:
 				GameManager.ball.linear_damp = 4
 				handleTeleporting()
 
