@@ -22,8 +22,11 @@ func _ready() -> void:
 	
 	GameManager.selection_changed.connect(_on_selection_changed)
 	pressed.connect(_on_button_pressed)
+	mouse_entered.connect(SoundManager.playButtonHoverSound)
 
 func _on_selection_changed() -> void:
+	SoundManager.playButtonClickSound()
+	
 	if GameManager.currentBallSkin == skin:
 		isSkinUsed = true
 		selected.visible = true
@@ -32,6 +35,8 @@ func _on_selection_changed() -> void:
 		selected.visible = false
 
 func _on_button_pressed() -> void:
+	SoundManager.playButtonClickSound()
+	
 	if not locked and not isSkinUsed:
 		var newSkin: String = GameManager.Skins.find_key(skin)
 		GameManager.ball.skin = newSkin.to_lower()

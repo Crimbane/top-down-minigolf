@@ -8,14 +8,20 @@ func _ready() -> void:
 	startButton.pressed.connect(startGame)
 	settingsButton.pressed.connect(openSettings)
 	quitButton.pressed.connect(quitGame)
+	
+	startButton.mouse_entered.connect(SoundManager.playButtonHoverSound)
+	settingsButton.mouse_entered.connect(SoundManager.playButtonHoverSound)
+	quitButton.mouse_entered.connect(SoundManager.playButtonHoverSound)
+	
 
 func startGame() -> void:
 	SoundManager.playRandomTrack()
+	SoundManager.playButtonClickSound()
 	
 	get_tree().change_scene_to_file(GameManager.GAME)
 
 func openSettings() -> void:
-	pass
+	SoundManager.playButtonClickSound()
 
 func quitGame() -> void:
 	get_tree().quit()

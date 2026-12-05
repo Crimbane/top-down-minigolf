@@ -8,7 +8,7 @@ extends Control
 var creditsFinished: bool = false
 
 func _ready() -> void:
-	#SoundManager.playMenuMusic()
+	SoundManager.playCreditsMusic()
 	var screenSize = get_viewport_rect().size
 	
 	var target = creditsText.position.x

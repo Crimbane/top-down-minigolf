@@ -20,8 +20,10 @@
 [ext_resource type="AudioStream" uid="uid://bhfbwfrco4mi7" path="res://Assets/Audio/SFX/Stroke high power - Golf Hit Chip.wav" id="13_70pi0"]
 [ext_resource type="AudioStream" uid="uid://dg4gadcueunac" path="res://Assets/Audio/SFX/Stroke sand - Sand Trap.wav" id="19_ma1uu"]
 [ext_resource type="AudioStream" uid="uid://bjswe7um3mqcb" path="res://Assets/Audio/SFX/Ball Ground Impact.wav" id="20_gtfnx"]
+[ext_resource type="AudioStream" uid="uid://cvoki3k51ir1i" path="res://Assets/Audio/SFX/Button Click - Clicks C 001.wav" id="21_dp1aj"]
+[ext_resource type="AudioStream" uid="uid://cs5fpfoer23t3" path="res://Assets/Audio/SFX/Button Hover - Hovers A 003.wav" id="22_dp1aj"]
 
-[node name="Sound Manager" type="Node" unique_id=320528658 node_paths=PackedStringArray("musicPlayer", "holeInOneSound", "condorSound", "albatrossSound", "eagleSound", "birdieSound", "parfectSound", "bogeySound", "doubleBogeySound", "tripleBogeySound", "strokeLowPowerSound", "strokeMediumPowerSound", "strokeHighPowerSound", "strokeSandSound", "holeRollingSound")]
+[node name="Sound Manager" type="Node" unique_id=320528658 node_paths=PackedStringArray("musicPlayer", "holeInOneSound", "condorSound", "albatrossSound", "eagleSound", "birdieSound", "parfectSound", "bogeySound", "doubleBogeySound", "tripleBogeySound", "strokeLowPowerSound", "strokeMediumPowerSound", "strokeHighPowerSound", "strokeSandSound", "holeRollingSound", "buttonClickSound", "buttonHoverSound")]
 script = ExtResource("1_0qc5e")
 musicPlayer = NodePath("Music Player")
 holeInOneSound = NodePath("Hole In One")
@@ -38,6 +40,8 @@ strokeMediumPowerSound = NodePath("Stroke Medium Power")
 strokeHighPowerSound = NodePath("Stroke High Power")
 strokeSandSound = NodePath("Stroke Sand")
 holeRollingSound = NodePath("Hole Rolling")
+buttonClickSound = NodePath("Button Click")
+buttonHoverSound = NodePath("Button Hover")
 menuMusic = ExtResource("2_0s17l")
 gameMusic1 = ExtResource("3_ma1uu")
 gameMusic2 = ExtResource("4_gtfnx")
@@ -102,4 +106,12 @@ bus = &"SFX"
 
 [node name="Hole Rolling" type="AudioStreamPlayer2D" parent="." unique_id=659899370]
 stream = ExtResource("20_gtfnx")
+bus = &"SFX"
+
+[node name="Button Click" type="AudioStreamPlayer2D" parent="." unique_id=1184923840]
+stream = ExtResource("21_dp1aj")
+bus = &"SFX"
+
+[node name="Button Hover" type="AudioStreamPlayer2D" parent="." unique_id=95067189]
+stream = ExtResource("22_dp1aj")
 bus = &"SFX"

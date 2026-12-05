@@ -17,6 +17,8 @@ extends Node
 @export var strokeHighPowerSound: AudioStreamPlayer2D
 @export var strokeSandSound: AudioStreamPlayer2D
 @export var holeRollingSound: AudioStreamPlayer2D
+@export var buttonClickSound: AudioStreamPlayer2D
+@export var buttonHoverSound: AudioStreamPlayer2D
 
 
 @export_category("Music")
@@ -106,6 +108,10 @@ func playStrokeSandSound() -> void:
 	strokeSandSound.play()
 func playHoleRollingSound() -> void:
 	holeRollingSound.play()
+func playButtonClickSound() -> void:
+	buttonClickSound.play()
+func playButtonHoverSound() -> void:
+	buttonHoverSound.play()
 
 
 func updateSoundVolumeVariables(busName: String, soundValue: float) -> void:
