@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://bi5oxmmm8ftar" path="res://Systems/UI/Art/Skins menu background.svg" id="10_50h6r"]
 [ext_resource type="Shader" uid="uid://bxrnmyobj1e5s" path="res://Entities/Ball/Ball.gdshader" id="11_2t3r2"]
 [ext_resource type="Texture2D" uid="uid://bncw728e2u26b" path="res://Entities/Ball/Art/Ball.svg" id="11_h2tau"]
+[ext_resource type="Script" uid="uid://doyma1x02uhqr" path="res://Systems/UI/open_achievements_button.gd" id="11_i3klx"]
 [ext_resource type="Script" uid="uid://bnafuimrwfdde" path="res://Systems/UI/skin_selection_button.gd" id="12_b8hlr"]
 [ext_resource type="Texture2D" uid="uid://bynbsv7748h8t" path="res://Entities/Ball/Art/Football skin v2.svg" id="13_ppjn4"]
 [ext_resource type="Texture2D" uid="uid://bk68nohykltaa" path="res://Entities/Ball/Art/Basketball skin.svg" id="14_b8hlr"]
@@ -29,8 +30,16 @@
 [ext_resource type="Texture2D" uid="uid://ctlxl4pupmnaf" path="res://Entities/Ball/Art/Camouflage skin.svg" id="24_rq576"]
 [ext_resource type="Texture2D" uid="uid://cdfk08m1v52qm" path="res://Systems/UI/Art/Settings Menu/Settings menu boat rim.svg" id="25_imqfc"]
 [ext_resource type="Script" uid="uid://i8p00silg1v4" path="res://Systems/UI/volume_slider.gd" id="26_475vg"]
+[ext_resource type="Texture2D" uid="uid://dbhjvi2wqcxel" path="res://Systems/UI/Art/Achievements/Achievements menu background.svg" id="26_fi2f8"]
+[ext_resource type="Texture2D" uid="uid://b2i4bd2eomejh" path="res://Systems/UI/Art/Achievements/Parfect.svg" id="27_838px"]
 [ext_resource type="Script" uid="uid://b5vxvl0354lqe" path="res://Systems/UI/quit_game_button.gd" id="27_imqfc"]
+[ext_resource type="Texture2D" uid="uid://8dm6faqyw41g" path="res://Systems/UI/Art/Achievements/10 Parfects.svg" id="27_ipuq1"]
 [ext_resource type="Script" uid="uid://d242p2dk75bks" path="res://Systems/UI/return_to_main_menu_button.gd" id="27_kdiue"]
+[ext_resource type="Texture2D" uid="uid://cm8ee4wn6paxx" path="res://Systems/UI/Art/Achievements/Row of 3 Parfects.svg" id="29_4176j"]
+[ext_resource type="Texture2D" uid="uid://cbqsb5kwqs8x7" path="res://Systems/UI/Art/Achievements/Hole in One.svg" id="30_5q072"]
+[ext_resource type="Texture2D" uid="uid://c3nlpyrwtshn7" path="res://Systems/UI/Art/Achievements/3x Hole in One.svg" id="31_5q072"]
+[ext_resource type="Texture2D" uid="uid://dyjmh3i6n6q" path="res://Systems/UI/Art/Achievements/Goooaal.svg" id="32_y2eti"]
+[ext_resource type="Script" uid="uid://ckprcigvpfqw0" path="res://Systems/UI/close_achievements_button.gd" id="33_gbfnm"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t1yug"]
 texture = ExtResource("2_uhltn")
@@ -324,11 +333,57 @@ shadow_color = Color(0, 0, 0, 0.39215687)
 shadow_size = 6
 
 [sub_resource type="LabelSettings" id="LabelSettings_6pas7"]
-font_size = 84
+font_size = 72
 outline_size = 8
 shadow_size = 12
 shadow_color = Color(0, 0, 0, 0.23529412)
 shadow_offset = Vector2(5, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_838px"]
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.92941177, 0.8235294, 0.5294118, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.39215687)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4176j"]
+bg_color = Color(0.1, 0.1, 0.1, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.92941177, 0.8235294, 0.5294118, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.39215687)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5q072"]
+bg_color = Color(0.15874024, 0.15874024, 0.15874024, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.85, 0.85, 0.85, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 6.0
+expand_margin_top = 6.0
+expand_margin_right = 6.0
+expand_margin_bottom = 6.0
+shadow_color = Color(1, 1, 1, 0.23529412)
+shadow_size = 6
 
 [sub_resource type="Gradient" id="Gradient_imqfc"]
 colors = PackedColorArray(0.9, 0.63, 0.35999995, 1, 0.9019608, 0.6313726, 0.36078432, 1)
@@ -603,6 +658,7 @@ layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxTexture_uhltn")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_ppjn4")
 theme_override_styles/hover = SubResource("StyleBoxTexture_8uawr")
+script = ExtResource("11_i3klx")
 
 [node name="TestButton1" type="Button" parent="UIManager/LeftPanel" unique_id=2135828388]
 custom_minimum_size = Vector2(116, 116)
@@ -1442,6 +1498,289 @@ offset_right = 118.5
 offset_bottom = 165.0
 grow_horizontal = 2
 text = "SKINS"
+label_settings = SubResource("LabelSettings_6pas7")
+
+[node name="AchievementsMenu" type="Control" parent="UIManager" unique_id=771917531]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="UIManager/AchievementsMenu" unique_id=983813394]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.78431374)
+
+[node name="SelectionMenu" type="Control" parent="UIManager/AchievementsMenu" unique_id=413643912]
+custom_minimum_size = Vector2(836, 836)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -418.0
+offset_top = -418.0
+offset_right = 418.0
+offset_bottom = 418.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuBackground" type="TextureRect" parent="UIManager/AchievementsMenu/SelectionMenu" unique_id=871037621]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("26_fi2f8")
+
+[node name="DropShadow" type="Panel" parent="UIManager/AchievementsMenu/SelectionMenu/MenuBackground" unique_id=1403038609]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_nrqo6")
+
+[node name="GridContainer" type="GridContainer" parent="UIManager/AchievementsMenu/SelectionMenu" unique_id=785448472]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -227.0
+offset_top = -170.0
+offset_right = 271.0
+offset_bottom = 328.0025
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 35
+theme_override_constants/v_separation = 35
+columns = 3
+
+[node name="Slot1" type="Button" parent="UIManager/AchievementsMenu/SelectionMenu/GridContainer" unique_id=1208846256]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_838px")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_4176j")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5q072")
+
+[node name="Icon" type="TextureRect" parent="UIManager/AchievementsMenu/SelectionMenu/GridContainer/Slot1" unique_id=1599094197]
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 114.0
+offset_bottom = 114.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("27_838px")
+
+[node name="Slot2" type="Button" parent="UIManager/AchievementsMenu/SelectionMenu/GridContainer" unique_id=508465363]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_838px")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_4176j")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5q072")
+
+[node name="Icon" type="TextureRect" parent="UIManager/AchievementsMenu/SelectionMenu/GridContainer/Slot2" unique_id=780146702]
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 114.0
+offset_bottom = 114.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("27_ipuq1")
+
+[node name="Slot3" type="Button" parent="UIManager/AchievementsMenu/SelectionMenu/GridContainer" unique_id=855865080]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_838px")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_4176j")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5q072")
+
+[node name="Icon" type="TextureRect" parent="UIManager/AchievementsMenu/SelectionMenu/GridContainer/Slot3" unique_id=414285997]
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 114.0
+offset_bottom = 114.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("29_4176j")
+
+[node name="Slot4" type="Button" parent="UIManager/AchievementsMenu/SelectionMenu/GridContainer" unique_id=1107997500]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_838px")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_4176j")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5q072")
+
+[node name="Icon" type="TextureRect" parent="UIManager/AchievementsMenu/SelectionMenu/GridContainer/Slot4" unique_id=408502489]
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 114.0
+offset_bottom = 114.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("30_5q072")
+
+[node name="Slot5" type="Button" parent="UIManager/AchievementsMenu/SelectionMenu/GridContainer" unique_id=1480793231]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_838px")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_4176j")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5q072")
+
+[node name="Icon" type="TextureRect" parent="UIManager/AchievementsMenu/SelectionMenu/GridContainer/Slot5" unique_id=2106480261]
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 114.0
+offset_bottom = 114.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("31_5q072")
+
+[node name="Slot6" type="Button" parent="UIManager/AchievementsMenu/SelectionMenu/GridContainer" unique_id=1918892861]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_838px")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_4176j")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5q072")
+
+[node name="Icon" type="TextureRect" parent="UIManager/AchievementsMenu/SelectionMenu/GridContainer/Slot6" unique_id=852487949]
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 114.0
+offset_bottom = 114.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("32_y2eti")
+
+[node name="Slot7" type="Button" parent="UIManager/AchievementsMenu/SelectionMenu/GridContainer" unique_id=2053834360]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_838px")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_4176j")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5q072")
+
+[node name="Icon" type="TextureRect" parent="UIManager/AchievementsMenu/SelectionMenu/GridContainer/Slot7" unique_id=1959644512]
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 114.0
+offset_bottom = 114.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Slot8" type="Button" parent="UIManager/AchievementsMenu/SelectionMenu/GridContainer" unique_id=1235101965]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_838px")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_4176j")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5q072")
+
+[node name="Icon" type="TextureRect" parent="UIManager/AchievementsMenu/SelectionMenu/GridContainer/Slot8" unique_id=1986292171]
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 114.0
+offset_bottom = 114.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Slot9" type="Button" parent="UIManager/AchievementsMenu/SelectionMenu/GridContainer" unique_id=1031484319]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_838px")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_4176j")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5q072")
+
+[node name="Icon" type="TextureRect" parent="UIManager/AchievementsMenu/SelectionMenu/GridContainer/Slot9" unique_id=143659122]
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 114.0
+offset_bottom = 114.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="CloseAchievementsButton" type="Button" parent="UIManager/AchievementsMenu/SelectionMenu" unique_id=2130457208]
+custom_minimum_size = Vector2(80, 80)
+custom_maximum_size = Vector2(80, 80)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -100.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 100.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.99, 0.2475, 0.2475, 1)
+theme_override_colors/font_pressed_color = Color(0.33, 0.0825, 0.0825, 1)
+theme_override_colors/font_hover_color = Color(1, 0.8, 0.8533333, 1)
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_fjc7g")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_50h6r")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2t3r2")
+text = "x"
+script = ExtResource("33_gbfnm")
+
+[node name="Title" type="Label" parent="UIManager/AchievementsMenu/SelectionMenu" unique_id=206413120]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -118.5
+offset_top = 50.0
+offset_right = 118.5
+offset_bottom = 165.0
+grow_horizontal = 2
+text = "ACHIEVEMENTS"
 label_settings = SubResource("LabelSettings_6pas7")
 
 [node name="EscapeMenu" type="Control" parent="UIManager" unique_id=134550575]
