@@ -9,4 +9,4 @@ func _ready() -> void:
 
 func _on_button_pressed() -> void:
 	achievementsMenu.visible = false
-	SoundManager.playButtonClickSound()
+	SoundManager.playExitButtonClickSound()

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://di5l75qxm27ic"
+path="res://.godot/imported/Stroke medium power - Golf Hit Iron.wav-087a5e9ce3e8c3c8075f443ed1af2a1b.sample"
+
+[deps]
+
+source_file="res://Assets/Audio/SFX/Strokes/Stroke medium power - Golf Hit Iron.wav"
+dest_files=["res://.godot/imported/Stroke medium power - Golf Hit Iron.wav-087a5e9ce3e8c3c8075f443ed1af2a1b.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -8,7 +8,7 @@ func _ready() -> void:
 	mouse_entered.connect(SoundManager.playButtonHoverSound)
 
 func _on_button_pressed() -> void:
-	SoundManager.playButtonClickSound()
+	SoundManager.playAchievementButtonClickSound()
 	
 	achievementsMenu.visible = true
 	if GameManager.ball.isAiming:

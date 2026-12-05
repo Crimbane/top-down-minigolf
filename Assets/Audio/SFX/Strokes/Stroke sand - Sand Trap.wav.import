@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://dg4gadcueunac"
-path="res://.godot/imported/Stroke sand - Sand Trap.wav-a0f3ad3c328ee7fd3d817c3a219096e3.sample"
+path="res://.godot/imported/Stroke sand - Sand Trap.wav-e92222a9eda7085e9c2e3012c7de2f26.sample"
 
 [deps]
 
-source_file="res://Assets/Audio/SFX/Stroke sand - Sand Trap.wav"
-dest_files=["res://.godot/imported/Stroke sand - Sand Trap.wav-a0f3ad3c328ee7fd3d817c3a219096e3.sample"]
+source_file="res://Assets/Audio/SFX/Strokes/Stroke sand - Sand Trap.wav"
+dest_files=["res://.godot/imported/Stroke sand - Sand Trap.wav-e92222a9eda7085e9c2e3012c7de2f26.sample"]
 
 [params]
 

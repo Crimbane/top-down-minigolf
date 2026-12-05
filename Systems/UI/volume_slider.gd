@@ -10,10 +10,10 @@ func _ready() -> void:
 	
 	value = db_to_linear(AudioServer.get_bus_volume_db(busIndex))
 	
-	#mouse_entered.connect(SoundManager.playMenuButtonHoverSound)
-	#drag_ended.connect(func(_v): SoundManager.playMenuButtonClickSound())
+	mouse_entered.connect(SoundManager.playMenuButtonHoverSound)
+	drag_ended.connect(func(_v): SoundManager.playMenuButtonClickSound())
 
 
 func _on_value_changed(soundValue: float) -> void:
 	AudioServer.set_bus_volume_db(busIndex, linear_to_db(soundValue))
-	#SoundManager.updateSoundVolumeVariables(busName, soundValue)
+	SoundManager.updateSoundVolumeVariables(busName, soundValue)

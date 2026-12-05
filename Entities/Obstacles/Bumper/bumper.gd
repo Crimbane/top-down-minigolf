@@ -8,3 +8,4 @@ extends StaticBody2D
 
 func playBounceAnimation() -> void:
 	animationPlayer.current_animation = "bumper_bounce"
+	SoundManager.playBumperSound()

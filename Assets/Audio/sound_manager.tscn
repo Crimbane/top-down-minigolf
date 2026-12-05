@@ -15,33 +15,52 @@
 [ext_resource type="AudioStream" uid="uid://duelyy0j05r4y" path="res://Assets/Audio/SFX/Scoring/Bogey - House Win.wav" id="7_tq2el"]
 [ext_resource type="AudioStream" uid="uid://b1o12wrcp7r6k" path="res://Assets/Audio/SFX/Scoring/Double Bogey - Unlock Feature.wav" id="8_70pi0"]
 [ext_resource type="AudioStream" uid="uid://cv4w4lfmavwnx" path="res://Assets/Audio/SFX/Scoring/Triple Bogey - Player Wins.wav" id="9_drp63"]
-[ext_resource type="AudioStream" uid="uid://douqnpf0dr2wh" path="res://Assets/Audio/SFX/Stroke low power - Golf Hit Putt.wav" id="11_eiprr"]
-[ext_resource type="AudioStream" uid="uid://di5l75qxm27ic" path="res://Assets/Audio/SFX/Stroke medium power - Golf Hit Iron.wav" id="12_tq2el"]
-[ext_resource type="AudioStream" uid="uid://bhfbwfrco4mi7" path="res://Assets/Audio/SFX/Stroke high power - Golf Hit Chip.wav" id="13_70pi0"]
-[ext_resource type="AudioStream" uid="uid://dg4gadcueunac" path="res://Assets/Audio/SFX/Stroke sand - Sand Trap.wav" id="19_ma1uu"]
+[ext_resource type="AudioStream" uid="uid://douqnpf0dr2wh" path="res://Assets/Audio/SFX/Strokes/Stroke low power - Golf Hit Putt.wav" id="11_eiprr"]
+[ext_resource type="AudioStream" uid="uid://di5l75qxm27ic" path="res://Assets/Audio/SFX/Strokes/Stroke medium power - Golf Hit Iron.wav" id="12_tq2el"]
+[ext_resource type="AudioStream" uid="uid://bhfbwfrco4mi7" path="res://Assets/Audio/SFX/Strokes/Stroke high power - Golf Hit Chip.wav" id="13_70pi0"]
+[ext_resource type="AudioStream" uid="uid://bftbgr4vhily4" path="res://Assets/Audio/SFX/Scoring/Other strokes - Trophy Awarded.wav" id="16_5cwae"]
+[ext_resource type="AudioStream" uid="uid://dg4gadcueunac" path="res://Assets/Audio/SFX/Strokes/Stroke sand - Sand Trap.wav" id="19_ma1uu"]
 [ext_resource type="AudioStream" uid="uid://bjswe7um3mqcb" path="res://Assets/Audio/SFX/Ball Ground Impact.wav" id="20_gtfnx"]
 [ext_resource type="AudioStream" uid="uid://cvoki3k51ir1i" path="res://Assets/Audio/SFX/Button Click - Clicks C 001.wav" id="21_dp1aj"]
-[ext_resource type="AudioStream" uid="uid://cs5fpfoer23t3" path="res://Assets/Audio/SFX/Button Hover - Hovers A 003.wav" id="22_dp1aj"]
+[ext_resource type="AudioStream" uid="uid://d3330dwolx0ff" path="res://Assets/Audio/SFX/Button Hover - Settings Toggle.wav" id="23_4nsr5"]
+[ext_resource type="AudioStream" uid="uid://skya8crpjkjh" path="res://Assets/Audio/SFX/Bumper - Reel Match Partial.wav" id="23_h4itv"]
+[ext_resource type="AudioStream" uid="uid://b5kycujlj1o7v" path="res://Assets/Audio/SFX/Menu Button Click - Clicks B 001.wav" id="24_lut7a"]
+[ext_resource type="AudioStream" uid="uid://btry8ddbduyyb" path="res://Assets/Audio/SFX/Menu Button Hover -  Hovers C 001.wav" id="25_08j55"]
+[ext_resource type="AudioStream" uid="uid://c0uvswuimvcmi" path="res://Assets/Audio/SFX/Skin Button Hover - Hovers A 001.wav" id="26_v30wq"]
+[ext_resource type="AudioStream" uid="uid://p0yia0g1nx0u" path="res://Assets/Audio/SFX/Skin Button Click - UI Click 001.wav" id="27_4nsr5"]
+[ext_resource type="AudioStream" uid="uid://dxf73yx45k6fw" path="res://Assets/Audio/SFX/Skin Button Click - UI Click 002.wav" id="28_4qyc0"]
+[ext_resource type="AudioStream" uid="uid://cvc5ldqdxrdgq" path="res://Assets/Audio/SFX/Skin Button Click - UI Click 003.wav" id="29_3ypgy"]
+[ext_resource type="AudioStream" uid="uid://dy0umlgrelees" path="res://Assets/Audio/SFX/Achievement Button Click - Call Bet.wav" id="30_4nsr5"]
 
-[node name="Sound Manager" type="Node" unique_id=320528658 node_paths=PackedStringArray("musicPlayer", "holeInOneSound", "condorSound", "albatrossSound", "eagleSound", "birdieSound", "parfectSound", "bogeySound", "doubleBogeySound", "tripleBogeySound", "strokeLowPowerSound", "strokeMediumPowerSound", "strokeHighPowerSound", "strokeSandSound", "holeRollingSound", "buttonClickSound", "buttonHoverSound")]
+[node name="Sound Manager" type="Node" unique_id=320528658 node_paths=PackedStringArray("musicPlayer", "holeInOneSound", "condorSound", "albatrossSound", "eagleSound", "birdieSound", "parfectSound", "bogeySound", "doubleBogeySound", "tripleBogeySound", "otherStrokesSound", "strokeLowPowerSound", "strokeMediumPowerSound", "strokeHighPowerSound", "strokeSandSound", "holeDropSound", "buttonClickSound", "buttonExitClickSound", "buttonHoverSound", "menuButtonClickSound", "menuButtonHoverSound", "skinButtonClickSound1", "skinButtonClickSound2", "skinButtonClickSound3", "skinButtonHoverSound", "achievementButtonClickSound", "bumperSound")]
 script = ExtResource("1_0qc5e")
 musicPlayer = NodePath("Music Player")
-holeInOneSound = NodePath("Hole In One")
-condorSound = NodePath("Condor")
-albatrossSound = NodePath("Albatross")
-eagleSound = NodePath("Eagle")
-birdieSound = NodePath("Birdie")
-parfectSound = NodePath("Parfect")
-bogeySound = NodePath("Bogey")
-doubleBogeySound = NodePath("Double Bogey")
-tripleBogeySound = NodePath("Triple Bogey")
-strokeLowPowerSound = NodePath("Stroke Low Power")
-strokeMediumPowerSound = NodePath("Stroke Medium Power")
-strokeHighPowerSound = NodePath("Stroke High Power")
-strokeSandSound = NodePath("Stroke Sand")
-holeRollingSound = NodePath("Hole Rolling")
+holeInOneSound = NodePath("Score Names/Hole In One")
+condorSound = NodePath("Score Names/Condor")
+albatrossSound = NodePath("Score Names/Albatross")
+eagleSound = NodePath("Score Names/Eagle")
+birdieSound = NodePath("Score Names/Birdie")
+parfectSound = NodePath("Score Names/Parfect")
+bogeySound = NodePath("Score Names/Bogey")
+doubleBogeySound = NodePath("Score Names/Double Bogey")
+tripleBogeySound = NodePath("Score Names/Triple Bogey")
+otherStrokesSound = NodePath("Score Names/Other Strokes")
+strokeLowPowerSound = NodePath("Strokes/Stroke Low Power")
+strokeMediumPowerSound = NodePath("Strokes/Stroke Medium Power")
+strokeHighPowerSound = NodePath("Strokes/Stroke High Power")
+strokeSandSound = NodePath("Strokes/Stroke Sand")
+holeDropSound = NodePath("Hole Drop")
 buttonClickSound = NodePath("Button Click")
+buttonExitClickSound = NodePath("Button Exit Click")
 buttonHoverSound = NodePath("Button Hover")
+menuButtonClickSound = NodePath("Menu Button Click")
+menuButtonHoverSound = NodePath("Menu Button Hover")
+skinButtonClickSound1 = NodePath("Skin Button Click")
+skinButtonClickSound2 = NodePath("Skin Button Click2")
+skinButtonClickSound3 = NodePath("Skin Button Click3")
+skinButtonHoverSound = NodePath("Skin Button Hover")
+achievementButtonClickSound = NodePath("Achievement Button Click")
+bumperSound = NodePath("Bumper")
 menuMusic = ExtResource("2_0s17l")
 gameMusic1 = ExtResource("3_ma1uu")
 gameMusic2 = ExtResource("4_gtfnx")
@@ -52,66 +71,123 @@ creditsMusic = ExtResource("6_dp1aj")
 volume_db = -15.0
 bus = &"Music"
 
-[node name="Hole In One" type="AudioStreamPlayer2D" parent="." unique_id=689411580]
+[node name="Score Names" type="Node" parent="." unique_id=761155631]
+
+[node name="Hole In One" type="AudioStreamPlayer" parent="Score Names" unique_id=2096870954]
 stream = ExtResource("2_oq88w")
 bus = &"SFX"
 
-[node name="Condor" type="AudioStreamPlayer2D" parent="." unique_id=515496912]
+[node name="Condor" type="AudioStreamPlayer" parent="Score Names" unique_id=798744371]
 stream = ExtResource("3_2t5b1")
 bus = &"SFX"
 
-[node name="Albatross" type="AudioStreamPlayer2D" parent="." unique_id=1333157197]
+[node name="Albatross" type="AudioStreamPlayer" parent="Score Names" unique_id=452697357]
 stream = ExtResource("3_oq88w")
 bus = &"SFX"
 
-[node name="Eagle" type="AudioStreamPlayer2D" parent="." unique_id=164845035]
+[node name="Eagle" type="AudioStreamPlayer" parent="Score Names" unique_id=678207697]
 stream = ExtResource("4_2t5b1")
 bus = &"SFX"
 
-[node name="Birdie" type="AudioStreamPlayer2D" parent="." unique_id=1034619054]
+[node name="Birdie" type="AudioStreamPlayer" parent="Score Names" unique_id=1872638517]
 stream = ExtResource("5_1y64n")
 bus = &"SFX"
 
-[node name="Parfect" type="AudioStreamPlayer2D" parent="." unique_id=1665763294]
+[node name="Parfect" type="AudioStreamPlayer" parent="Score Names" unique_id=1722963260]
 stream = ExtResource("6_eiprr")
 bus = &"SFX"
 
-[node name="Bogey" type="AudioStreamPlayer2D" parent="." unique_id=1709529328]
+[node name="Bogey" type="AudioStreamPlayer" parent="Score Names" unique_id=541087820]
 stream = ExtResource("7_tq2el")
 bus = &"SFX"
 
-[node name="Double Bogey" type="AudioStreamPlayer2D" parent="." unique_id=11186194]
+[node name="Double Bogey" type="AudioStreamPlayer" parent="Score Names" unique_id=598495063]
 stream = ExtResource("8_70pi0")
 bus = &"SFX"
 
-[node name="Triple Bogey" type="AudioStreamPlayer2D" parent="." unique_id=2070346654]
+[node name="Triple Bogey" type="AudioStreamPlayer" parent="Score Names" unique_id=35082773]
 stream = ExtResource("9_drp63")
 bus = &"SFX"
 
-[node name="Stroke Low Power" type="AudioStreamPlayer2D" parent="." unique_id=555487461]
+[node name="Other Strokes" type="AudioStreamPlayer" parent="Score Names" unique_id=1118531525]
+stream = ExtResource("16_5cwae")
+bus = &"SFX"
+
+[node name="Strokes" type="Node" parent="." unique_id=1905361813]
+
+[node name="Stroke Low Power" type="AudioStreamPlayer" parent="Strokes" unique_id=2093250140]
 stream = ExtResource("11_eiprr")
 bus = &"SFX"
 
-[node name="Stroke Medium Power" type="AudioStreamPlayer2D" parent="." unique_id=966999122]
+[node name="Stroke Medium Power" type="AudioStreamPlayer" parent="Strokes" unique_id=2052127451]
 stream = ExtResource("12_tq2el")
 bus = &"SFX"
 
-[node name="Stroke High Power" type="AudioStreamPlayer2D" parent="." unique_id=194073521]
+[node name="Stroke High Power" type="AudioStreamPlayer" parent="Strokes" unique_id=1328355301]
 stream = ExtResource("13_70pi0")
 bus = &"SFX"
 
-[node name="Stroke Sand" type="AudioStreamPlayer2D" parent="." unique_id=1596600309]
+[node name="Stroke Sand" type="AudioStreamPlayer" parent="Strokes" unique_id=409971066]
 stream = ExtResource("19_ma1uu")
 bus = &"SFX"
 
-[node name="Hole Rolling" type="AudioStreamPlayer2D" parent="." unique_id=659899370]
+[node name="Hole Drop" type="AudioStreamPlayer" parent="." unique_id=1173825868]
 stream = ExtResource("20_gtfnx")
+pitch_scale = 0.8
 bus = &"SFX"
 
-[node name="Button Click" type="AudioStreamPlayer2D" parent="." unique_id=1184923840]
+[node name="Button Click" type="AudioStreamPlayer" parent="." unique_id=2091617878]
 stream = ExtResource("21_dp1aj")
+volume_db = -7.5
 bus = &"SFX"
 
-[node name="Button Hover" type="AudioStreamPlayer2D" parent="." unique_id=95067189]
-stream = ExtResource("22_dp1aj")
+[node name="Button Exit Click" type="AudioStreamPlayer" parent="." unique_id=1825263989]
+stream = ExtResource("21_dp1aj")
+volume_db = -7.5
+pitch_scale = 1.46
+bus = &"SFX"
+
+[node name="Button Hover" type="AudioStreamPlayer" parent="." unique_id=194973737]
+stream = ExtResource("23_4nsr5")
+volume_db = -10.0
+pitch_scale = 0.58
+bus = &"SFX"
+
+[node name="Menu Button Click" type="AudioStreamPlayer" parent="." unique_id=1211808193]
+stream = ExtResource("24_lut7a")
+volume_db = -7.5
+bus = &"SFX"
+
+[node name="Menu Button Hover" type="AudioStreamPlayer" parent="." unique_id=225117901]
+stream = ExtResource("25_08j55")
+volume_db = -10.0
+bus = &"SFX"
+
+[node name="Skin Button Hover" type="AudioStreamPlayer" parent="." unique_id=777432253]
+stream = ExtResource("26_v30wq")
+volume_db = -10.0
+bus = &"SFX"
+
+[node name="Skin Button Click" type="AudioStreamPlayer" parent="." unique_id=1201399813]
+stream = ExtResource("27_4nsr5")
+volume_db = -7.5
+bus = &"SFX"
+
+[node name="Skin Button Click2" type="AudioStreamPlayer" parent="." unique_id=239259289]
+stream = ExtResource("28_4qyc0")
+volume_db = -7.5
+bus = &"SFX"
+
+[node name="Skin Button Click3" type="AudioStreamPlayer" parent="." unique_id=1748323762]
+stream = ExtResource("29_3ypgy")
+volume_db = -7.5
+bus = &"SFX"
+
+[node name="Achievement Button Click" type="AudioStreamPlayer" parent="." unique_id=1806697515]
+stream = ExtResource("30_4nsr5")
+volume_db = -7.5
+bus = &"SFX"
+
+[node name="Bumper" type="AudioStreamPlayer" parent="." unique_id=782092225]
+stream = ExtResource("23_h4itv")
 bus = &"SFX"

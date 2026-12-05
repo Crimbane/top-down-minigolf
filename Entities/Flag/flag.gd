@@ -43,6 +43,7 @@ func _physics_process(delta: float) -> void:
 				tween.tween_property(GameManager.ball.texture, "scale", Vector2(0.075, 0.075), 0.5)
 				tween.parallel().tween_property(GameManager.ball.texture, "self_modulate", Color(0.5, 0.5, 0.5), 0.5)
 				await tween.finished
+				
 				print("Score!")
 				# Code for when ball enters hole
 				GameManager.holeCompleted()
@@ -71,4 +72,5 @@ func stopDropPinAnimation(delay: float = 0.0) -> void:
 		animationPlayer.current_animation = ""
 
 func playHoleSounds() -> void:
-	pass
+	await get_tree().create_timer(0.45).timeout
+	SoundManager.playHoleDropSound()

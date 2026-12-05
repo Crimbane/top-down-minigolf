@@ -19,7 +19,7 @@ var strokes: int = 0
 
 var scorecard: Dictionary[Map, Dictionary] = {}
 
-enum Map { TestTwo = -2, TestOne = -1, Zero, One, Two, Three, Four, Five }
+enum Map { TestTwo = -2, TestOne = -1, Zero, One, Two, Three, Four, Five, Six, Seven, Eight, Nine, Ten }
 var MapInfo: Dictionary[Map, MapData] = {
 	Map.TestOne: MapData.new({
 		MapPath = "res://Stages/Maps/test_map.tscn",
@@ -39,7 +39,7 @@ var MapInfo: Dictionary[Map, MapData] = {
 	Map.Two: MapData.new({
 		MapPath = "res://Stages/Maps/map_2.tscn",
 		HoleNumber = 2,
-		ParNumber = 0
+		ParNumber = 2
 	}),
 	Map.Three: MapData.new({
 		MapPath = "res://Stages/Maps/map_3.tscn",
@@ -49,13 +49,38 @@ var MapInfo: Dictionary[Map, MapData] = {
 	Map.Four: MapData.new({
 		MapPath = "res://Stages/Maps/map_4.tscn",
 		HoleNumber = 4,
-		ParNumber = 0
+		ParNumber = 4
 	}),
 	Map.Five: MapData.new({
 		MapPath = "res://Stages/Maps/map_5.tscn",
 		HoleNumber = 5,
 		ParNumber = 2
-	})
+	}),
+	Map.Six: MapData.new({
+		MapPath = "res://Stages/Maps/map_6.tscn",
+		HoleNumber = 6,
+		ParNumber = 0
+	}),
+	Map.Seven: MapData.new({
+		MapPath = "res://Stages/Maps/map_7.tscn",
+		HoleNumber = 7,
+		ParNumber = 3
+	}),
+	Map.Eight: MapData.new({
+		MapPath = "res://Stages/Maps/map_8.tscn",
+		HoleNumber = 8,
+		ParNumber = 0
+	}),
+	Map.Nine: MapData.new({
+		MapPath = "res://Stages/Maps/map_9.tscn",
+		HoleNumber = 9,
+		ParNumber = 0
+	}),
+	Map.Ten: MapData.new({
+		MapPath = "res://Stages/Maps/map_10.tscn",
+		HoleNumber = 10,
+		ParNumber = 0
+	}),
 }
 var currentMap: Map = Map.Zero
 var centerOfCurrentMap: Vector2
@@ -147,6 +172,7 @@ func getScoreName() -> String:
 			SoundManager.playTripleBogeySound()
 			return "Triple Bogey"
 		_:
+			SoundManager.playOtherStrokesSound()
 			if diff > 3:
 				return str(diff) + " over Par"
 			return str(diff) + " Strokes"
@@ -189,6 +215,7 @@ func changeMap(nextMap: Map) -> void:
 	
 	uiManager.updateLabels()
 	uiManager.scoreNameLabel.visible = false
+	uiManager.scorecardUI.visible = false
 	uiManager.inspectModePanel.visible = false
 
 

@@ -3,22 +3,35 @@ extends Node
 @export var musicPlayer: AudioStreamPlayer
 
 @export_group("Sounds")
-@export var holeInOneSound: AudioStreamPlayer2D
-@export var condorSound: AudioStreamPlayer2D
-@export var albatrossSound: AudioStreamPlayer2D
-@export var eagleSound: AudioStreamPlayer2D
-@export var birdieSound: AudioStreamPlayer2D
-@export var parfectSound: AudioStreamPlayer2D
-@export var bogeySound: AudioStreamPlayer2D
-@export var doubleBogeySound: AudioStreamPlayer2D
-@export var tripleBogeySound: AudioStreamPlayer2D
-@export var strokeLowPowerSound: AudioStreamPlayer2D
-@export var strokeMediumPowerSound: AudioStreamPlayer2D
-@export var strokeHighPowerSound: AudioStreamPlayer2D
-@export var strokeSandSound: AudioStreamPlayer2D
-@export var holeRollingSound: AudioStreamPlayer2D
-@export var buttonClickSound: AudioStreamPlayer2D
-@export var buttonHoverSound: AudioStreamPlayer2D
+@export var holeInOneSound: AudioStreamPlayer
+@export var condorSound: AudioStreamPlayer
+@export var albatrossSound: AudioStreamPlayer
+@export var eagleSound: AudioStreamPlayer
+@export var birdieSound: AudioStreamPlayer
+@export var parfectSound: AudioStreamPlayer
+@export var bogeySound: AudioStreamPlayer
+@export var doubleBogeySound: AudioStreamPlayer
+@export var tripleBogeySound: AudioStreamPlayer
+@export var otherStrokesSound: AudioStreamPlayer
+
+@export var strokeLowPowerSound: AudioStreamPlayer
+@export var strokeMediumPowerSound: AudioStreamPlayer
+@export var strokeHighPowerSound: AudioStreamPlayer
+@export var strokeSandSound: AudioStreamPlayer
+
+@export var holeDropSound: AudioStreamPlayer
+@export var buttonClickSound: AudioStreamPlayer
+@export var buttonExitClickSound: AudioStreamPlayer
+@export var buttonHoverSound: AudioStreamPlayer
+@export var menuButtonClickSound: AudioStreamPlayer
+@export var menuButtonHoverSound: AudioStreamPlayer
+@export var skinButtonClickSound1: AudioStreamPlayer
+@export var skinButtonClickSound2: AudioStreamPlayer
+@export var skinButtonClickSound3: AudioStreamPlayer
+@export var skinButtonHoverSound: AudioStreamPlayer
+@export var achievementButtonClickSound: AudioStreamPlayer
+
+@export var bumperSound: AudioStreamPlayer
 
 
 @export_category("Music")
@@ -32,8 +45,8 @@ extends Node
 var gameMusicTracks: Array[AudioStream] = []
 
 var masterVolume: float = 1.0
-var musicVolume: float = 0.0
-var sfxVolume: float = 1.0
+var musicVolume: float = 0.5
+var sfxVolume: float = 0.6
 
 func _ready() -> void:
 	musicPlayer.finished.connect(onGameMusicFinished)
@@ -80,6 +93,8 @@ func playRandomTrack() -> void:
 	musicPlayer.stream = randomTrack
 	musicPlayer.play()
 
+
+#region Play sounds
 func playHoleInOneSound() -> void:
 	holeInOneSound.play()
 func playCondorSound() -> void:
@@ -98,6 +113,9 @@ func playdoubleBogeySound() -> void:
 	doubleBogeySound.play()
 func playTripleBogeySound() -> void:
 	tripleBogeySound.play()
+func playOtherStrokesSound() -> void:
+	otherStrokesSound.play()
+
 func playStrokeLowPowerSound() -> void:
 	strokeLowPowerSound.play()
 func playStrokeMediumPowerSound() -> void:
@@ -106,13 +124,31 @@ func playStrokeHighPowerSound() -> void:
 	strokeHighPowerSound.play()
 func playStrokeSandSound() -> void:
 	strokeSandSound.play()
-func playHoleRollingSound() -> void:
-	holeRollingSound.play()
+
+func playHoleDropSound() -> void:
+	holeDropSound.play()
 func playButtonClickSound() -> void:
 	buttonClickSound.play()
+func playExitButtonClickSound() -> void:
+	buttonExitClickSound.play()
 func playButtonHoverSound() -> void:
 	buttonHoverSound.play()
+func playMenuButtonClickSound() -> void:
+	menuButtonClickSound.play()
+func playMenuButtonHoverSound() -> void:
+	menuButtonHoverSound.play()
+func playSkinButtonClickSound() -> void:
+	var skinButtonSounds = [skinButtonClickSound1, skinButtonClickSound2, skinButtonClickSound3]
+	skinButtonSounds.pick_random().play()
+func playSkinButtonHoverSound() -> void:
+	skinButtonHoverSound.play()
+func playAchievementButtonClickSound() -> void:
+	achievementButtonClickSound.play()
 
+func playBumperSound() -> void:
+	bumperSound.play()
+
+#endregion
 
 func updateSoundVolumeVariables(busName: String, soundValue: float) -> void:
 	match busName:
