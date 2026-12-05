@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c26j5j60ybbto"
+path="res://.godot/imported/Condor - Expanding Wilds Animation A.wav-32907230db653619d400a26556868bcc.sample"
+
+[deps]
+
+source_file="res://Assets/Audio/SFX/Scoring/Condor - Expanding Wilds Animation A.wav"
+dest_files=["res://.godot/imported/Condor - Expanding Wilds Animation A.wav-32907230db653619d400a26556868bcc.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

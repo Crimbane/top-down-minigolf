@@ -2,6 +2,7 @@ extends Node
 
 
 const MAIN_MENU: String = "res://Stages/Main Menu/main_menu.tscn"
+const GAME: String = "res://Stages/Game/game.tscn"
 
 var uiManager: UIManager
 var mapContainer: Node2D
@@ -151,7 +152,7 @@ func getScoreName() -> String:
 			return str(diff) + " Strokes"
 
 func holeCompleted() -> void:
-	uiManager.scoreNameLabel.visible = true
+	
 	
 	uiManager.updateScorecard()
 	

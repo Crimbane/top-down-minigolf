@@ -12,6 +12,11 @@ extends Node
 @export var bogeySound: AudioStreamPlayer2D
 @export var doubleBogeySound: AudioStreamPlayer2D
 @export var tripleBogeySound: AudioStreamPlayer2D
+@export var strokeLowPowerSound: AudioStreamPlayer2D
+@export var strokeMediumPowerSound: AudioStreamPlayer2D
+@export var strokeHighPowerSound: AudioStreamPlayer2D
+@export var strokeSandSound: AudioStreamPlayer2D
+@export var holeRollingSound: AudioStreamPlayer2D
 
 
 @export_category("Music")
@@ -19,18 +24,18 @@ extends Node
 @export var gameMusic1: AudioStream
 @export var gameMusic2: AudioStream
 @export var gameMusic3: AudioStream
-@export var gameMusic4: AudioStream
+#@export var gameMusic4: AudioStream
 @export var creditsMusic: AudioStream
 
 var gameMusicTracks: Array[AudioStream] = []
 
 var masterVolume: float = 1.0
-var musicVolume: float = 1.0
+var musicVolume: float = 0.0
 var sfxVolume: float = 1.0
 
 func _ready() -> void:
 	musicPlayer.finished.connect(onGameMusicFinished)
-	gameMusicTracks = [gameMusic1, gameMusic2, gameMusic3, gameMusic4]
+	gameMusicTracks = [gameMusic1, gameMusic2, gameMusic3]#, gameMusic4]
 	
 	playMenuMusic()
 	
@@ -90,7 +95,17 @@ func playbogeySound() -> void:
 func playdoubleBogeySound() -> void:
 	doubleBogeySound.play()
 func playTripleBogeySound() -> void:
-	tripleBogeySound.stop()
+	tripleBogeySound.play()
+func playStrokeLowPowerSound() -> void:
+	strokeLowPowerSound.play()
+func playStrokeMediumPowerSound() -> void:
+	strokeMediumPowerSound.play()
+func playStrokeHighPowerSound() -> void:
+	strokeHighPowerSound.play()
+func playStrokeSandSound() -> void:
+	strokeSandSound.play()
+func playHoleRollingSound() -> void:
+	holeRollingSound.play()
 
 
 func updateSoundVolumeVariables(busName: String, soundValue: float) -> void:

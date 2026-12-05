@@ -35,6 +35,7 @@ func _physics_process(delta: float) -> void:
 			GameManager.ball.linear_damp = 6
 			timeOnGoal += delta
 			if timeOnGoal >= 0.3:
+				playHoleSounds()
 				timeOut = true
 				GameManager.ball.completedHole = true
 				GameManager.ball.linear_damp = 100
@@ -68,3 +69,6 @@ func stopDropPinAnimation(delay: float = 0.0) -> void:
 	if not GameManager.mapInspectCam.is_current():
 		pinDrop.visible = false
 		animationPlayer.current_animation = ""
+
+func playHoleSounds() -> void:
+	pass

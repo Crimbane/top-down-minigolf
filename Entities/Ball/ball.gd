@@ -177,6 +177,8 @@ func handleShooting() -> void:
 	apply_central_impulse(-direction * power * IMPULSE_FORCE_SCALE)
 	
 	GameManager.addStrokes()
+	
+	applyShotSound(power)
 
 
 func calculateShaderRolling() -> void:
@@ -205,3 +207,21 @@ func resetShader() -> void:
 	shaderMaterial.set_shader_parameter("direction", Vector2.ZERO)
 	shaderMaterial.set_shader_parameter("offset", Vector2.ZERO)
 	shaderMaterial.set_shader_parameter("time", 0.0)
+
+func applyShotSound(powerNumber) -> void:
+	if isOnSandPit:
+		SoundManager.playStrokeSandSound()
+		return
+	
+	var a = powerNumber - MIN_POWER
+	var intervalNumber = MAX_POWER - MIN_POWER
+	var powerPercentage = a / intervalNumber * 100
+	
+	if powerPercentage <= 20:
+		SoundManager.playStrokeLowPowerSound()
+	elif powerPercentage <= 50:
+		SoundManager.playStrokeMediumPowerSound()
+	else:
+		SoundManager.playStrokeHighPowerSound()
+	
+	print(powerPercentage)

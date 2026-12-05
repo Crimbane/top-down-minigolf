@@ -1,17 +1,27 @@
 [gd_scene format=3 uid="uid://bnmd3yus02sks"]
 
 [ext_resource type="Script" uid="uid://rakqiikx8lm4" path="res://Assets/Audio/sound_manager.gd" id="1_0qc5e"]
-[ext_resource type="AudioStream" uid="uid://ox4uexy1g3ag" path="res://Assets/Audio/SFX/Hole in one - Expanding Wilds Animation A.wav" id="2_oq88w"]
-[ext_resource type="AudioStream" uid="uid://djxxckpet5e0f" path="res://Assets/Audio/SFX/Condor - Celebratory Whistle.wav" id="2_sorwi"]
-[ext_resource type="AudioStream" uid="uid://d04tyf21188fw" path="res://Assets/Audio/SFX/Albatross - Payline Activate (Major).wav" id="3_oq88w"]
-[ext_resource type="AudioStream" uid="uid://b8px5qlhkm5ym" path="res://Assets/Audio/SFX/Eagle - Level Up Sound.wav" id="4_2t5b1"]
-[ext_resource type="AudioStream" uid="uid://dixmo4ctkgpw5" path="res://Assets/Audio/SFX/Birdie - Win On Number.wav" id="5_1y64n"]
-[ext_resource type="AudioStream" uid="uid://dwrbahlth12ff" path="res://Assets/Audio/SFX/Parfect - Big Win Fanfare.wav" id="6_eiprr"]
-[ext_resource type="AudioStream" uid="uid://duelyy0j05r4y" path="res://Assets/Audio/SFX/Bogey - House Win.wav" id="7_tq2el"]
-[ext_resource type="AudioStream" uid="uid://b1o12wrcp7r6k" path="res://Assets/Audio/SFX/Double Bogey - Unlock Feature.wav" id="8_70pi0"]
-[ext_resource type="AudioStream" uid="uid://cv4w4lfmavwnx" path="res://Assets/Audio/SFX/Triple Bogey - Player Wins.wav" id="9_drp63"]
+[ext_resource type="AudioStream" uid="uid://cffciq6lsf1v8" path="res://Assets/Audio/Music/Main Menu - Casual Vol8 Row Boat Cut 30.wav" id="2_0s17l"]
+[ext_resource type="AudioStream" uid="uid://kgwjldqwdexp" path="res://Assets/Audio/SFX/Scoring/Hole in one - Winning Hand Sting.wav" id="2_oq88w"]
+[ext_resource type="AudioStream" uid="uid://c26j5j60ybbto" path="res://Assets/Audio/SFX/Scoring/Condor - Expanding Wilds Animation A.wav" id="3_2t5b1"]
+[ext_resource type="AudioStream" uid="uid://cud1hstlmuu75" path="res://Assets/Audio/Music/Music - Casual Vol2 Plentiful Main.wav" id="3_ma1uu"]
+[ext_resource type="AudioStream" uid="uid://d04tyf21188fw" path="res://Assets/Audio/SFX/Scoring/Albatross - Payline Activate (Major).wav" id="3_oq88w"]
+[ext_resource type="AudioStream" uid="uid://b8px5qlhkm5ym" path="res://Assets/Audio/SFX/Scoring/Eagle - Level Up Sound.wav" id="4_2t5b1"]
+[ext_resource type="AudioStream" uid="uid://kx6xj5i6ffb2" path="res://Assets/Audio/Music/Music - Casual Vol8 Slow Sunday Intensity 1.wav" id="4_gtfnx"]
+[ext_resource type="AudioStream" uid="uid://dixmo4ctkgpw5" path="res://Assets/Audio/SFX/Scoring/Birdie - Win On Number.wav" id="5_1y64n"]
+[ext_resource type="AudioStream" uid="uid://qhjnol181v85" path="res://Assets/Audio/Music/Music - Magical Vol2 Wand Class Main.wav" id="5_rfhmp"]
+[ext_resource type="AudioStream" uid="uid://wrkql1q3vwjm" path="res://Assets/Audio/Music/Credits - Royalty Cut 30.wav" id="6_dp1aj"]
+[ext_resource type="AudioStream" uid="uid://dwrbahlth12ff" path="res://Assets/Audio/SFX/Scoring/Parfect - Big Win Fanfare.wav" id="6_eiprr"]
+[ext_resource type="AudioStream" uid="uid://duelyy0j05r4y" path="res://Assets/Audio/SFX/Scoring/Bogey - House Win.wav" id="7_tq2el"]
+[ext_resource type="AudioStream" uid="uid://b1o12wrcp7r6k" path="res://Assets/Audio/SFX/Scoring/Double Bogey - Unlock Feature.wav" id="8_70pi0"]
+[ext_resource type="AudioStream" uid="uid://cv4w4lfmavwnx" path="res://Assets/Audio/SFX/Scoring/Triple Bogey - Player Wins.wav" id="9_drp63"]
+[ext_resource type="AudioStream" uid="uid://douqnpf0dr2wh" path="res://Assets/Audio/SFX/Stroke low power - Golf Hit Putt.wav" id="11_eiprr"]
+[ext_resource type="AudioStream" uid="uid://di5l75qxm27ic" path="res://Assets/Audio/SFX/Stroke medium power - Golf Hit Iron.wav" id="12_tq2el"]
+[ext_resource type="AudioStream" uid="uid://bhfbwfrco4mi7" path="res://Assets/Audio/SFX/Stroke high power - Golf Hit Chip.wav" id="13_70pi0"]
+[ext_resource type="AudioStream" uid="uid://dg4gadcueunac" path="res://Assets/Audio/SFX/Stroke sand - Sand Trap.wav" id="19_ma1uu"]
+[ext_resource type="AudioStream" uid="uid://bjswe7um3mqcb" path="res://Assets/Audio/SFX/Ball Ground Impact.wav" id="20_gtfnx"]
 
-[node name="Sound Manager" type="Node" unique_id=320528658 node_paths=PackedStringArray("musicPlayer", "holeInOneSound", "condorSound", "albatrossSound", "eagleSound", "birdieSound", "parfectSound", "bogeySound", "doubleBogeySound", "tripleBogeySound")]
+[node name="Sound Manager" type="Node" unique_id=320528658 node_paths=PackedStringArray("musicPlayer", "holeInOneSound", "condorSound", "albatrossSound", "eagleSound", "birdieSound", "parfectSound", "bogeySound", "doubleBogeySound", "tripleBogeySound", "strokeLowPowerSound", "strokeMediumPowerSound", "strokeHighPowerSound", "strokeSandSound", "holeRollingSound")]
 script = ExtResource("1_0qc5e")
 musicPlayer = NodePath("Music Player")
 holeInOneSound = NodePath("Hole In One")
@@ -23,6 +33,16 @@ parfectSound = NodePath("Parfect")
 bogeySound = NodePath("Bogey")
 doubleBogeySound = NodePath("Double Bogey")
 tripleBogeySound = NodePath("Triple Bogey")
+strokeLowPowerSound = NodePath("Stroke Low Power")
+strokeMediumPowerSound = NodePath("Stroke Medium Power")
+strokeHighPowerSound = NodePath("Stroke High Power")
+strokeSandSound = NodePath("Stroke Sand")
+holeRollingSound = NodePath("Hole Rolling")
+menuMusic = ExtResource("2_0s17l")
+gameMusic1 = ExtResource("3_ma1uu")
+gameMusic2 = ExtResource("4_gtfnx")
+gameMusic3 = ExtResource("5_rfhmp")
+creditsMusic = ExtResource("6_dp1aj")
 
 [node name="Music Player" type="AudioStreamPlayer" parent="." unique_id=1945140414]
 volume_db = -15.0
@@ -33,7 +53,7 @@ stream = ExtResource("2_oq88w")
 bus = &"SFX"
 
 [node name="Condor" type="AudioStreamPlayer2D" parent="." unique_id=515496912]
-stream = ExtResource("2_sorwi")
+stream = ExtResource("3_2t5b1")
 bus = &"SFX"
 
 [node name="Albatross" type="AudioStreamPlayer2D" parent="." unique_id=1333157197]
@@ -64,17 +84,22 @@ bus = &"SFX"
 stream = ExtResource("9_drp63")
 bus = &"SFX"
 
-[node name="AudioStreamPlayer2D9" type="AudioStreamPlayer2D" parent="." unique_id=555487461]
+[node name="Stroke Low Power" type="AudioStreamPlayer2D" parent="." unique_id=555487461]
+stream = ExtResource("11_eiprr")
 bus = &"SFX"
 
-[node name="AudioStreamPlayer2D10" type="AudioStreamPlayer2D" parent="." unique_id=966999122]
+[node name="Stroke Medium Power" type="AudioStreamPlayer2D" parent="." unique_id=966999122]
+stream = ExtResource("12_tq2el")
 bus = &"SFX"
 
-[node name="AudioStreamPlayer2D11" type="AudioStreamPlayer2D" parent="." unique_id=194073521]
+[node name="Stroke High Power" type="AudioStreamPlayer2D" parent="." unique_id=194073521]
+stream = ExtResource("13_70pi0")
 bus = &"SFX"
 
-[node name="AudioStreamPlayer2D12" type="AudioStreamPlayer2D" parent="." unique_id=1596600309]
+[node name="Stroke Sand" type="AudioStreamPlayer2D" parent="." unique_id=1596600309]
+stream = ExtResource("19_ma1uu")
 bus = &"SFX"
 
-[node name="AudioStreamPlayer2D13" type="AudioStreamPlayer2D" parent="." unique_id=659899370]
+[node name="Hole Rolling" type="AudioStreamPlayer2D" parent="." unique_id=659899370]
+stream = ExtResource("20_gtfnx")
 bus = &"SFX"

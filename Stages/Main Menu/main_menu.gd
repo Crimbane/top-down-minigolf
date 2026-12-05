@@ -10,7 +10,9 @@ func _ready() -> void:
 	quitButton.pressed.connect(quitGame)
 
 func startGame() -> void:
-	pass
+	SoundManager.playRandomTrack()
+	
+	get_tree().change_scene_to_file(GameManager.GAME)
 
 func openSettings() -> void:
 	pass

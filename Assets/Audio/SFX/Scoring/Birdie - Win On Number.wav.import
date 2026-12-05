@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://dixmo4ctkgpw5"
-path="res://.godot/imported/Birdie - Win On Number.wav-1f4c06a1d83d60567a5b0db43e9cc7ef.sample"
+path="res://.godot/imported/Birdie - Win On Number.wav-205b84c8ec632664f6faa75886551ab6.sample"
 
 [deps]
 
-source_file="res://Assets/Audio/SFX/Birdie - Win On Number.wav"
-dest_files=["res://.godot/imported/Birdie - Win On Number.wav-1f4c06a1d83d60567a5b0db43e9cc7ef.sample"]
+source_file="res://Assets/Audio/SFX/Scoring/Birdie - Win On Number.wav"
+dest_files=["res://.godot/imported/Birdie - Win On Number.wav-205b84c8ec632664f6faa75886551ab6.sample"]
 
 [params]
 

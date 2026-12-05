@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://duelyy0j05r4y"
-path="res://.godot/imported/Bogey - House Win.wav-480ada53cb8c75efc08ae17145a57ec9.sample"
+path="res://.godot/imported/Bogey - House Win.wav-681ba987966461d2ed6251c15f46bc42.sample"
 
 [deps]
 
-source_file="res://Assets/Audio/SFX/Bogey - House Win.wav"
-dest_files=["res://.godot/imported/Bogey - House Win.wav-480ada53cb8c75efc08ae17145a57ec9.sample"]
+source_file="res://Assets/Audio/SFX/Scoring/Bogey - House Win.wav"
+dest_files=["res://.godot/imported/Bogey - House Win.wav-681ba987966461d2ed6251c15f46bc42.sample"]
 
 [params]
 

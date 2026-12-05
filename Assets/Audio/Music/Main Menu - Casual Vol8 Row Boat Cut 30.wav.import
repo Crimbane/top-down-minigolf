@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cffciq6lsf1v8"
+path="res://.godot/imported/Main Menu - Casual Vol8 Row Boat Cut 30.wav-417e9546f8ac341645a3568f7b5fd874.sample"
+
+[deps]
+
+source_file="res://Assets/Audio/Music/Main Menu - Casual Vol8 Row Boat Cut 30.wav"
+dest_files=["res://.godot/imported/Main Menu - Casual Vol8 Row Boat Cut 30.wav-417e9546f8ac341645a3568f7b5fd874.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

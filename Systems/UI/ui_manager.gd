@@ -35,6 +35,8 @@ func updateLabels() -> void:
 	parLabel.text = str(GameManager.currentHolePar)
 
 func updateScorecard() -> void:
+	await get_tree().create_timer(0.5).timeout
+	scoreNameLabel.visible = true
 	scoreNameLabel.text = GameManager.getScoreName()
 	await get_tree().create_timer(1.5).timeout
 	scorecardUI.visible = true
