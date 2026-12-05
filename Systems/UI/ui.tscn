@@ -40,6 +40,9 @@
 [ext_resource type="Texture2D" uid="uid://c3nlpyrwtshn7" path="res://Systems/UI/Art/Achievements/3x Hole in One.svg" id="31_5q072"]
 [ext_resource type="Texture2D" uid="uid://dyjmh3i6n6q" path="res://Systems/UI/Art/Achievements/Goooaal.svg" id="32_y2eti"]
 [ext_resource type="Script" uid="uid://ckprcigvpfqw0" path="res://Systems/UI/close_achievements_button.gd" id="33_gbfnm"]
+[ext_resource type="Texture2D" uid="uid://d0chbx8tvciw7" path="res://Systems/UI/Art/Achievements/Slam Dunk Time.svg" id="34_g2eht"]
+[ext_resource type="Texture2D" uid="uid://y56nllxrndyh" path="res://Systems/UI/Art/Achievements/Strike.svg" id="35_7hbb3"]
+[ext_resource type="Texture2D" uid="uid://ctetnr6y11rf1" path="res://Systems/UI/Art/Achievements/Stealth Mission.svg" id="36_5yh8p"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t1yug"]
 texture = ExtResource("2_uhltn")
@@ -1709,6 +1712,7 @@ offset_right = 114.0
 offset_bottom = 114.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
+texture = ExtResource("34_g2eht")
 
 [node name="Slot8" type="Button" parent="UIManager/AchievementsMenu/SelectionMenu/GridContainer" unique_id=1235101965]
 custom_minimum_size = Vector2(128, 128)
@@ -1728,6 +1732,7 @@ offset_right = 114.0
 offset_bottom = 114.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
+texture = ExtResource("35_7hbb3")
 
 [node name="Slot9" type="Button" parent="UIManager/AchievementsMenu/SelectionMenu/GridContainer" unique_id=1031484319]
 custom_minimum_size = Vector2(128, 128)
@@ -1747,6 +1752,7 @@ offset_right = 114.0
 offset_bottom = 114.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
+texture = ExtResource("36_5yh8p")
 
 [node name="CloseAchievementsButton" type="Button" parent="UIManager/AchievementsMenu/SelectionMenu" unique_id=2130457208]
 custom_minimum_size = Vector2(80, 80)
