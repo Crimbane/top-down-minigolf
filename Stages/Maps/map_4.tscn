@@ -6,6 +6,14 @@
 [ext_resource type="PackedScene" uid="uid://djjtkvch55mqu" path="res://Entities/Obstacles/Bumper/bumper.tscn" id="4_ilvxe"]
 [ext_resource type="PackedScene" uid="uid://c4moibjbep4d5" path="res://Entities/Flag/flag.tscn" id="5_ql1gw"]
 [ext_resource type="PackedScene" uid="uid://nkrb823mc1n3" path="res://Entities/Ball/ball.tscn" id="6_x46fm"]
+[ext_resource type="Texture2D" uid="uid://dxvtgavni1h1k" path="res://Entities/Decorations/Bowling Pins.svg" id="7_dcl8y"]
+[ext_resource type="Script" uid="uid://dd0nu1ulw58xh" path="res://Systems/Achievements/strike.gd" id="8_ilvxe"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fjc7g"]
+size = Vector2(171.47343, 168.64502)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fjc7g"]
+radius = 16.0
 
 [node name="Map4" type="Node" unique_id=578184701]
 
@@ -41,7 +49,7 @@ position = Vector2(925, 125)
 position = Vector2(798, -369)
 
 [node name="Flag" parent="." unique_id=457336215 instance=ExtResource("5_ql1gw")]
-position = Vector2(380, 22)
+position = Vector2(265, -727)
 
 [node name="Ball" parent="." unique_id=893477834 instance=ExtResource("6_x46fm")]
 position = Vector2(1456, 336)
@@ -51,3 +59,27 @@ position = Vector2(677, -481)
 
 [node name="Bumper2" parent="." unique_id=656418708 instance=ExtResource("4_ilvxe")]
 position = Vector2(927, -481)
+
+[node name="Goal" type="Node2D" parent="." unique_id=1112561726]
+position = Vector2(383, 64)
+
+[node name="Sprite2D" type="Sprite2D" parent="Goal" unique_id=1642333243]
+rotation = 3.1415927
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_dcl8y")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Goal" unique_id=1375456859]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Goal/StaticBody2D" unique_id=594305243]
+position = Vector2(0, 65)
+rotation = 0.7853982
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_fjc7g")
+
+[node name="Area2D" type="Area2D" parent="Goal" unique_id=771295580]
+script = ExtResource("8_ilvxe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Goal/Area2D" unique_id=773671276]
+position = Vector2(0, -47)
+shape = SubResource("CircleShape2D_fjc7g")

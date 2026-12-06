@@ -17,17 +17,19 @@ var currentHole: int = 0
 var currentHolePar: int = 0
 var strokes: int = 0
 
+var waitingForContinue: bool = false
+
 var scorecard: Dictionary[Map, Dictionary] = {}
 var scoreNameColor: Dictionary[String, Color] = {
 	"Hole-in-One!": Color(1.0, 1.0, 0.4),
-	"Condor": Color(0.5, 0.5, 0.5),
-	"Albatross": Color(0.5, 0.5, 0.5),
-	"Eagle": Color(0.5, 0.5, 0.5),
-	"Birdie": Color(0.5, 0.5, 0.5),
+	"Condor": Color(0.0, 0.828, 0.0, 1.0),
+	"Albatross": Color(0.216, 0.259, 1.0, 1.0),
+	"Eagle": Color(0.745, 0.306, 0.031, 1.0),
+	"Birdie": Color(0.641, 0.489, 0.997, 1.0),
 	"Parfect": Color(1.0, 0.0, 1.0),
-	"Bogey": Color(0.5, 0.5, 0.5),
-	"Double Bogey": Color(0.5, 0.5, 0.5),
-	"Triple Bogey": Color(0.5, 0.5, 0.5)
+	"Bogey": Color(1.0, 0.196, 0.27, 1.0),
+	"Double Bogey": Color(0.812, 0.0, 0.112, 1.0),
+	"Triple Bogey": Color(0.61, 0.0, 0.074, 1.0)
 }
 
 enum Map { TestTwo = -2, TestOne = -1, Zero, One, Two, Three, Four, Five, Six, Seven, Eight, Nine, Ten }
@@ -70,7 +72,7 @@ var MapInfo: Dictionary[Map, MapData] = {
 	Map.Six: MapData.new({
 		MapPath = "res://Stages/Maps/map_6.tscn",
 		HoleNumber = 6,
-		ParNumber = 0
+		ParNumber = 4
 	}),
 	Map.Seven: MapData.new({
 		MapPath = "res://Stages/Maps/map_7.tscn",
@@ -102,37 +104,107 @@ var SkinInfo: Dictionary[Skins, SkinData] = {
 		Locked = false
 	}),
 	Skins.Football: SkinData.new({
-		Locked = false
+		Locked = true
 	}),
 	Skins.Basketball: SkinData.new({
-		Locked = false
+		Locked = true
 	}),
 	Skins.Red: SkinData.new({
-		Locked = false
+		Locked = true
 	}),
 	Skins.Heart: SkinData.new({
-		Locked = false
+		Locked = true
 	}),
 	Skins.Godot: SkinData.new({
-		Locked = false
+		Locked = true
 	}),
 	Skins.Snowflake: SkinData.new({
-		Locked = false
+		Locked = true
 	}),
 	Skins.Bowlingball: SkinData.new({
-		Locked = false
+		Locked = true
 	}),
 	Skins.Camouflage: SkinData.new({
-		Locked = false
+		Locked = true
 	})
 }
 var currentBallSkin: Skins = Skins.Default
 
-@warning_ignore("unused_signal")
+enum Achievements { Parfect, TenParfect, ParfectThreeInRow, HoleInOne, ThreeHoleInOne, Goal, SlamDunkTime, Strike, StealthMission }
+var AchievementInfo: Dictionary[Achievements, AchievementData] = {
+	Achievements.Parfect: AchievementData.new({
+		Title = "Parfect!",
+		Description = "Get a Parfect!",
+		Achieved = false
+	}),
+	Achievements.TenParfect: AchievementData.new({
+		Title = "10 Parfects!",
+		Description = "Get 10 Parfects!",
+		Achieved = false,
+		SkinUnlock = Skins.Snowflake
+	}),
+	Achievements.ParfectThreeInRow: AchievementData.new({
+		Title = "Row of 3 Parfects!",
+		Description = "Get 3 Parfects in a row!",
+		Achieved = false,
+		SkinUnlock = Skins.Red
+	}),
+	Achievements.HoleInOne: AchievementData.new({
+		Title = "Hole in One!",
+		Description = "Get a Hole in One!",
+		Achieved = false,
+		SkinUnlock = Skins.Heart
+	}),
+	Achievements.ThreeHoleInOne: AchievementData.new({
+		Title = "3x Hole in One!",
+		Description = "Get 3 Hole in Ones!",
+		Achieved = false,
+		SkinUnlock = Skins.Godot
+	}),
+	Achievements.Goal: AchievementData.new({
+		Title = "Goooaal!",
+		Description = "Score a goal!",
+		Achieved = false,
+		SkinUnlock = Skins.Football
+	}),
+	Achievements.SlamDunkTime: AchievementData.new({
+		Title = "Slam Dunk!",
+		Description = "Score a Basket!",
+		Achieved = false,
+		SkinUnlock = Skins.Basketball
+	}),
+	Achievements.Strike: AchievementData.new({
+		Title = "Strike!",
+		Description = "Hit the first pin!",
+		Achieved = false,
+		SkinUnlock = Skins.Bowlingball
+	}),
+	Achievements.StealthMission: AchievementData.new({
+		Title = "Stealth Mission",
+		Description = "Stay hidden for 5 seconds!",
+		Achieved = false,
+		SkinUnlock = Skins.Camouflage
+	})
+}
+
+@warning_ignore_start("unused_signal")
 signal selection_changed
+signal achievement_achieved
+@warning_ignore_restore("unused_signal")
 
 func _ready() -> void:
 	pass
+
+func _unhandled_input(_event: InputEvent) -> void:
+	if waitingForContinue and Input.is_anything_pressed():
+		waitingForContinue = false
+		uiManager.flashContinueLabel("stop")
+
+		var nextMap: Map = (currentMap + 1) as Map
+		if MapInfo.has(nextMap):
+			changeMap(nextMap)
+		else:
+			print("You completed all maps!")
 
 func addStrokes(value: int = 1) -> void:
 	strokes += value
@@ -186,19 +258,14 @@ func getScoreName() -> String:
 			SoundManager.playOtherStrokesSound()
 			if diff > 3:
 				return str(diff) + " over Par"
-			return str(diff) + " Strokes"
+			return str(strokes) + " Strokes"
 
 func holeCompleted() -> void:
-	
-	
 	uiManager.updateScorecard()
 	
-	await get_tree().create_timer(6.0).timeout
-	var nextMap: Map = (currentMap + 1) as Map
-	if MapInfo.has(nextMap):
-		changeMap(nextMap)
-	else:
-		print("You completed all maps!")
+	await get_tree().create_timer(3.0).timeout
+	waitingForContinue = true
+	uiManager.flashContinueLabel("start")
 
 func changeMap(nextMap: Map) -> void:
 	if nextMap == currentMap:
@@ -256,3 +323,10 @@ func changeCam(_nextCam: Camera2D = null) -> void:
 		ballCam.make_current()
 		
 		flag.stopDropPinAnimation(3)
+
+
+func completeAchievement(achievement: Achievements) -> void:
+	AchievementInfo[achievement].Achieved = true
+	SkinInfo[AchievementInfo[achievement].SkinUnlock].Locked = false
+	achievement_achieved.emit()
+	uiManager.displayAchievementText(achievement)

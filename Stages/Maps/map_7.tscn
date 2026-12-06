@@ -11,12 +11,19 @@
 [ext_resource type="PackedScene" uid="uid://c3k5p1g3ijkrr" path="res://Entities/Obstacles/Speed/speed_up.tscn" id="9_r8dqh"]
 [ext_resource type="PackedScene" uid="uid://dwrmgs4ng5ej1" path="res://Entities/Obstacles/Sand/sand_pit.tscn" id="10_uqe42"]
 [ext_resource type="PackedScene" uid="uid://boedkfyjjsgu7" path="res://Entities/Obstacles/Spinner/spinner.tscn" id="11_ex7ry"]
+[ext_resource type="Script" uid="uid://bqf2ddhwq6iy3" path="res://Systems/Achievements/slam_dunk_time_achievement.gd" id="12_7imbf"]
 
 [sub_resource type="Curve2D" id="Curve2D_ex7ry"]
 _data = {
 "points": PackedVector2Array(-10.995304, -0.16410542, 10.995304, 0.16410542, 41.5, -21, -5.4505377, -5.662286, 5.4505377, 5.662286, 102.5, -15.5, -2.2169945, -15.976183, 2.2169945, 15.976183, 111.5, 19.5, 9.193928, -3.1205406, -9.193928, 3.1205406, 72.5, 39, 8.021483, -0.8668617, -8.021483, 0.8668617, 44.5, 50.5, 11.367384, 10.668368, -11.367384, -10.668368, -26.5, 31.5, -4.025658, 8.829428, 4.025658, -8.829428, -34, -9.5, -19.651178, 0.41662264, 19.651178, -0.41662264, 41.5, -21)
 }
 point_count = 8
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fjc7g"]
+size = Vector2(216.3747, 21.92038)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fjc7g"]
+radius = 20.0
 
 [node name="Map7" type="Node" unique_id=578184701]
 
@@ -86,16 +93,32 @@ curve = SubResource("Curve2D_ex7ry")
 position = Vector2(449, 337)
 spinningSpeed = -1.0
 
-[node name="BasketballHoop" type="Sprite2D" parent="." unique_id=693434468]
-position = Vector2(1008, 79)
-rotation = -2.3561945
-scale = Vector2(0.49999997, 0.49999997)
-texture = ExtResource("5_m7wh8")
-
 [node name="Flag" parent="." unique_id=457336215 instance=ExtResource("4_l72yp")]
 position = Vector2(-160, 336)
 
 [node name="Ball" parent="." unique_id=893477834 instance=ExtResource("5_r8dqh")]
 position = Vector2(1552, 336)
+
+[node name="BasketballHoop" type="Node2D" parent="." unique_id=1105610174]
+position = Vector2(1008, 79)
+rotation = -2.3561945
+
+[node name="Sprite2D" type="Sprite2D" parent="BasketballHoop" unique_id=693434468]
+scale = Vector2(0.49999997, 0.49999997)
+texture = ExtResource("5_m7wh8")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="BasketballHoop" unique_id=1659939550]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BasketballHoop/StaticBody2D" unique_id=265007531]
+position = Vector2(-0.70703125, -16.616943)
+shape = SubResource("RectangleShape2D_fjc7g")
+
+[node name="Area2D" type="Area2D" parent="BasketballHoop" unique_id=1003354620]
+script = ExtResource("12_7imbf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BasketballHoop/Area2D" unique_id=586666033]
+position = Vector2(0, 48)
+shape = SubResource("CircleShape2D_fjc7g")
 
 [editable path="Sand Pit"]

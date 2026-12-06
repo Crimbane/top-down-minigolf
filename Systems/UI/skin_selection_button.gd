@@ -21,6 +21,7 @@ func _ready() -> void:
 		lock.visible = true
 	
 	GameManager.selection_changed.connect(_on_selection_changed)
+	GameManager.achievement_achieved.connect(_on_achievement_achieved)
 	pressed.connect(_on_button_pressed)
 	mouse_entered.connect(SoundManager.playSkinButtonHoverSound)
 
@@ -31,6 +32,11 @@ func _on_selection_changed() -> void:
 	else:
 		isSkinUsed = false
 		selected.visible = false
+
+func _on_achievement_achieved() -> void:
+	if not GameManager.SkinInfo[skin].Locked:
+		locked = false
+		lock.visible = false
 
 func _on_button_pressed() -> void:
 	SoundManager.playSkinButtonClickSound()
