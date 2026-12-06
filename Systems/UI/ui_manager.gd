@@ -63,7 +63,7 @@ func displayAchievementText(achievement: GameManager.Achievements) -> void:
 
 
 func updateScorecard() -> void:
-	await get_tree().create_timer(0.5).timeout
+	#await get_tree().create_timer(0.5).timeout
 	
 	scoreNameLabel.visible = true
 	scoreNameLabel.text = GameManager.getScoreName()

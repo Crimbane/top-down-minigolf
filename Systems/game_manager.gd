@@ -18,6 +18,10 @@ var currentHole: int = 0
 var currentHolePar: int = 0
 var strokes: int = 0
 
+var parCounter: int = 0
+var parInARowCounter: int = 0
+var holeInOneCounter: int = 0
+
 var waitingForContinue: bool = false
 
 var scorecard: Dictionary[Map, Dictionary] = {}
@@ -83,12 +87,12 @@ var MapInfo: Dictionary[Map, MapData] = {
 	Map.Eight: MapData.new({
 		MapPath = "res://Stages/Maps/map_8.tscn",
 		HoleNumber = 8,
-		ParNumber = 0
+		ParNumber = 9
 	}),
 	Map.Nine: MapData.new({
 		MapPath = "res://Stages/Maps/map_9.tscn",
 		HoleNumber = 9,
-		ParNumber = 0
+		ParNumber = 5
 	}),
 	Map.Ten: MapData.new({
 		MapPath = "res://Stages/Maps/map_10.tscn",
@@ -227,8 +231,12 @@ func getTotalPar() -> int:
 func getScoreName() -> String:
 	if strokes == 1:
 		SoundManager.playHoleInOneSound()
+		holeInOneCounter += 1
 		return "Hole-in-One!"
 	var diff: int = strokes - MapInfo[currentMap].ParNumber
+	
+	if diff != 0:
+		parInARowCounter = 0
 	
 	match diff:
 		-4:
@@ -245,6 +253,10 @@ func getScoreName() -> String:
 			return "Birdie"
 		0:
 			SoundManager.playParfectSound()
+			print("test")
+			parCounter += 1
+			if parInARowCounter >= 0:
+				parInARowCounter += 1
 			return "Parfect"
 		1:
 			SoundManager.playbogeySound()
@@ -263,6 +275,7 @@ func getScoreName() -> String:
 
 func holeCompleted() -> void:
 	uiManager.updateScorecard()
+	checkAchievements()
 	
 	await get_tree().create_timer(3.0).timeout
 	waitingForContinue = true
@@ -333,6 +346,20 @@ func completeAchievement(achievement: Achievements) -> void:
 	uiManager.displayAchievementText(achievement)
 	SoundManager.playAchievementUnlockSound()
 	saveGame()
+
+func checkAchievements() -> void:
+	if not AchievementInfo[Achievements.Parfect].Achieved and parCounter > 0:
+		completeAchievement(Achievements.Parfect)
+	elif not AchievementInfo[Achievements.TenParfect].Achieved and parCounter >= 10:
+		completeAchievement(Achievements.TenParfect)
+	
+	if not AchievementInfo[Achievements.ParfectThreeInRow].Achieved and parInARowCounter >= 3:
+		completeAchievement(Achievements.ParfectThreeInRow)
+	
+	if not AchievementInfo[Achievements.HoleInOne].Achieved and holeInOneCounter > 0:
+		completeAchievement(Achievements.HoleInOne)
+	elif not AchievementInfo[Achievements.ThreeHoleInOne].Achieved and holeInOneCounter >= 3:
+		completeAchievement(Achievements.ThreeHoleInOne)
 
 
 func saveGame() -> void:
