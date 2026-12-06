@@ -2126,6 +2126,7 @@ offset_right = 175.0
 offset_bottom = 103.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_constants/separation = 60
 alignment = 1
 
@@ -2294,6 +2295,7 @@ text = "QUIT GAME"
 script = ExtResource("27_imqfc")
 
 [node name="ScoreContainer" type="Control" parent="UIManager" unique_id=1379128378]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -2315,6 +2317,7 @@ offset_right = 12.5
 offset_bottom = 12.5
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="ScoreCardPanel" type="PanelContainer" parent="UIManager/ScoreContainer/VBoxContainer" unique_id=1343880198]
 unique_name_in_owner = true
@@ -2339,6 +2342,7 @@ columns = 3
 
 [node name="MarginContainer" type="MarginContainer" parent="UIManager/ScoreContainer/VBoxContainer" unique_id=2081897343]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/margin_top = 25
 
 [node name="AnyKeyLabel" type="Label" parent="UIManager/ScoreContainer/VBoxContainer/MarginContainer" unique_id=1792562603]
