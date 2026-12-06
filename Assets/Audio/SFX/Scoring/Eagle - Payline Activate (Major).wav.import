@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://d04tyf21188fw"
+path="res://.godot/imported/Eagle - Payline Activate (Major).wav-da323f16b33a4160ee1e3de9e9b7f134.sample"
+
+[deps]
+
+source_file="res://Assets/Audio/SFX/Scoring/Eagle - Payline Activate (Major).wav"
+dest_files=["res://.godot/imported/Eagle - Payline Activate (Major).wav-da323f16b33a4160ee1e3de9e9b7f134.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -5,8 +5,8 @@
 [ext_resource type="AudioStream" uid="uid://kgwjldqwdexp" path="res://Assets/Audio/SFX/Scoring/Hole in one - Winning Hand Sting.wav" id="2_oq88w"]
 [ext_resource type="AudioStream" uid="uid://c26j5j60ybbto" path="res://Assets/Audio/SFX/Scoring/Condor - Expanding Wilds Animation A.wav" id="3_2t5b1"]
 [ext_resource type="AudioStream" uid="uid://cud1hstlmuu75" path="res://Assets/Audio/Music/Music - Casual Vol2 Plentiful Main.wav" id="3_ma1uu"]
-[ext_resource type="AudioStream" uid="uid://d04tyf21188fw" path="res://Assets/Audio/SFX/Scoring/Albatross - Payline Activate (Major).wav" id="3_oq88w"]
-[ext_resource type="AudioStream" uid="uid://b8px5qlhkm5ym" path="res://Assets/Audio/SFX/Scoring/Eagle - Level Up Sound.wav" id="4_2t5b1"]
+[ext_resource type="AudioStream" uid="uid://d04tyf21188fw" path="res://Assets/Audio/SFX/Scoring/Eagle - Payline Activate (Major).wav" id="3_oq88w"]
+[ext_resource type="AudioStream" uid="uid://b8px5qlhkm5ym" path="res://Assets/Audio/SFX/Scoring/Albatross - Level Up Sound.wav" id="4_2t5b1"]
 [ext_resource type="AudioStream" uid="uid://kx6xj5i6ffb2" path="res://Assets/Audio/Music/Music - Casual Vol8 Slow Sunday Intensity 1.wav" id="4_gtfnx"]
 [ext_resource type="AudioStream" uid="uid://dixmo4ctkgpw5" path="res://Assets/Audio/SFX/Scoring/Birdie - Win On Number.wav" id="5_1y64n"]
 [ext_resource type="AudioStream" uid="uid://qhjnol181v85" path="res://Assets/Audio/Music/Music - Magical Vol2 Wand Class Main.wav" id="5_rfhmp"]
@@ -87,11 +87,11 @@ stream = ExtResource("3_2t5b1")
 bus = &"SFX"
 
 [node name="Albatross" type="AudioStreamPlayer" parent="Score Names" unique_id=452697357]
-stream = ExtResource("3_oq88w")
+stream = ExtResource("4_2t5b1")
 bus = &"SFX"
 
 [node name="Eagle" type="AudioStreamPlayer" parent="Score Names" unique_id=678207697]
-stream = ExtResource("4_2t5b1")
+stream = ExtResource("3_oq88w")
 bus = &"SFX"
 
 [node name="Birdie" type="AudioStreamPlayer" parent="Score Names" unique_id=1872638517]
@@ -108,6 +108,7 @@ bus = &"SFX"
 
 [node name="Double Bogey" type="AudioStreamPlayer" parent="Score Names" unique_id=598495063]
 stream = ExtResource("8_70pi0")
+volume_db = 5.0
 bus = &"SFX"
 
 [node name="Triple Bogey" type="AudioStreamPlayer" parent="Score Names" unique_id=35082773]
@@ -188,17 +189,17 @@ bus = &"SFX"
 
 [node name="Skin Button Click" type="AudioStreamPlayer" parent="." unique_id=1201399813]
 stream = ExtResource("27_4nsr5")
-volume_db = -7.5
+volume_db = -5.0
 bus = &"SFX"
 
 [node name="Skin Button Click2" type="AudioStreamPlayer" parent="." unique_id=239259289]
 stream = ExtResource("28_4qyc0")
-volume_db = -7.5
+volume_db = -5.0
 bus = &"SFX"
 
 [node name="Skin Button Click3" type="AudioStreamPlayer" parent="." unique_id=1748323762]
 stream = ExtResource("29_3ypgy")
-volume_db = -7.5
+volume_db = -5.0
 bus = &"SFX"
 
 [node name="Achievement Hover" type="AudioStreamPlayer" parent="." unique_id=1806697515]

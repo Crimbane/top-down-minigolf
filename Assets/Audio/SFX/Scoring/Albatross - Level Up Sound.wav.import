@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b8px5qlhkm5ym"
+path="res://.godot/imported/Albatross - Level Up Sound.wav-7e739bc0d12b7c22297cb8e423e7f469.sample"
+
+[deps]
+
+source_file="res://Assets/Audio/SFX/Scoring/Albatross - Level Up Sound.wav"
+dest_files=["res://.godot/imported/Albatross - Level Up Sound.wav-7e739bc0d12b7c22297cb8e423e7f469.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
