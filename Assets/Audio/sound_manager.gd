@@ -31,6 +31,7 @@ extends Node
 @export var skinButtonClickSound3: AudioStreamPlayer
 @export var skinButtonHoverSound: AudioStreamPlayer
 @export var skinEquipSound: AudioStreamPlayer
+@export var achievementUnlockSound: AudioStreamPlayer
 @export var achievementHoverSound: AudioStreamPlayer
 
 @export var bumperSound: AudioStreamPlayer
@@ -147,6 +148,8 @@ func playSkinButtonClickSound() -> void:
 	skinButtonSounds.pick_random().play()
 func playSkinButtonHoverSound() -> void:
 	skinButtonHoverSound.play()
+func playAchievementUnlockSound() -> void:
+	achievementUnlockSound.play()
 func playAchievementHoverSound() -> void:
 	achievementHoverSound.play()
 

@@ -331,6 +331,7 @@ func completeAchievement(achievement: Achievements) -> void:
 	SkinInfo[AchievementInfo[achievement].SkinUnlock].Locked = false
 	achievement_achieved.emit()
 	uiManager.displayAchievementText(achievement)
+	SoundManager.playAchievementUnlockSound()
 	saveGame()
 
 

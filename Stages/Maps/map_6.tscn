@@ -28,12 +28,6 @@ z_index = 1
 position = Vector2(1774, 178)
 spinningSpeed = 0.9
 
-[node name="Flag" parent="." unique_id=457336215 instance=ExtResource("4_4ahaw")]
-position = Vector2(886, -384)
-
-[node name="Ball" parent="." unique_id=893477834 instance=ExtResource("5_iwfwi")]
-position = Vector2(1472, 347)
-
 [node name="Portal" parent="." unique_id=39127672 node_paths=PackedStringArray("targetPortal") instance=ExtResource("6_2w6nd")]
 position = Vector2(1472, 145)
 targetPortal = NodePath("../Portal2")
@@ -59,10 +53,18 @@ position = Vector2(576, -32)
 [node name="Wall" parent="." unique_id=182898550 instance=ExtResource("9_iwfwi")]
 position = Vector2(579.00006, -386)
 rotation = 1.3002703
+scale = Vector2(0.99999994, 0.99999994)
 
 [node name="Wall2" parent="." unique_id=95922446 instance=ExtResource("9_iwfwi")]
 position = Vector2(579, -199.00003)
 rotation = -1.3002703
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="Flag" parent="." unique_id=457336215 instance=ExtResource("4_4ahaw")]
+position = Vector2(886, -384)
+
+[node name="Ball" parent="." unique_id=893477834 instance=ExtResource("5_iwfwi")]
+position = Vector2(1472, 347)
 
 [node name="Bush" type="Node2D" parent="." unique_id=1714788265]
 position = Vector2(2233, -185)

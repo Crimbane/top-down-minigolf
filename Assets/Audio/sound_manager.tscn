@@ -32,9 +32,10 @@
 [ext_resource type="AudioStream" uid="uid://dxf73yx45k6fw" path="res://Assets/Audio/SFX/Skin Button Click - UI Click 002.wav" id="28_4qyc0"]
 [ext_resource type="AudioStream" uid="uid://cvc5ldqdxrdgq" path="res://Assets/Audio/SFX/Skin Button Click - UI Click 003.wav" id="29_3ypgy"]
 [ext_resource type="AudioStream" uid="uid://dy0umlgrelees" path="res://Assets/Audio/SFX/Achievement Hover - Call Bet.wav" id="30_4nsr5"]
+[ext_resource type="AudioStream" uid="uid://cg4dcs8iij138" path="res://Assets/Audio/SFX/Achievement Unlock - Game Confirm Chime.wav" id="31_4quf1"]
 [ext_resource type="AudioStream" uid="uid://cocjavd1nxerb" path="res://Assets/Audio/SFX/Portal - Offensive Spells Shockwave Slam 003.wav" id="33_3ypgy"]
 
-[node name="Sound Manager" type="Node" unique_id=320528658 node_paths=PackedStringArray("musicPlayer", "holeInOneSound", "condorSound", "albatrossSound", "eagleSound", "birdieSound", "parfectSound", "bogeySound", "doubleBogeySound", "tripleBogeySound", "otherStrokesSound", "ballCollision", "strokeLowPowerSound", "strokeMediumPowerSound", "strokeHighPowerSound", "strokeSandSound", "holeDropSound", "buttonClickSound", "buttonExitClickSound", "buttonHoverSound", "menuButtonClickSound", "menuButtonHoverSound", "skinButtonClickSound1", "skinButtonClickSound2", "skinButtonClickSound3", "skinButtonHoverSound", "skinEquipSound", "achievementHoverSound", "bumperSound", "portalSound")]
+[node name="Sound Manager" type="Node" unique_id=320528658 node_paths=PackedStringArray("musicPlayer", "holeInOneSound", "condorSound", "albatrossSound", "eagleSound", "birdieSound", "parfectSound", "bogeySound", "doubleBogeySound", "tripleBogeySound", "otherStrokesSound", "ballCollision", "strokeLowPowerSound", "strokeMediumPowerSound", "strokeHighPowerSound", "strokeSandSound", "holeDropSound", "buttonClickSound", "buttonExitClickSound", "buttonHoverSound", "menuButtonClickSound", "menuButtonHoverSound", "skinButtonClickSound1", "skinButtonClickSound2", "skinButtonClickSound3", "skinButtonHoverSound", "skinEquipSound", "achievementUnlockSound", "achievementHoverSound", "bumperSound", "portalSound")]
 script = ExtResource("1_0qc5e")
 musicPlayer = NodePath("Music Player")
 holeInOneSound = NodePath("Score Names/Hole In One")
@@ -63,6 +64,7 @@ skinButtonClickSound2 = NodePath("Skin Button Click2")
 skinButtonClickSound3 = NodePath("Skin Button Click3")
 skinButtonHoverSound = NodePath("Skin Button Hover")
 skinEquipSound = NodePath("Skin Equip")
+achievementUnlockSound = NodePath("Achievement Unlock")
 achievementHoverSound = NodePath("Achievement Hover")
 bumperSound = NodePath("Bumper")
 portalSound = NodePath("Portal")
@@ -199,6 +201,11 @@ bus = &"SFX"
 
 [node name="Skin Button Click3" type="AudioStreamPlayer" parent="." unique_id=1748323762]
 stream = ExtResource("29_3ypgy")
+volume_db = -5.0
+bus = &"SFX"
+
+[node name="Achievement Unlock" type="AudioStreamPlayer" parent="." unique_id=591635630]
+stream = ExtResource("31_4quf1")
 volume_db = -5.0
 bus = &"SFX"
 
