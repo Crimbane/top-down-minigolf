@@ -14,6 +14,7 @@ extends Node
 @export var tripleBogeySound: AudioStreamPlayer
 @export var otherStrokesSound: AudioStreamPlayer
 
+@export var ballCollision: AudioStreamPlayer
 @export var strokeLowPowerSound: AudioStreamPlayer
 @export var strokeMediumPowerSound: AudioStreamPlayer
 @export var strokeHighPowerSound: AudioStreamPlayer
@@ -29,9 +30,11 @@ extends Node
 @export var skinButtonClickSound2: AudioStreamPlayer
 @export var skinButtonClickSound3: AudioStreamPlayer
 @export var skinButtonHoverSound: AudioStreamPlayer
-@export var achievementButtonClickSound: AudioStreamPlayer
+@export var skinEquipSound: AudioStreamPlayer
+@export var achievementHoverSound: AudioStreamPlayer
 
 @export var bumperSound: AudioStreamPlayer
+@export var portalSound: AudioStreamPlayer
 
 
 @export_category("Music")
@@ -116,6 +119,8 @@ func playTripleBogeySound() -> void:
 func playOtherStrokesSound() -> void:
 	otherStrokesSound.play()
 
+func playBallCollisionSound() -> void:
+	ballCollision.play()
 func playStrokeLowPowerSound() -> void:
 	strokeLowPowerSound.play()
 func playStrokeMediumPowerSound() -> void:
@@ -142,8 +147,8 @@ func playSkinButtonClickSound() -> void:
 	skinButtonSounds.pick_random().play()
 func playSkinButtonHoverSound() -> void:
 	skinButtonHoverSound.play()
-func playAchievementButtonClickSound() -> void:
-	achievementButtonClickSound.play()
+func playAchievementHoverSound() -> void:
+	achievementHoverSound.play()
 
 func playBumperSound() -> void:
 	bumperSound.play()

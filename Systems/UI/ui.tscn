@@ -35,6 +35,7 @@
 [ext_resource type="Script" uid="uid://b5vxvl0354lqe" path="res://Systems/UI/quit_game_button.gd" id="27_imqfc"]
 [ext_resource type="Texture2D" uid="uid://8dm6faqyw41g" path="res://Systems/UI/Art/Achievements/10 Parfects.svg" id="27_ipuq1"]
 [ext_resource type="Script" uid="uid://d242p2dk75bks" path="res://Systems/UI/return_to_main_menu_button.gd" id="27_kdiue"]
+[ext_resource type="Script" uid="uid://dtd0onax44csl" path="res://Systems/UI/achievement_slot.gd" id="28_rdjan"]
 [ext_resource type="Texture2D" uid="uid://cm8ee4wn6paxx" path="res://Systems/UI/Art/Achievements/Row of 3 Parfects.svg" id="29_4176j"]
 [ext_resource type="Texture2D" uid="uid://cbqsb5kwqs8x7" path="res://Systems/UI/Art/Achievements/Hole in One.svg" id="30_5q072"]
 [ext_resource type="Texture2D" uid="uid://c3nlpyrwtshn7" path="res://Systems/UI/Art/Achievements/3x Hole in One.svg" id="31_5q072"]
@@ -43,6 +44,7 @@
 [ext_resource type="Texture2D" uid="uid://d0chbx8tvciw7" path="res://Systems/UI/Art/Achievements/Slam Dunk Time.svg" id="34_g2eht"]
 [ext_resource type="Texture2D" uid="uid://y56nllxrndyh" path="res://Systems/UI/Art/Achievements/Strike.svg" id="35_7hbb3"]
 [ext_resource type="Texture2D" uid="uid://ctetnr6y11rf1" path="res://Systems/UI/Art/Achievements/Stealth Mission.svg" id="36_5yh8p"]
+[ext_resource type="Texture2D" uid="uid://b71ygs6oo3o03" path="res://Systems/UI/Art/Settings Menu/Settings menu boat oars.svg" id="43_ptdeh"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t1yug"]
 texture = ExtResource("2_uhltn")
@@ -357,17 +359,21 @@ shadow_color = Color(0, 0, 0, 0.39215687)
 shadow_size = 6
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4176j"]
-bg_color = Color(0.1, 0.1, 0.1, 1)
+bg_color = Color(0.15686275, 0.15686275, 0.15686275, 1)
 border_width_left = 6
 border_width_top = 6
 border_width_right = 6
 border_width_bottom = 6
-border_color = Color(0.92941177, 0.8235294, 0.5294118, 1)
+border_color = Color(0.8509804, 0.8509804, 0.8509804, 1)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
-shadow_color = Color(0, 0, 0, 0.39215687)
+expand_margin_left = 6.0
+expand_margin_top = 6.0
+expand_margin_right = 6.0
+expand_margin_bottom = 6.0
+shadow_color = Color(1, 1, 1, 0.23529412)
 shadow_size = 6
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5q072"]
@@ -388,19 +394,19 @@ expand_margin_bottom = 6.0
 shadow_color = Color(1, 1, 1, 0.23529412)
 shadow_size = 6
 
-[sub_resource type="Gradient" id="Gradient_imqfc"]
+[sub_resource type="Gradient" id="Gradient_mjxm2"]
 colors = PackedColorArray(0.9, 0.63, 0.35999995, 1, 0.9019608, 0.6313726, 0.36078432, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_rq576"]
-gradient = SubResource("Gradient_imqfc")
+gradient = SubResource("Gradient_mjxm2")
 width = 80
 height = 15
 
-[sub_resource type="Gradient" id="Gradient_kdiue"]
+[sub_resource type="Gradient" id="Gradient_40clu"]
 colors = PackedColorArray(1.0483618, 0.7364165, 0.4244713, 1, 1.0483618, 0.7364165, 0.4244713, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_475vg"]
-gradient = SubResource("Gradient_kdiue")
+gradient = SubResource("Gradient_40clu")
 width = 80
 height = 15
 
@@ -1581,6 +1587,7 @@ layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_838px")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_4176j")
 theme_override_styles/hover = SubResource("StyleBoxFlat_5q072")
+script = ExtResource("28_rdjan")
 
 [node name="Icon" type="TextureRect" parent="UIManager/AchievementsMenu/SelectionMenu/GridContainer/Slot1" unique_id=1599094197]
 custom_minimum_size = Vector2(100, 100)
@@ -1601,6 +1608,7 @@ layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_838px")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_4176j")
 theme_override_styles/hover = SubResource("StyleBoxFlat_5q072")
+script = ExtResource("28_rdjan")
 
 [node name="Icon" type="TextureRect" parent="UIManager/AchievementsMenu/SelectionMenu/GridContainer/Slot2" unique_id=780146702]
 custom_minimum_size = Vector2(100, 100)
@@ -1621,6 +1629,7 @@ layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_838px")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_4176j")
 theme_override_styles/hover = SubResource("StyleBoxFlat_5q072")
+script = ExtResource("28_rdjan")
 
 [node name="Icon" type="TextureRect" parent="UIManager/AchievementsMenu/SelectionMenu/GridContainer/Slot3" unique_id=414285997]
 custom_minimum_size = Vector2(100, 100)
@@ -1641,6 +1650,7 @@ layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_838px")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_4176j")
 theme_override_styles/hover = SubResource("StyleBoxFlat_5q072")
+script = ExtResource("28_rdjan")
 
 [node name="Icon" type="TextureRect" parent="UIManager/AchievementsMenu/SelectionMenu/GridContainer/Slot4" unique_id=408502489]
 custom_minimum_size = Vector2(100, 100)
@@ -1661,6 +1671,7 @@ layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_838px")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_4176j")
 theme_override_styles/hover = SubResource("StyleBoxFlat_5q072")
+script = ExtResource("28_rdjan")
 
 [node name="Icon" type="TextureRect" parent="UIManager/AchievementsMenu/SelectionMenu/GridContainer/Slot5" unique_id=2106480261]
 custom_minimum_size = Vector2(100, 100)
@@ -1681,6 +1692,7 @@ layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_838px")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_4176j")
 theme_override_styles/hover = SubResource("StyleBoxFlat_5q072")
+script = ExtResource("28_rdjan")
 
 [node name="Icon" type="TextureRect" parent="UIManager/AchievementsMenu/SelectionMenu/GridContainer/Slot6" unique_id=852487949]
 custom_minimum_size = Vector2(100, 100)
@@ -1701,6 +1713,7 @@ layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_838px")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_4176j")
 theme_override_styles/hover = SubResource("StyleBoxFlat_5q072")
+script = ExtResource("28_rdjan")
 
 [node name="Icon" type="TextureRect" parent="UIManager/AchievementsMenu/SelectionMenu/GridContainer/Slot7" unique_id=1959644512]
 custom_minimum_size = Vector2(100, 100)
@@ -1721,6 +1734,7 @@ layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_838px")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_4176j")
 theme_override_styles/hover = SubResource("StyleBoxFlat_5q072")
+script = ExtResource("28_rdjan")
 
 [node name="Icon" type="TextureRect" parent="UIManager/AchievementsMenu/SelectionMenu/GridContainer/Slot8" unique_id=1986292171]
 custom_minimum_size = Vector2(100, 100)
@@ -1741,6 +1755,7 @@ layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_838px")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_4176j")
 theme_override_styles/hover = SubResource("StyleBoxFlat_5q072")
+script = ExtResource("28_rdjan")
 
 [node name="Icon" type="TextureRect" parent="UIManager/AchievementsMenu/SelectionMenu/GridContainer/Slot9" unique_id=143659122]
 custom_minimum_size = Vector2(100, 100)
@@ -2007,6 +2022,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_nrqo6")
 
+[node name="Oars" type="TextureRect" parent="UIManager/EscapeMenu/MenuPanel/BoatRim" unique_id=628201001]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("43_ptdeh")
+
 [node name="Buttons" type="HBoxContainer" parent="UIManager/EscapeMenu/MenuPanel" unique_id=524885413]
 layout_mode = 1
 anchors_preset = 7
@@ -2026,7 +2046,7 @@ alignment = 1
 [node name="MainMenuButton" type="Button" parent="UIManager/EscapeMenu/MenuPanel/Buttons" unique_id=1636748921]
 custom_minimum_size = Vector2(340, 100)
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.7975, 0.55, 1)
+theme_override_colors/font_color = Color(1, 0.79607844, 0.54901963, 1)
 theme_override_colors/font_pressed_color = Color(1, 0.79607844, 0.54901963, 1)
 theme_override_colors/font_hover_color = Color(1, 0.79607844, 0.54901963, 1)
 theme_override_colors/font_outline_color = Color(1, 0.79607844, 0.54901963, 1)

@@ -4,6 +4,8 @@ extends Node
 @export var settingsButton: Button
 @export var quitButton: Button
 
+@onready var settingsMenu: Control = %EscapeMenu
+
 func _ready() -> void:
 	startButton.pressed.connect(startGame)
 	settingsButton.pressed.connect(openSettings)
@@ -22,6 +24,7 @@ func startGame() -> void:
 
 func openSettings() -> void:
 	SoundManager.playButtonClickSound()
+	settingsMenu.visible = true
 
 func quitGame() -> void:
 	get_tree().quit()

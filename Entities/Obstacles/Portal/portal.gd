@@ -52,4 +52,5 @@ func handleTeleporting() -> void:
 	GameManager.ball.wasTeleported = true
 	blockTeleport = true
 	await get_tree().create_timer(0.001).timeout
+	SoundManager.portalSound.play()
 	GameManager.ball.global_position = targetPortal.global_position

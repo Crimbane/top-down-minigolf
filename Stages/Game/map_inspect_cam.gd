@@ -10,8 +10,11 @@ var bottomRightOfMap: Vector2
 func _ready() -> void:
 	GameManager.mapInspectCam = self
 	
+	calculateCenterOfCurrentMap()
+
+func calculateCenterOfCurrentMap() -> void:
 	var tileMap = GameManager.tileMapLayer
-	var mapUsedRect = tileMap.get_used_rect()
+	var mapUsedRect = GameManager.tileMapLayer.get_used_rect()
 	
 	mapSize = mapUsedRect.size * tileMap.tile_set.tile_size
 	topLeftOfMap = tileMap.map_to_local(mapUsedRect.position) - Vector2(tileMap.tile_set.tile_size / 2)
@@ -25,6 +28,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	
 	if event.is_action_pressed("Escape"):
+		SoundManager.playExitButtonClickSound()
 		get_viewport().set_input_as_handled()
 		GameManager.changeCam()
 		moveCam = false

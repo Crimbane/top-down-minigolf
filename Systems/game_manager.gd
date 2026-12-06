@@ -213,6 +213,9 @@ func changeMap(nextMap: Map) -> void:
 		"par": currentHolePar
 	}
 	
+	if mapInspectCam:
+		mapInspectCam.calculateCenterOfCurrentMap()
+	
 	uiManager.updateLabels()
 	uiManager.scoreNameLabel.visible = false
 	uiManager.scorecardUI.visible = false

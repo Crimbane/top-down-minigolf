@@ -8,7 +8,8 @@ const MIN_LINE_WIDTH: float = 10
 const LINE_WIDTH_SCALE: float = 0.05
 const IMPULSE_FORCE_SCALE: float = 3
 
-@onready var ballCam: Camera2D = %BallCam
+@onready var collision: CollisionShape2D = $Collision
+@onready var ballCam: Camera2D = $BallCam
 @onready var animationPlayer: AnimationPlayer = $AnimationPlayer
 @onready var arrow: Sprite2D = $Arrow
 @onready var shootingPowerLine: Line2D = $CanvasGroup/ShootingPowerLine
@@ -122,6 +123,7 @@ func _on_sleeping_changed() -> void:
 		elif not sleeping:
 			arrow.visible = false
 			animationPlayer.current_animation = ""
+			updateBallVisual(false)
 
 
 
@@ -161,6 +163,10 @@ func _on_collision(collisionObject: Node) -> void:
 	if isAiming and not collisionObject.is_in_group("Speedup"):
 		isAiming = false
 		shootingPowerLine.visible = false
+	if not collisionObject is Area2D:
+		var volumeBasedOnVelocity = remap(clamp(linear_velocity.length(), 0.1, 1500), 0.1, 1500, 0.2, 1.0)
+		SoundManager.ballCollision.volume_linear = volumeBasedOnVelocity
+		SoundManager.playBallCollisionSound()
 	
 	calculateShaderRolling()
 	shaderMaterial.set_shader_parameter("direction", -linear_velocity.normalized())
@@ -217,9 +223,9 @@ func applyShotSound(powerNumber) -> void:
 	var intervalNumber = MAX_POWER - MIN_POWER
 	var powerPercentage = a / intervalNumber * 100
 	
-	if powerPercentage <= 20:
+	if powerPercentage <= 40:
 		SoundManager.playStrokeLowPowerSound()
-	elif powerPercentage <= 50:
+	elif powerPercentage <= 70:
 		SoundManager.playStrokeMediumPowerSound()
 	else:
 		SoundManager.playStrokeHighPowerSound()

@@ -35,10 +35,14 @@ func _physics_process(delta: float) -> void:
 			GameManager.ball.linear_damp = 6
 			timeOnGoal += delta
 			if timeOnGoal >= 0.3:
-				playHoleSounds()
 				timeOut = true
+				
+				GameManager.ball.collision.set_deferred("disabled", true)
 				GameManager.ball.completedHole = true
 				GameManager.ball.linear_damp = 100
+				
+				playHoleSounds()
+				
 				var tween: Tween = create_tween()
 				tween.tween_property(GameManager.ball.texture, "scale", Vector2(0.075, 0.075), 0.5)
 				tween.parallel().tween_property(GameManager.ball.texture, "self_modulate", Color(0.5, 0.5, 0.5), 0.5)
@@ -72,5 +76,5 @@ func stopDropPinAnimation(delay: float = 0.0) -> void:
 		animationPlayer.current_animation = ""
 
 func playHoleSounds() -> void:
-	await get_tree().create_timer(0.45).timeout
+	await get_tree().create_timer(0.4).timeout
 	SoundManager.playHoleDropSound()

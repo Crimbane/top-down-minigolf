@@ -21,8 +21,9 @@
 [ext_resource type="AudioStream" uid="uid://bftbgr4vhily4" path="res://Assets/Audio/SFX/Scoring/Other strokes - Trophy Awarded.wav" id="16_5cwae"]
 [ext_resource type="AudioStream" uid="uid://dg4gadcueunac" path="res://Assets/Audio/SFX/Strokes/Stroke sand - Sand Trap.wav" id="19_ma1uu"]
 [ext_resource type="AudioStream" uid="uid://bjswe7um3mqcb" path="res://Assets/Audio/SFX/Ball Ground Impact.wav" id="20_gtfnx"]
-[ext_resource type="AudioStream" uid="uid://cvoki3k51ir1i" path="res://Assets/Audio/SFX/Button Click - Clicks C 001.wav" id="21_dp1aj"]
-[ext_resource type="AudioStream" uid="uid://d3330dwolx0ff" path="res://Assets/Audio/SFX/Button Hover - Settings Toggle.wav" id="23_4nsr5"]
+[ext_resource type="AudioStream" uid="uid://cvoki3k51ir1i" path="res://Assets/Audio/SFX/Skin Equip - Clicks C 001.wav" id="21_dp1aj"]
+[ext_resource type="AudioStream" uid="uid://bp5ehqac6aj5p" path="res://Assets/Audio/SFX/Button Hover - Binder Clip Opening.wav" id="22_4qyc0"]
+[ext_resource type="AudioStream" uid="uid://d3330dwolx0ff" path="res://Assets/Audio/SFX/Button Click - Settings Toggle.wav" id="23_4nsr5"]
 [ext_resource type="AudioStream" uid="uid://skya8crpjkjh" path="res://Assets/Audio/SFX/Bumper - Reel Match Partial.wav" id="23_h4itv"]
 [ext_resource type="AudioStream" uid="uid://b5kycujlj1o7v" path="res://Assets/Audio/SFX/Menu Button Click - Clicks B 001.wav" id="24_lut7a"]
 [ext_resource type="AudioStream" uid="uid://btry8ddbduyyb" path="res://Assets/Audio/SFX/Menu Button Hover -  Hovers C 001.wav" id="25_08j55"]
@@ -30,9 +31,10 @@
 [ext_resource type="AudioStream" uid="uid://p0yia0g1nx0u" path="res://Assets/Audio/SFX/Skin Button Click - UI Click 001.wav" id="27_4nsr5"]
 [ext_resource type="AudioStream" uid="uid://dxf73yx45k6fw" path="res://Assets/Audio/SFX/Skin Button Click - UI Click 002.wav" id="28_4qyc0"]
 [ext_resource type="AudioStream" uid="uid://cvc5ldqdxrdgq" path="res://Assets/Audio/SFX/Skin Button Click - UI Click 003.wav" id="29_3ypgy"]
-[ext_resource type="AudioStream" uid="uid://dy0umlgrelees" path="res://Assets/Audio/SFX/Achievement Button Click - Call Bet.wav" id="30_4nsr5"]
+[ext_resource type="AudioStream" uid="uid://dy0umlgrelees" path="res://Assets/Audio/SFX/Achievement Hover - Call Bet.wav" id="30_4nsr5"]
+[ext_resource type="AudioStream" uid="uid://cocjavd1nxerb" path="res://Assets/Audio/SFX/Portal - Offensive Spells Shockwave Slam 003.wav" id="33_3ypgy"]
 
-[node name="Sound Manager" type="Node" unique_id=320528658 node_paths=PackedStringArray("musicPlayer", "holeInOneSound", "condorSound", "albatrossSound", "eagleSound", "birdieSound", "parfectSound", "bogeySound", "doubleBogeySound", "tripleBogeySound", "otherStrokesSound", "strokeLowPowerSound", "strokeMediumPowerSound", "strokeHighPowerSound", "strokeSandSound", "holeDropSound", "buttonClickSound", "buttonExitClickSound", "buttonHoverSound", "menuButtonClickSound", "menuButtonHoverSound", "skinButtonClickSound1", "skinButtonClickSound2", "skinButtonClickSound3", "skinButtonHoverSound", "achievementButtonClickSound", "bumperSound")]
+[node name="Sound Manager" type="Node" unique_id=320528658 node_paths=PackedStringArray("musicPlayer", "holeInOneSound", "condorSound", "albatrossSound", "eagleSound", "birdieSound", "parfectSound", "bogeySound", "doubleBogeySound", "tripleBogeySound", "otherStrokesSound", "ballCollision", "strokeLowPowerSound", "strokeMediumPowerSound", "strokeHighPowerSound", "strokeSandSound", "holeDropSound", "buttonClickSound", "buttonExitClickSound", "buttonHoverSound", "menuButtonClickSound", "menuButtonHoverSound", "skinButtonClickSound1", "skinButtonClickSound2", "skinButtonClickSound3", "skinButtonHoverSound", "skinEquipSound", "achievementHoverSound", "bumperSound", "portalSound")]
 script = ExtResource("1_0qc5e")
 musicPlayer = NodePath("Music Player")
 holeInOneSound = NodePath("Score Names/Hole In One")
@@ -45,6 +47,7 @@ bogeySound = NodePath("Score Names/Bogey")
 doubleBogeySound = NodePath("Score Names/Double Bogey")
 tripleBogeySound = NodePath("Score Names/Triple Bogey")
 otherStrokesSound = NodePath("Score Names/Other Strokes")
+ballCollision = NodePath("Strokes/Ball Collision")
 strokeLowPowerSound = NodePath("Strokes/Stroke Low Power")
 strokeMediumPowerSound = NodePath("Strokes/Stroke Medium Power")
 strokeHighPowerSound = NodePath("Strokes/Stroke High Power")
@@ -59,8 +62,10 @@ skinButtonClickSound1 = NodePath("Skin Button Click")
 skinButtonClickSound2 = NodePath("Skin Button Click2")
 skinButtonClickSound3 = NodePath("Skin Button Click3")
 skinButtonHoverSound = NodePath("Skin Button Hover")
-achievementButtonClickSound = NodePath("Achievement Button Click")
+skinEquipSound = NodePath("Skin Equip")
+achievementHoverSound = NodePath("Achievement Hover")
 bumperSound = NodePath("Bumper")
+portalSound = NodePath("Portal")
 menuMusic = ExtResource("2_0s17l")
 gameMusic1 = ExtResource("3_ma1uu")
 gameMusic2 = ExtResource("4_gtfnx")
@@ -115,6 +120,10 @@ bus = &"SFX"
 
 [node name="Strokes" type="Node" parent="." unique_id=1905361813]
 
+[node name="Ball Collision" type="AudioStreamPlayer" parent="Strokes" unique_id=1223422361]
+stream = ExtResource("11_eiprr")
+bus = &"SFX"
+
 [node name="Stroke Low Power" type="AudioStreamPlayer" parent="Strokes" unique_id=2093250140]
 stream = ExtResource("11_eiprr")
 bus = &"SFX"
@@ -129,15 +138,18 @@ bus = &"SFX"
 
 [node name="Stroke Sand" type="AudioStreamPlayer" parent="Strokes" unique_id=409971066]
 stream = ExtResource("19_ma1uu")
+volume_db = -5.6
+pitch_scale = 0.64
 bus = &"SFX"
 
 [node name="Hole Drop" type="AudioStreamPlayer" parent="." unique_id=1173825868]
 stream = ExtResource("20_gtfnx")
-pitch_scale = 0.8
+volume_db = -5.0
+pitch_scale = 0.7
 bus = &"SFX"
 
 [node name="Button Click" type="AudioStreamPlayer" parent="." unique_id=2091617878]
-stream = ExtResource("21_dp1aj")
+stream = ExtResource("23_4nsr5")
 volume_db = -7.5
 bus = &"SFX"
 
@@ -148,9 +160,10 @@ pitch_scale = 1.46
 bus = &"SFX"
 
 [node name="Button Hover" type="AudioStreamPlayer" parent="." unique_id=194973737]
-stream = ExtResource("23_4nsr5")
+stream = ExtResource("22_4qyc0")
 volume_db = -10.0
 pitch_scale = 0.58
+max_polyphony = 2
 bus = &"SFX"
 
 [node name="Menu Button Click" type="AudioStreamPlayer" parent="." unique_id=1211808193]
@@ -160,6 +173,11 @@ bus = &"SFX"
 
 [node name="Menu Button Hover" type="AudioStreamPlayer" parent="." unique_id=225117901]
 stream = ExtResource("25_08j55")
+volume_db = -10.0
+bus = &"SFX"
+
+[node name="Skin Equip" type="AudioStreamPlayer" parent="." unique_id=1540474143]
+stream = ExtResource("21_dp1aj")
 volume_db = -10.0
 bus = &"SFX"
 
@@ -183,11 +201,19 @@ stream = ExtResource("29_3ypgy")
 volume_db = -7.5
 bus = &"SFX"
 
-[node name="Achievement Button Click" type="AudioStreamPlayer" parent="." unique_id=1806697515]
+[node name="Achievement Hover" type="AudioStreamPlayer" parent="." unique_id=1806697515]
 stream = ExtResource("30_4nsr5")
-volume_db = -7.5
+volume_db = -10.0
+pitch_scale = 0.9
 bus = &"SFX"
 
 [node name="Bumper" type="AudioStreamPlayer" parent="." unique_id=782092225]
 stream = ExtResource("23_h4itv")
+bus = &"SFX"
+
+[node name="Portal" type="AudioStreamPlayer" parent="." unique_id=313038148]
+stream = ExtResource("33_3ypgy")
+volume_db = -7.5
+pitch_scale = 0.8
+max_polyphony = 2
 bus = &"SFX"

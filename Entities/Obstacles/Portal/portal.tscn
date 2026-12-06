@@ -21,7 +21,7 @@ shader_parameter/noise = SubResource("NoiseTexture2D_gw1nu")
 [sub_resource type="CircleShape2D" id="CircleShape2D_fjc7g"]
 radius = 25.0
 
-[node name="Portal" type="Area2D" unique_id=39127672]
+[node name="Portal" type="Area2D" unique_id=39127672 groups=["Portal"]]
 script = ExtResource("1_kfrye")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1956701684]

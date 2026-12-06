@@ -36,6 +36,7 @@ func _on_button_pressed() -> void:
 	SoundManager.playSkinButtonClickSound()
 	
 	if not locked and not isSkinUsed:
+		SoundManager.skinEquipSound.play()
 		var newSkin: String = GameManager.Skins.find_key(skin)
 		GameManager.ball.skin = newSkin.to_lower()
 		GameManager.currentBallSkin = skin
