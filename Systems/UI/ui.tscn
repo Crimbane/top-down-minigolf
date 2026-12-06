@@ -2295,7 +2295,6 @@ text = "QUIT GAME"
 script = ExtResource("27_imqfc")
 
 [node name="ScoreContainer" type="Control" parent="UIManager" unique_id=1379128378]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -2304,52 +2303,45 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UIManager/ScoreContainer" unique_id=474674419]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -12.5
-offset_top = -12.5
-offset_right = 12.5
-offset_bottom = 12.5
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="ScoreCardPanel" type="PanelContainer" parent="UIManager/ScoreContainer/VBoxContainer" unique_id=1343880198]
+[node name="ScoreCardPanel" type="PanelContainer" parent="UIManager/ScoreContainer" unique_id=1343880198]
 unique_name_in_owner = true
 visible = false
-layout_mode = 2
-mouse_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_6pas7")
 
-[node name="ScoreCard" type="PanelContainer" parent="UIManager/ScoreContainer/VBoxContainer/ScoreCardPanel" unique_id=138398055]
+[node name="VBoxContainer" type="VBoxContainer" parent="UIManager/ScoreContainer/ScoreCardPanel" unique_id=474674419]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 25
+
+[node name="ScoreCard" type="PanelContainer" parent="UIManager/ScoreContainer/ScoreCardPanel/VBoxContainer" unique_id=138398055]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ptdeh")
 
-[node name="ScoreCardGrid" type="GridContainer" parent="UIManager/ScoreContainer/VBoxContainer/ScoreCardPanel/ScoreCard" unique_id=1348236324]
+[node name="ScoreCardGrid" type="GridContainer" parent="UIManager/ScoreContainer/ScoreCardPanel/VBoxContainer/ScoreCard" unique_id=1348236324]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/h_separation = 48
 columns = 3
 
-[node name="MarginContainer" type="MarginContainer" parent="UIManager/ScoreContainer/VBoxContainer" unique_id=2081897343]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_top = 25
-
-[node name="AnyKeyLabel" type="Label" parent="UIManager/ScoreContainer/VBoxContainer/MarginContainer" unique_id=1792562603]
+[node name="AnyKeyLabel" type="Label" parent="UIManager/ScoreContainer/ScoreCardPanel/VBoxContainer" unique_id=1792562603]
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0)
 layout_mode = 2
-text = "Press any key to continue"
+size_flags_horizontal = 4
+text = "Press any key to continue."
 label_settings = SubResource("LabelSettings_ptdeh")
 horizontal_alignment = 1
 
