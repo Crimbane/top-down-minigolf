@@ -18,6 +18,17 @@ var currentHolePar: int = 0
 var strokes: int = 0
 
 var scorecard: Dictionary[Map, Dictionary] = {}
+var scoreNameColor: Dictionary[String, Color] = {
+	"Hole-in-One!": Color(1.0, 1.0, 0.4),
+	"Condor": Color(0.5, 0.5, 0.5),
+	"Albatross": Color(0.5, 0.5, 0.5),
+	"Eagle": Color(0.5, 0.5, 0.5),
+	"Birdie": Color(0.5, 0.5, 0.5),
+	"Parfect": Color(1.0, 0.0, 1.0),
+	"Bogey": Color(0.5, 0.5, 0.5),
+	"Double Bogey": Color(0.5, 0.5, 0.5),
+	"Triple Bogey": Color(0.5, 0.5, 0.5)
+}
 
 enum Map { TestTwo = -2, TestOne = -1, Zero, One, Two, Three, Four, Five, Six, Seven, Eight, Nine, Ten }
 var MapInfo: Dictionary[Map, MapData] = {
@@ -182,7 +193,7 @@ func holeCompleted() -> void:
 	
 	uiManager.updateScorecard()
 	
-	await get_tree().create_timer(4.5).timeout
+	await get_tree().create_timer(6.0).timeout
 	var nextMap: Map = (currentMap + 1) as Map
 	if MapInfo.has(nextMap):
 		changeMap(nextMap)
@@ -218,7 +229,7 @@ func changeMap(nextMap: Map) -> void:
 	
 	uiManager.updateLabels()
 	uiManager.scoreNameLabel.visible = false
-	uiManager.scorecardUI.visible = false
+	uiManager.scoreCardPanel.visible = false
 	uiManager.inspectModePanel.visible = false
 
 

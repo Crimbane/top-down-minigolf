@@ -12,13 +12,21 @@ extends Control
 @onready var holeLabel: Label = %HoleValue
 @onready var parLabel: Label = %ParValue
 @onready var scoreNameLabel: Label = %ScoreNameLabel
-@onready var scorecardUI: PanelContainer = %Scorecard
-@onready var scoreGrid: GridContainer = %ScorecardGrid
+@onready var scoreCardPanel: PanelContainer = %ScoreCardPanel
+@onready var scoreGrid: GridContainer = %ScoreCardGrid
+
+var scoreCardLabelSettings: LabelSettings = LabelSettings.new()
 
 
 
 func _ready() -> void:
 	GameManager.uiManager = self
+	
+	scoreCardLabelSettings.font_size = 46
+	scoreCardLabelSettings.outline_size = 6
+	scoreCardLabelSettings.shadow_size = 8
+	scoreCardLabelSettings.shadow_offset = Vector2(3, 3)
+	scoreCardLabelSettings.shadow_color = Color(0, 0, 0, 60. / 255)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("Escape"):
@@ -36,16 +44,27 @@ func updateLabels() -> void:
 
 func updateScorecard() -> void:
 	await get_tree().create_timer(0.5).timeout
+	
+	var tween: Tween = create_tween()
+	scoreNameLabel.scale = Vector2(2, 2)
+	tween.tween_property(scoreNameLabel, "scale", Vector2.ONE, 0.5)
+	
 	scoreNameLabel.visible = true
 	scoreNameLabel.text = GameManager.getScoreName()
+	if GameManager.scoreNameColor.has(scoreNameLabel.text):
+		scoreNameLabel.label_settings.font_color = GameManager.scoreNameColor[scoreNameLabel.text]
+		scoreNameLabel.label_settings.outline_color = GameManager.scoreNameColor[scoreNameLabel.text] * 0.6
+	else:
+		scoreNameLabel.label_settings.font_color = Color.WHITE
+		scoreNameLabel.label_settings.outline_color = Color.WHITE * 0.6
 	await get_tree().create_timer(1.5).timeout
-	scorecardUI.visible = true
+	scoreCardPanel.visible = true
 	for child in scoreGrid.get_children():
 		child.queue_free()
 	
-	addScorecardLabel("Hole")
-	addScorecardLabel("Par")
-	addScorecardLabel("Strokes")
+	addScorecardLabel("HOLE")
+	addScorecardLabel("PAR")
+	addScorecardLabel("STROKES")
 	
 	for mapKey in GameManager.scorecard:
 		var holeNumber: int = GameManager.MapInfo[mapKey].HoleNumber
@@ -56,13 +75,14 @@ func updateScorecard() -> void:
 		addScorecardLabel(str(parNumber))
 		addScorecardLabel(str(strokeNumber))
 	
-	addScorecardLabel("Total")
+	addScorecardLabel("TOTAL")
 	addScorecardLabel(str(GameManager.getTotalPar()))
 	addScorecardLabel(str(GameManager.getTotalStrokes()))
 
 
 func addScorecardLabel(textValue: String) -> void:
 	var label: Label = Label.new()
+	label.label_settings = scoreCardLabelSettings
 	label.text = textValue
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
