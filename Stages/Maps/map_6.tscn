@@ -49,6 +49,7 @@ position = Vector2(1026, -115)
 
 [node name="Bumper" parent="." unique_id=528031062 instance=ExtResource("8_4ahaw")]
 position = Vector2(576, -32)
+bouncePower = 700.0
 
 [node name="Wall" parent="." unique_id=182898550 instance=ExtResource("9_iwfwi")]
 position = Vector2(579.00006, -386)
