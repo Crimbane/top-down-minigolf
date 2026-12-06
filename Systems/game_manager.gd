@@ -3,6 +3,7 @@ extends Node
 
 const MAIN_MENU: String = "res://Stages/Main Menu/main_menu.tscn"
 const GAME: String = "res://Stages/Game/game.tscn"
+const SAVE_PATH = "user://savegame.json"
 
 var uiManager: UIManager
 var mapContainer: Node2D
@@ -193,7 +194,7 @@ signal achievement_achieved
 @warning_ignore_restore("unused_signal")
 
 func _ready() -> void:
-	pass
+	loadSaveFile()
 
 func _unhandled_input(_event: InputEvent) -> void:
 	if waitingForContinue and Input.is_anything_pressed():
@@ -330,3 +331,62 @@ func completeAchievement(achievement: Achievements) -> void:
 	SkinInfo[AchievementInfo[achievement].SkinUnlock].Locked = false
 	achievement_achieved.emit()
 	uiManager.displayAchievementText(achievement)
+	saveGame()
+
+
+func saveGame() -> void:
+	var unlockedSkins: Dictionary = {}
+	for skin: Skins in SkinInfo:
+		var skinName: String = Skins.keys()[skin]
+		unlockedSkins[skinName] = SkinInfo[skin].Locked
+	
+	var unlockedAchievements: Dictionary = {}
+	for achievement: Achievements in AchievementInfo:
+		var achievementsName: String = Achievements.keys()[achievement]
+		unlockedAchievements[achievementsName] = AchievementInfo[achievement].Achieved
+	
+	var saveData = {
+		"currentBallSkin": currentBallSkin,
+		"skinsLocked": unlockedSkins,
+		"achievementsUnlocked": unlockedAchievements,
+		
+		"masterVolume": SoundManager.masterVolume,
+		"musicVolume": SoundManager.musicVolume,
+		"sfxVolume": SoundManager.sfxVolume,
+	}
+	
+	var file = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	
+	if file:
+		file.store_string(JSON.stringify(saveData))
+		file.close()
+	print("saved game")
+
+func loadSaveFile() -> void:
+	if not FileAccess.file_exists(SAVE_PATH):
+		return
+	
+	var file = FileAccess.open(SAVE_PATH, FileAccess.READ)
+	
+	if file:
+		var saveData = JSON.parse_string(file.get_as_text())
+		file.close()
+		
+		if saveData is Dictionary:
+			currentBallSkin = saveData.get("currentBallSkin", Skins.Default)
+			
+			var savedSkins: Dictionary = saveData.get("skinsLocked", {})
+			for skinName: String in savedSkins:
+				if Skins.has(skinName):
+					var skinEnum: Skins = Skins[skinName] as Skins
+					SkinInfo[skinEnum].Locked = savedSkins[skinName]
+			
+			var savedAchievements: Dictionary = saveData.get("achievementsUnlocked", {})
+			for achievementName: String in savedAchievements:
+				if Achievements.has(achievementName):
+					var achievementEnum: Achievements = Achievements[achievementName] as Achievements
+					AchievementInfo[achievementEnum].Achieved = savedAchievements[achievementName]
+			
+			SoundManager.masterVolume = saveData.get("masterVolume", 1.0)
+			SoundManager.musicVolume = saveData.get("musicVolume", 1.0)
+			SoundManager.sfxVolume = saveData.get("sfxVolume", 1.0)

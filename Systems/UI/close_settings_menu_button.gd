@@ -10,3 +10,4 @@ func _ready() -> void:
 func _on_button_pressed() -> void:
 	escapeMenu.visible = false
 	SoundManager.playExitButtonClickSound()
+	GameManager.saveGame()

@@ -2347,6 +2347,7 @@ modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 text = "Press any key to continue"
 label_settings = SubResource("LabelSettings_ptdeh")
+horizontal_alignment = 1
 
 [node name="ScoreNameLabel" type="Label" parent="UIManager/ScoreContainer" unique_id=244725798]
 unique_name_in_owner = true
