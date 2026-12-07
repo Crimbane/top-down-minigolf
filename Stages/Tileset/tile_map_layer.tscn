@@ -70,4 +70,5 @@ sources/1 = SubResource("TileSetAtlasSource_6k0ly")
 
 [node name="TileMapLayer" type="TileMapLayer" unique_id=1666949733]
 tile_set = SubResource("TileSet_t1yug")
+physics_quadrant_size = 128
 script = ExtResource("2_6k0ly")

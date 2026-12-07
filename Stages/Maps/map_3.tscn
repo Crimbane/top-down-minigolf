@@ -32,6 +32,11 @@ force = 500.0
 angle = 180.0
 size = Vector2(100, 300)
 
+[node name="SpeedUp2" parent="." unique_id=308882705 instance=ExtResource("7_rqm2y")]
+position = Vector2(827, 336)
+force = 500.0
+size = Vector2(150, 288)
+
 [node name="Flag" parent="." unique_id=457336215 instance=ExtResource("4_xi62p")]
 position = Vector2(464, -112)
 
