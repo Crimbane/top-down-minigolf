@@ -229,5 +229,3 @@ func applyShotSound(powerNumber) -> void:
 		SoundManager.playStrokeMediumPowerSound()
 	else:
 		SoundManager.playStrokeHighPowerSound()
-	
-	print(powerPercentage)

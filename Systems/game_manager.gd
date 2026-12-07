@@ -3,6 +3,7 @@ extends Node
 
 const MAIN_MENU: String = "res://Stages/Main Menu/main_menu.tscn"
 const GAME: String = "res://Stages/Game/game.tscn"
+const CREDITS: String = "res://Stages/Credits/credits.tscn"
 const SAVE_PATH = "user://savegame.json"
 
 var uiManager: UIManager
@@ -210,6 +211,7 @@ func _unhandled_input(_event: InputEvent) -> void:
 			changeMap(nextMap)
 		else:
 			print("You completed all maps!")
+			get_tree().change_scene_to_file(GameManager.CREDITS)
 
 func addStrokes(value: int = 1) -> void:
 	strokes += value
@@ -253,7 +255,6 @@ func getScoreName() -> String:
 			return "Birdie"
 		0:
 			SoundManager.playParfectSound()
-			print("test")
 			parCounter += 1
 			if parInARowCounter >= 0:
 				parInARowCounter += 1
@@ -276,6 +277,7 @@ func getScoreName() -> String:
 func holeCompleted() -> void:
 	uiManager.updateScorecard()
 	checkAchievements()
+	saveGame()
 	
 	await get_tree().create_timer(3.0).timeout
 	waitingForContinue = true
@@ -361,6 +363,17 @@ func checkAchievements() -> void:
 	elif not AchievementInfo[Achievements.ThreeHoleInOne].Achieved and holeInOneCounter >= 3:
 		completeAchievement(Achievements.ThreeHoleInOne)
 
+func resetReferences() -> void:
+	uiManager = null
+	mapContainer = null
+	mapInspectCam = null
+	mapNode = null
+	tileMapLayer = null
+	ballCam = null
+	ball = null
+	flag = null
+	
+	currentMap = Map.Zero
 
 func saveGame() -> void:
 	var unlockedSkins: Dictionary = {}
@@ -377,6 +390,8 @@ func saveGame() -> void:
 		"currentBallSkin": currentBallSkin,
 		"skinsLocked": unlockedSkins,
 		"achievementsUnlocked": unlockedAchievements,
+		"totalParCounterAchieved": parCounter,
+		"totalHoleInOneCounterAchieved": holeInOneCounter,
 		
 		"masterVolume": SoundManager.masterVolume,
 		"musicVolume": SoundManager.musicVolume,
@@ -388,7 +403,6 @@ func saveGame() -> void:
 	if file:
 		file.store_string(JSON.stringify(saveData))
 		file.close()
-	print("saved game")
 
 func loadSaveFile() -> void:
 	if not FileAccess.file_exists(SAVE_PATH):
@@ -402,6 +416,8 @@ func loadSaveFile() -> void:
 		
 		if saveData is Dictionary:
 			currentBallSkin = saveData.get("currentBallSkin", Skins.Default)
+			parCounter = saveData.get("totalParCounterAchieved", 0)
+			holeInOneCounter = saveData.get("totalHoleInOneCounterAchieved", 0)
 			
 			var savedSkins: Dictionary = saveData.get("skinsLocked", {})
 			for skinName: String in savedSkins:
@@ -414,6 +430,7 @@ func loadSaveFile() -> void:
 				if Achievements.has(achievementName):
 					var achievementEnum: Achievements = Achievements[achievementName] as Achievements
 					AchievementInfo[achievementEnum].Achieved = savedAchievements[achievementName]
+			
 			
 			SoundManager.masterVolume = saveData.get("masterVolume", 1.0)
 			SoundManager.musicVolume = saveData.get("musicVolume", 1.0)

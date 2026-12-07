@@ -48,7 +48,7 @@ func _physics_process(delta: float) -> void:
 				tween.parallel().tween_property(GameManager.ball.texture, "self_modulate", Color(0.5, 0.5, 0.5), 0.5)
 				await tween.finished
 				
-				print("Score!")
+				#print("Score!")
 				# Code for when ball enters hole
 				GameManager.holeCompleted()
 

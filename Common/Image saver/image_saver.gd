@@ -14,7 +14,7 @@ func saveImage() -> void:
 	var image = texture.get_image()
 	
 	# Change file name
-	image.save_png("res://imageName.png")
+	image.save_png("res://Parfect_Golf_Icon3.png")
 	
 	print("image saved to root")
 	

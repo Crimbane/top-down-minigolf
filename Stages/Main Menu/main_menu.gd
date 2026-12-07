@@ -20,6 +20,8 @@ func startGame() -> void:
 	SoundManager.playRandomTrack()
 	SoundManager.playButtonClickSound()
 	
+	GameManager.resetReferences()
+	
 	get_tree().change_scene_to_file(GameManager.GAME)
 
 func openSettings() -> void:
