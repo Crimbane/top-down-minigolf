@@ -83,12 +83,6 @@ position = Vector2(1478, 76)
 force = 2000.0
 type = 2
 
-[node name="Flag" parent="." unique_id=457336215 instance=ExtResource("4_nnjpa")]
-position = Vector2(1479, -163)
-
-[node name="Ball" parent="." unique_id=893477834 instance=ExtResource("5_y7su3")]
-position = Vector2(1473, 273)
-
 [node name="Wall" parent="." unique_id=182898550 instance=ExtResource("9_y7su3")]
 position = Vector2(1878.0001, 1718.0001)
 rotation = -0.7853982
@@ -104,3 +98,9 @@ bouncePower = 500.0
 [node name="Bumper5" parent="." unique_id=1293621133 instance=ExtResource("8_d5g5t")]
 position = Vector2(1408, 1536)
 bouncePower = 500.0
+
+[node name="Flag" parent="." unique_id=457336215 instance=ExtResource("4_nnjpa")]
+position = Vector2(1479, -163)
+
+[node name="Ball" parent="." unique_id=893477834 instance=ExtResource("5_y7su3")]
+position = Vector2(1473, 273)

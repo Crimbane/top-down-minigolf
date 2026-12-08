@@ -24,7 +24,7 @@ outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_64m3x"]
 font_size = 40
-outline_size = 5
+outline_size = 6
 outline_color = Color(0, 0, 0, 1)
 
 [node name="Credits" type="Control" unique_id=1905824170]
@@ -129,5 +129,5 @@ theme_override_constants/margin_right = 25
 [node name="AnyKeyLabel" type="Label" parent="MarginContainer" unique_id=780157293]
 visible = false
 layout_mode = 2
-text = "Press any key to exit"
+text = "Press any key to continue."
 label_settings = SubResource("LabelSettings_64m3x")

@@ -21,12 +21,6 @@ position = Vector2(2577, 340)
 rotation = 1.5707964
 spinningSpeed = 0.6
 
-[node name="Flag" parent="." unique_id=457336215 instance=ExtResource("3_ydmbc")]
-position = Vector2(2671, 342)
-
-[node name="Ball" parent="." unique_id=893477834 instance=ExtResource("4_m663h")]
-position = Vector2(1456, 336)
-
 [node name="Walls" type="Node" parent="." unique_id=1747514055]
 
 [node name="Wall" parent="Walls" unique_id=182898550 instance=ExtResource("6_ydmbc")]
@@ -37,3 +31,9 @@ scale = Vector2(0.99999994, 0.99999994)
 [node name="Wall2" parent="Walls" unique_id=1109049125 instance=ExtResource("6_ydmbc")]
 position = Vector2(1851, 438)
 rotation = -0.7853982
+
+[node name="Flag" parent="." unique_id=457336215 instance=ExtResource("3_ydmbc")]
+position = Vector2(2671, 342)
+
+[node name="Ball" parent="." unique_id=893477834 instance=ExtResource("4_m663h")]
+position = Vector2(1456, 336)

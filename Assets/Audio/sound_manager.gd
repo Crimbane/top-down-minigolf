@@ -48,9 +48,9 @@ extends Node
 
 var gameMusicTracks: Array[AudioStream] = []
 
-var masterVolume: float = 1.0
-var musicVolume: float = 0.5
-var sfxVolume: float = 0.6
+var masterVolume: float = 0.5
+var musicVolume: float = 1.0
+var sfxVolume: float = 1.0
 
 func _ready() -> void:
 	musicPlayer.finished.connect(onGameMusicFinished)

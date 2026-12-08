@@ -98,7 +98,7 @@ var MapInfo: Dictionary[Map, MapData] = {
 	Map.Ten: MapData.new({
 		MapPath = "res://Stages/Maps/map_10.tscn",
 		HoleNumber = 10,
-		ParNumber = 0
+		ParNumber = 10
 	}),
 }
 var currentMap: Map = Map.Zero
@@ -217,6 +217,9 @@ func addStrokes(value: int = 1) -> void:
 	strokes += value
 	scorecard[currentMap]["strokes"] = strokes
 	uiManager.updateLabels()
+	if currentHole == Map.One and strokes == 1:
+		var tween: Tween = create_tween()
+		tween.tween_property(uiManager.infoText, "modulate:a", 0.0, 0.5)
 
 func getTotalStrokes() -> int:
 	var total: int = 0

@@ -28,8 +28,9 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if Input.is_anything_pressed() and creditsFinished:
-		get_tree().quit()
-		#get_tree().change_scene_to_file(GameManager.MAIN_MENU)
+		#get_tree().quit()
+		SoundManager.playMenuMusic()
+		get_tree().change_scene_to_file(GameManager.MAIN_MENU)
 
 func tweenBeachBall() -> void:
 	await get_tree().create_timer(3).timeout

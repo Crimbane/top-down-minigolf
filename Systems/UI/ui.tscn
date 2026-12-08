@@ -709,6 +709,34 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_22tvq")
 
+[node name="InfoText" type="RichTextLabel" parent="UIManager" unique_id=820414543]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -247.0
+offset_top = 200.0
+offset_right = 247.0
+offset_bottom = 333.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.23529412)
+theme_override_constants/shadow_outline_size = 0
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/outline_size = 4
+bbcode_enabled = true
+text = "[img]res://Systems/UI/Art/Key LMB.png[/img] Left click on the ball to start aiming.
+While aiming, use the same button to take a shot.
+
+[img]res://Systems/UI/Art/Key RMB.png[/img] Right click to cancel aiming.
+Click on the button to the right (Magnifying Glass) to study map."
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="StrokesPanel" type="PanelContainer" parent="UIManager" unique_id=1642184987]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(249, 174)
@@ -864,6 +892,7 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_8uawr")
 script = ExtResource("11_i3klx")
 
 [node name="TestButton1" type="Button" parent="UIManager/LeftPanel" unique_id=2135828388]
+visible = false
 custom_minimum_size = Vector2(116, 116)
 layout_mode = 2
 text = "TestMap1"
@@ -871,6 +900,7 @@ script = ExtResource("2_14tvy")
 map = -1
 
 [node name="TestButton2" type="Button" parent="UIManager/LeftPanel" unique_id=966477958]
+visible = false
 custom_minimum_size = Vector2(116, 116)
 layout_mode = 2
 text = "TestMap2"
@@ -2333,7 +2363,8 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_ptdeh")
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/h_separation = 48
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
 columns = 3
 
 [node name="AnyKeyLabel" type="Label" parent="UIManager/ScoreContainer/ScoreCardPanel/VBoxContainer" unique_id=1792562603]
